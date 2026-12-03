@@ -1,0 +1,20 @@
+1
+00:00:02,784 --> 00:00:10,979
+MineMiner includes thirty-five constraint-solved colour themes that repaint the entire interface, fog, vault steel, and lighting in one click.
+
+2
+00:00:11,432 --> 00:00:18,262
+Click the palette button or press T to step through strands from Cyberdeck phosphor green to Ukiyo-e indigo and sunlit Sakura.
+
+3
+00:00:20,230 --> 00:00:26,640
+Now let's clear this compact vault. Each safe strike chips away the remaining blocks until only the mines are left.
+
+4
+00:00:31,501 --> 00:00:39,976
+Vault cleared! The summary card tracks your stars, elapsed time, quantum collapses, largest cascade, and a shareable seed link.
+
+5
+00:00:40,430 --> 00:00:45,870
+Thanks for watching the MineMiner demo series. Open a vault in your browser and start digging.
+

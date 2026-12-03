@@ -1,0 +1,24 @@
+1
+00:00:05,230 --> 00:00:14,450
+MineMiner vaults are not limited to cubes. Open the settings panel to reshape the geometry, tune neighbour weights, and configure Quantum Grace.
+
+2
+00:00:20,002 --> 00:00:26,202
+Switch the cell shape to hexagonal prisms for a twenty-neighbour honeycomb lattice, then dig a fresh vault.
+
+3
+00:00:34,808 --> 00:00:42,353
+Every strike and cascade adapts to the new tessellation, with edge and corner weights configurable as one, one-half, or ignored.
+
+4
+00:00:44,544 --> 00:00:52,229
+With Quantum Grace enabled, ambiguous coin-flip guesses collapse into a consistent world instead of punishing you with pure luck.
+
+5
+00:00:52,684 --> 00:00:59,234
+You can also tile the vault with rhombic dodecahedra or truncated octahedra for fourteen-neighbour polyhedral puzzles.
+
+6
+00:01:09,147 --> 00:01:16,012
+Mix any geometry, size, mine density, and collapse budget to craft your own custom challenge.
+
