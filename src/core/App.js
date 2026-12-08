@@ -23,7 +23,7 @@ import { InputRouter } from '../input/InputRouter.js';
 import { MinerController } from '../input/MinerController.js';
 import { Hud } from '../ui/Hud.js';
 import { Overlay } from '../ui/Overlay.js';
-import { Sfx } from '../audio/sfx.js';
+import { AudioManager } from '../audio/audioManager.js';
 
 const HINT =
   'LMB strike · RMB mark · MMB probe · drag to orbit · 1-9 isolate layer · Alt x-ray · V miner view · T theme · Space menu';
@@ -69,7 +69,6 @@ export class App {
     this.rig = new SceneRig(canvas);
     this.rig.setEffects(this.settings.effects);
     this.highlighter = new Highlighter(this.rig.scene);
-    this.sfx = new Sfx(this.settings.volume);
 
     this.hud = new Hud(uiRoot, {
       onLayer: (y) => this.setLayerFocus(y),
@@ -77,7 +76,21 @@ export class App {
       onSettings: () => this.openSettings(),
       onTouchMode: () => this.toggleTouchMode(),
       onTheme: (dir) => this.cycleTheme(dir),
+      onMute: () => this.toggleMute(),
+      onAudioDrawer: () => this.toggleAudioDrawer(),
     });
+    this.audio = new AudioManager(this.hud.playerEl, { volume: this.settings.volume });
+    this.sfx = this.audio.sfx;
+    this.audio.loadSoundtrack('./audio/soundtrack.tartlet');
+    this.xrayActive = false;
+    this.audioMomentum = 0;
+    this.quantumPulse = 0;
+    this.dangerSpike = 0;
+
+    canvas.addEventListener('pointerdown', () => {
+      this.audio.unlockAndStartMusic();
+    });
+
     this.overlay = new Overlay(uiRoot, {
       onSettingsChange: (s) => this.applySettings(s),
       onAction: (act, data) => this.overlayAction(act, data),
@@ -87,7 +100,10 @@ export class App {
       onHover: (x, y) => this.hover(x, y),
       onIntent: (intent) => this.handleIntent(intent),
       onKey: (e) => this.handleKey(e),
-      onXray: (on) => this.view?.setXray(on),
+      onXray: (on) => {
+        this.xrayActive = Boolean(on);
+        this.view?.setXray(on);
+      },
     });
     this.miner = new MinerController(this.rig.camera, canvas);
     this.miner.onExit = () => this.exitMiner();
@@ -250,6 +266,7 @@ export class App {
   }
 
   handleIntent(intent) {
+    this.audio.unlockAndStartMusic();
     if (!this.board || this.overlay.isOpen()) return;
     this.flushReveals();
     const cell = this.pickAt(intent.x, intent.y, intent.type === 'probe' ? 'probe' : 'solid');
@@ -270,6 +287,7 @@ export class App {
   }
 
   handleKey(e) {
+    this.audio.unlockAndStartMusic();
     if (this.overlay.isOpen()) {
       if (e.code === 'Escape' || e.code === 'Space') {
         e.preventDefault();
@@ -332,25 +350,33 @@ export class App {
       this.queueReveal(item.cell, now + d, now, dirty);
     }
     this.view.syncDirty(dirty);
+    const xNorm =
+      this.canvas.width > 0 && this.lastPointer.x >= 0
+        ? Math.max(0, Math.min(1, this.lastPointer.x / this.canvas.getBoundingClientRect().width))
+        : 0.5;
     switch (r.kind) {
       case 'cleared':
-        this.sfx.crunch();
+        this.audioMomentum = Math.min(1.5, this.audioMomentum + 0.25 + Math.min(0.6, r.revealed.length * 0.04));
+        this.sfx.crunch({ xNorm, combo: Math.min(14, r.revealed.length) });
         if (r.revealed.length > 3) this.sfx.cascade(Math.ceil(maxDelay / this.board.opts.shellMs));
         break;
       case 'marked':
-        this.sfx.clink(true);
+        this.sfx.clink(true, { xNorm });
         break;
       case 'unmarked':
-        this.sfx.clink(false);
+        this.sfx.clink(false, { xNorm });
         break;
       case 'defused':
+        this.audioMomentum = Math.min(1.5, this.audioMomentum + 0.35);
         this.sfx.defuse();
         break;
       case 'misfire':
+        this.dangerSpike = Math.min(1, this.dangerSpike + 0.45);
         this.sfx.misfire();
         this.hud.flash('Misfire! That block was safe.');
         break;
       case 'boom':
+        this.dangerSpike = 1;
         this.sfx.boom();
         this.rig.shake(instant ? 0 : 0.6);
         if (!r.lost)
@@ -360,6 +386,7 @@ export class App {
         break;
     }
     if (r.collapse) {
+      this.quantumPulse = 1;
       this.sfx.collapse();
       const left = this.board.quantumLives;
       this.hud.flash(
@@ -521,6 +548,22 @@ export class App {
     this.input.setTouchMode(this.touchMode);
     this.hud.setTouchMode(this.touchMode);
   }
+
+  async toggleMute() {
+    if (!this.audio.unlocked) {
+      await this.audio.unlockAndStartMusic();
+    }
+    const muted = this.audio.toggleMute();
+    this.hud.setMuted(muted);
+  }
+
+  toggleAudioDrawer() {
+    const open = !this.hud.isAudioDrawerOpen();
+    this.hud.setAudioDrawerOpen(open);
+    if (this.audio.unlocked) {
+      this.sfx.playUiClick();
+    }
+  }
   // ----------------------------------------------------------------- themes
   /** Selects a palette from themes.css: one attribute on <html>, then re-tint the scene. */
   setTheme(theme) {
@@ -576,7 +619,7 @@ export class App {
     const prev = this.settings;
     this.settings = next;
     saveSettings(next);
-    this.sfx.setVolume(next.volume);
+    this.audio.setVolume(next.volume);
     if (prev.theme !== next.theme) {
       applyTheme(next.theme);
       this.rig.applyTheme();
@@ -626,6 +669,31 @@ export class App {
     }
     this.rig.update(dt);
     if (this.gameState) this.hud.setTime(this.gameState.elapsedMs());
+
+    // Decay transient audio telemetry and steer adaptive soundtrack params
+    this.audioMomentum = Math.max(0, this.audioMomentum - dt * 0.22);
+    this.quantumPulse = Math.max(0, this.quantumPulse - dt * 0.45);
+    this.dangerSpike = Math.max(0, this.dangerSpike - dt * 0.18);
+    if (this.board) {
+      const progress = this.board.progress || 0;
+      const lives = this.board.lives;
+      const lowLifeDanger = lives === 0 ? 0.85 : lives === 1 ? 0.55 : 0;
+      const quantumSpentDanger =
+        this.board.opts.quantum !== 'off' && this.board.quantumLives === 0 ? 0.2 : 0;
+      const endgameDanger = progress > 0.65 ? (progress - 0.65) * 0.6 : 0;
+      const danger = Math.min(1, lowLifeDanger + quantumSpentDanger + endgameDanger + this.dangerSpike);
+      this.audio.update(dt, {
+        progress,
+        momentum: this.audioMomentum,
+        danger,
+        xray: this.xrayActive,
+        minerView: this.cameraMode === 'miner',
+        layerIsolated: this.layerFocus >= 0,
+        paused: this.overlay.isOpen(),
+        quantumPulse: this.quantumPulse,
+      });
+    }
+
     this.rig.render();
     requestAnimationFrame(this.loop);
   }

@@ -37,9 +37,23 @@ export class Hud {
         </div>
       </div>
       <div class="hud-tr">
-         <button class="btn theme" title="Next colour theme (T · Shift+T for previous)">🎨</button>
+        <button id="btn-mute" type="button" class="btn" aria-pressed="false" title="Toggle sound">Sound: On</button>
+        <button id="btn-audio-drawer" type="button" class="btn" aria-expanded="false" title="Toggle Tartlet adaptive soundtrack synth">Synth</button>
+        <button class="btn theme" title="Next colour theme (T · Shift+T for previous)">🎨</button>
         <button class="btn gear" title="Pause / vault &amp; settings (Space)">⚙</button>
       </div>
+      <section id="audio-drawer" class="audio-drawer" hidden>
+        <div class="drawer-header">
+          <strong>Tartlet Adaptive Soundtrack</strong>
+          <span class="drawer-hint">Parameters morph live with excavation</span>
+        </div>
+        <tartlet-player
+          id="soundtrack-player"
+          document-id="mineminer"
+          blob-index="soundtrack"
+          seed="v1"
+        ></tartlet-player>
+      </section>
       <div class="hud-bc">
         <button class="btn touch-mode hidden" title="Tap action">⛏</button>
         <div class="hint"></div>
@@ -58,9 +72,15 @@ export class Hud {
     this.touchBtn = q('.touch-mode');
     this.hintEl = q('.hint');
     this.flashEl = q('.flash');
+    this.muteBtn = q('#btn-mute');
+    this.audioDrawerBtn = q('#btn-audio-drawer');
+    this.audioDrawerEl = q('#audio-drawer');
+    this.playerEl = q('#soundtrack-player');
 
     q('.gear').addEventListener('click', () => this.h.onSettings());
     q('.theme').addEventListener('click', (e) => this.h.onTheme?.(e.shiftKey ? -1 : 1));
+    this.muteBtn.addEventListener('click', () => this.h.onMute?.());
+    this.audioDrawerBtn.addEventListener('click', () => this.h.onAudioDrawer?.());
     this.touchBtn.addEventListener('click', () => this.h.onTouchMode());
     if ('ontouchstart' in window || navigator.maxTouchPoints > 0)
       this.touchBtn.classList.remove('hidden');
@@ -121,6 +141,20 @@ export class Hud {
 
   setHint(text) {
     this.hintEl.textContent = text;
+  }
+
+  setMuted(muted) {
+    this.muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
+    this.muteBtn.setAttribute('aria-pressed', String(Boolean(muted)));
+  }
+
+  setAudioDrawerOpen(open) {
+    this.audioDrawerEl.hidden = !open;
+    this.audioDrawerBtn.setAttribute('aria-expanded', String(Boolean(open)));
+  }
+
+  isAudioDrawerOpen() {
+    return !this.audioDrawerEl.hidden;
   }
 
   flash(text, ms = 1800) {

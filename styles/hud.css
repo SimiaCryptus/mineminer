@@ -194,3 +194,51 @@
 body.miner .crosshair {
   display: block;
 }
+
+/* Collapsible Tartlet Synth drawer */
+.audio-drawer {
+  position: absolute;
+  top: 58px;
+  right: 16px;
+  width: min(92vw, 520px);
+  max-height: 70vh;
+  overflow: auto;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border-muted);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  pointer-events: auto;
+  z-index: 20;
+}
+
+.audio-drawer[hidden] {
+  display: none;
+}
+
+.audio-drawer .drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.audio-drawer .drawer-hint {
+  color: var(--muted);
+  font-size: 0.8em;
+}
+
+tartlet-player {
+  display: block;
+  --tt-accent: var(--color-brand);
+  --tt-accent-2: var(--color-accent);
+  --tt-bg: var(--color-surface-2);
+  --tt-fg: var(--color-text);
+  --tt-muted: var(--color-text-muted);
+  --tt-border: var(--color-border);
+  --tt-error: var(--color-danger);
+  --tt-warning: var(--color-brand);
+  --tt-info: var(--color-accent);
+}

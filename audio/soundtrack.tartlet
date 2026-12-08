@@ -1,0 +1,92 @@
+// MineMiner — Subterranean Cavern & Crystalline Ore Soundtrack (F# dorian, 82 BPM)
+setcpm(82 / 4);
+
+// --- Live adaptive soundtrack parameters ---
+const filterHz = param('cutoff', 1100, 350, 4200);
+const spaceAmt = param('space', 0.30, 0.08, 0.78);
+const energyLvl = param('energy', 0.35, 0.12, 0.92);
+const tensionLvl = param('tension', 0.16, 0.08, 0.90);
+
+// --- Cavern ambience (orbit 0): echoing water drips & deep mine air ---
+cavern: stack(
+  s('drip*8?0.45').pan(rand).seed('mineminer').gain(0.14),
+  s('brown').slow(8).lpf(320).gain(0.06)
+)
+  .orbit(0)
+  .space('church')
+  .room(spaceAmt);
+
+// --- Sparse subterranean hand-drums & pickaxe stone taps (orbit 0) ---
+drums: s('lt ~ ~ [lt ~] ~ ~ mt ~, ~ ~ rim ~ ~ [rim ~] ~ ~')
+  .orbit(0)
+  .lpf(2200)
+  .space('church')
+  .room(0.32)
+  .gain(0.44);
+
+// --- Deep bowed-cello subterranean pulse (F#m7 -> Bm7 -> E -> C#m7) ---
+bass: note('<f#1 f#1 b1 e1 c#2 c#2 a1 b1>')
+  .s('sawtooth')
+  .vib(4.2)
+  .vibdepth(0.08)
+  .orbit(0)
+  .lpf(filterHz)
+  .attack(0.14)
+  .decay(0.4)
+  .sustain(0.58)
+  .release(0.5)
+  .gain(0.34);
+
+// --- Hushed subterranean choir pad in F# dorian ---
+chords: note('<[f#2,c#3,a3,e4] [b2,f#3,d4,a4] [e2,b2,g#3,d#4] [c#3,g#3,b3,e4]>')
+  .s('choir')
+  .syl('<oo ah oh oo>')
+  .orbit(0)
+  .lpf(1700)
+  .attack(0.55)
+  .sustain(0.8)
+  .release(1.2)
+  .space('church')
+  .room(spaceAmt)
+  .gain(0.24)
+  .slow(2);
+
+// --- Metallic mine-detector sonar bell rising with mine density & danger ---
+tension: n('<4 3 4 6>*2')
+  .scale('F#4:dorian')
+  .s('sine')
+  .fm(2.4)
+  .fmh(2.76)
+  .orbit(0)
+  .lpf(filterHz)
+  .space('church')
+  .room(spaceAmt)
+  .attack(0.004)
+  .decay(0.45)
+  .sustain(0)
+  .release(0.55)
+  .gain(tensionLvl)
+  .velocity(0.42)
+  .slow(2);
+
+// --- Crystalline ore-vein kalimba using Norgard's infinity series (orbit 1) ---
+arp: n(ints('norgard', 8))
+  .scale('F#4:dorian')
+  .s('sine')
+  .fm(1.1)
+  .fmh(5.4)
+  .peak(5)
+  .peakfreq(1350)
+  .peakq(2.2)
+  .orbit(1)
+  .lpf(filterHz)
+  .delay(0.35)
+  .delaytime(3 / 8)
+  .delayfeedback(0.42)
+  .pan(perlin)
+  .attack(0.002)
+  .decay(0.26)
+  .sustain(0)
+  .release(0.35)
+  .gain(energyLvl)
+  .velocity(0.4);
