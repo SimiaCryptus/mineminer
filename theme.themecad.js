@@ -1,5 +1,5 @@
 // ThemeCAD theme module for MineMiner — open in https://pcad.cognotik.com/
-// or solve directly with: node .themecad/themecad.mjs solve theme.themecad.js --strict --json
+// or solve directly with: npm run solve:theme
 export default {
   project: 'MineMiner',
 
@@ -10,11 +10,11 @@ export default {
     format: 'oklch',
     scope: ':root',
     switchMode: ['media', 'attribute'],
-    defaultTheme: 'dark',
+    defaultTheme: 'mainMenu',
     fallback: false,
   },
 
-  pcad: `# MineMiner — parametric OKLab colour system (12 themes across dark & light polarities)
+  pcad: `# MineMiner — parametric OKLab colour system (8 Canonical Core + 4 Signature themes)
 space oklab
 units none deg
 gamut srgb
@@ -27,7 +27,9 @@ var surfaceC    = 0.018  locked # shared chroma for elevated surfaces
 var accentDH    = 180    locked # colour-theory hue harmony from brand (180 comp, +-150 split, +-120 triadic)
 var accentC     = 0.12   locked # accent saturation
 var statusL     = 0.72   locked # target lightness for semantic & accent tokens
-var onBrandL    = 0.15   locked # target lightness for foreground on brand
+var warningL    = 0.78   locked # target lightness for warning token
+var warningC    = 0.14   locked # target chroma for warning token
+var onBrandL    = 0.15   locked # target lightness for foreground on brand & accent
 var textL       = 0.90   locked # target lightness for primary body text
 var mutedL      = 0.68   locked # target lightness for muted captions
 var borderL     = 0.48   locked # target lightness for UI borders
@@ -38,7 +40,7 @@ point brand       at #ff9a3c                anchor      # primary action, torch 
 point warmth      at oklch(30% 0.02 265)    orientation # surface tint hue
 point readingGray at oklch(70% 0.012 264)   orientation # hue family for text & borders
 
-# ---- outputs (seeds = default dark Obsidian Vault) ----------------------
+# ---- outputs (seeds = default dark Main Menu / Obsidian Vault) ----------
 point surface1     at oklch(18.5% 0.018 265) derived    # overlay panel
 point surface2     at oklch(21.8% 0.018 265) derived    # inputs, select, inline code
 point surface3     at oklch(25.0% 0.018 265) derived    # buttons
@@ -50,7 +52,9 @@ point borderMuted  at oklch(44% 0.024 264)   derived    # panel & hint borders
 point brandHover   at oklch(82% 0.13 59)     derived    # primary button hover
 point onBrand      at oklch(15% 0.015 59)    derived    # label on primary button
 point accent       at oklch(72% 0.12 239)    derived    # secondary colour-theory harmony accent
+point onAccent     at oklch(15% 0.015 239)   derived    # foreground on accent
 point link         at oklch(72% 0.13 239)    derived    # links, HUD ring, inline code
+point warning      at oklch(78% 0.14 82)     derived    # caution / low lives
 point danger       at oklch(68% 0.16 25)     derived    # detonation, mine ore, scar
 point success      at oklch(74% 0.14 145)    derived    # vault cleared
 point arcane       at oklch(72% 0.14 300)    derived    # quantum collapses (Psi)
@@ -87,11 +91,16 @@ L onBrand = onBrandL weight 0.2
 contrast onBrand brand >= 4.5
 contrast brand canvas  >= 3
 
-# ---- colour-theory secondary accent & link ------------------------------
+# ---- colour-theory secondary accent, onAccent & link --------------------
 dH brand accent = accentDH
 C accent = accentC
 L accent = statusL weight 0.2
 contrast accent canvas >= 4.5
+
+lock H accent onAccent
+C onAccent = 0.015
+L onAccent = onBrandL weight 0.2
+contrast onAccent accent >= 4.5
 
 lock H accent link
 C link = 0.13
@@ -99,6 +108,11 @@ L link = statusL weight 0.2
 contrast link canvas >= 4.5
 
 # ---- semantic game-state colours (gamut-safe across dark & light) -------
+H warning = 82
+C warning = warningC
+L warning = warningL weight 0.2
+contrast warning canvas >= 4.5
+
 H danger = 25
 C danger = 0.16
 L danger = statusL weight 0.2
@@ -115,10 +129,10 @@ L arcane = statusL weight 0.2
 contrast arcane canvas >= 4.5
 
 # =========================================================================
-# DARK THEMES
+# CANONICAL CORE — DARK THEMES
 # =========================================================================
 
-theme dark {
+theme mainMenu {
   canvas      at #0a0c11
   brand       at #ff9a3c
   warmth      at oklch(30% 0.02 265)
@@ -130,13 +144,15 @@ theme dark {
   var surfaceC    = 0.018
   var accentDH    = 180
   var statusL     = 0.72
+  var warningL    = 0.78
+  var warningC    = 0.14
   var onBrandL    = 0.15
   var textL       = 0.90
   var mutedL      = 0.68
   var borderL     = 0.48
 }
 
-theme highContrast {
+theme hardcoreMode {
   canvas      at #030406
   brand       at oklch(86% 0.16 95)
   warmth      at oklch(24% 0.008 265)
@@ -148,6 +164,8 @@ theme highContrast {
   var surfaceC    = 0.006
   var accentDH    = 180
   var statusL     = 0.78
+  var warningL    = 0.84
+  var warningC    = 0.15
   var onBrandL    = 0.12
   var textL       = 0.97
   var mutedL      = 0.78
@@ -163,70 +181,12 @@ theme highContrast {
   brandHover   at oklch(90% 0.14 95)
   onBrand      at oklch(12% 0.015 95)
   accent       at oklch(78% 0.12 275)
+  onAccent     at oklch(12% 0.015 275)
   link         at oklch(78% 0.13 275)
+  warning      at oklch(84% 0.15 82)
 }
 
-theme blueprint {
-  canvas      at oklch(17% 0.055 250)
-  brand       at oklch(74% 0.15 35)
-  warmth      at oklch(32% 0.05 250)
-  readingGray at oklch(78% 0.012 246)
-  var stepL       = 0.034
-  var hoverStep   = 0.06
-  var borderStep  = -0.04
-  var brandHoverL = 0.05
-  var surfaceC    = 0.048
-  var accentDH    = 120
-  var statusL     = 0.74
-  var onBrandL    = 0.16
-  var textL       = 0.92
-  var mutedL      = 0.70
-  var borderL     = 0.50
-  surface1     at oklch(20% 0.048 250)
-  surface2     at oklch(24% 0.048 250)
-  surface3     at oklch(27% 0.048 250)
-  surfaceHover at oklch(33% 0.048 250)
-  text         at oklch(92% 0.008 246)
-  textMuted    at oklch(70% 0.008 246)
-  border       at oklch(50% 0.024 246)
-  borderMuted  at oklch(46% 0.024 246)
-  brandHover   at oklch(79% 0.13 35)
-  onBrand      at oklch(16% 0.015 35)
-  accent       at oklch(74% 0.12 155)
-  link         at oklch(74% 0.13 155)
-}
-
-theme emeraldCavern {
-  canvas      at oklch(16% 0.042 155)
-  brand       at oklch(78% 0.14 72)
-  warmth      at oklch(30% 0.04 155)
-  readingGray at oklch(78% 0.01 152)
-  var stepL       = 0.034
-  var hoverStep   = 0.06
-  var borderStep  = -0.04
-  var brandHoverL = 0.05
-  var surfaceC    = 0.036
-  var accentDH    = -150
-  var statusL     = 0.74
-  var onBrandL    = 0.16
-  var textL       = 0.92
-  var mutedL      = 0.70
-  var borderL     = 0.50
-  surface1     at oklch(19% 0.036 155)
-  surface2     at oklch(23% 0.036 155)
-  surface3     at oklch(26% 0.036 155)
-  surfaceHover at oklch(32% 0.036 155)
-  text         at oklch(92% 0.008 152)
-  textMuted    at oklch(70% 0.008 152)
-  border       at oklch(50% 0.024 152)
-  borderMuted  at oklch(46% 0.024 152)
-  brandHover   at oklch(83% 0.12 72)
-  onBrand      at oklch(16% 0.015 72)
-  accent       at oklch(74% 0.12 282)
-  link         at oklch(74% 0.13 282)
-}
-
-theme amethyst {
+theme synthwave {
   canvas      at oklch(15% 0.058 295)
   brand       at oklch(78% 0.13 185)
   warmth      at oklch(28% 0.05 295)
@@ -238,6 +198,8 @@ theme amethyst {
   var surfaceC    = 0.048
   var accentDH    = 150
   var statusL     = 0.74
+  var warningL    = 0.80
+  var warningC    = 0.14
   var onBrandL    = 0.16
   var textL       = 0.92
   var mutedL      = 0.70
@@ -253,74 +215,84 @@ theme amethyst {
   brandHover   at oklch(83% 0.11 185)
   onBrand      at oklch(16% 0.015 185)
   accent       at oklch(74% 0.12 335)
+  onAccent     at oklch(16% 0.015 335)
   link         at oklch(74% 0.13 335)
+  warning      at oklch(80% 0.14 82)
 }
 
-theme crimsonForge {
-  canvas      at oklch(16% 0.048 15)
-  brand       at oklch(80% 0.15 88)
-  warmth      at oklch(30% 0.042 18)
-  readingGray at oklch(78% 0.01 22)
+theme hydroZone {
+  canvas      at oklch(17% 0.055 250)
+  brand       at oklch(74% 0.15 35)
+  warmth      at oklch(32% 0.05 250)
+  readingGray at oklch(78% 0.012 246)
   var stepL       = 0.034
   var hoverStep   = 0.06
   var borderStep  = -0.04
-  var brandHoverL = 0.045
-  var surfaceC    = 0.04
-  var accentDH    = 155
+  var brandHoverL = 0.05
+  var surfaceC    = 0.048
+  var accentDH    = 120
   var statusL     = 0.74
+  var warningL    = 0.80
+  var warningC    = 0.14
   var onBrandL    = 0.16
   var textL       = 0.92
   var mutedL      = 0.70
   var borderL     = 0.50
-  surface1     at oklch(19.5% 0.04 18)
-  surface2     at oklch(23% 0.04 18)
-  surface3     at oklch(26.5% 0.04 18)
-  surfaceHover at oklch(32.5% 0.04 18)
-  text         at oklch(92% 0.008 22)
-  textMuted    at oklch(70% 0.008 22)
-  border       at oklch(50% 0.024 22)
-  borderMuted  at oklch(46% 0.024 22)
-  brandHover   at oklch(84.5% 0.13 88)
-  onBrand      at oklch(16% 0.015 88)
-  accent       at oklch(74% 0.12 243)
-  link         at oklch(74% 0.13 243)
+  surface1     at oklch(20% 0.048 250)
+  surface2     at oklch(24% 0.048 250)
+  surface3     at oklch(27% 0.048 250)
+  surfaceHover at oklch(33% 0.048 250)
+  text         at oklch(92% 0.008 246)
+  textMuted    at oklch(70% 0.008 246)
+  border       at oklch(50% 0.024 246)
+  borderMuted  at oklch(46% 0.024 246)
+  brandHover   at oklch(79% 0.13 35)
+  onBrand      at oklch(16% 0.015 35)
+  accent       at oklch(74% 0.12 155)
+  onAccent     at oklch(16% 0.015 155)
+  link         at oklch(74% 0.13 155)
+  warning      at oklch(80% 0.14 82)
 }
 
-theme amberCrt {
-  canvas      at oklch(15% 0.028 68)
-  brand       at oklch(80% 0.15 132)
-  warmth      at oklch(28% 0.028 68)
-  readingGray at oklch(78% 0.01 72)
+theme jungleBiome {
+  canvas      at oklch(16% 0.042 155)
+  brand       at oklch(78% 0.14 72)
+  warmth      at oklch(30% 0.04 155)
+  readingGray at oklch(78% 0.01 152)
   var stepL       = 0.034
   var hoverStep   = 0.06
   var borderStep  = -0.04
-  var brandHoverL = 0.045
-  var surfaceC    = 0.024
-  var accentDH    = 180
+  var brandHoverL = 0.05
+  var surfaceC    = 0.036
+  var accentDH    = -150
   var statusL     = 0.74
+  var warningL    = 0.80
+  var warningC    = 0.14
   var onBrandL    = 0.16
   var textL       = 0.92
   var mutedL      = 0.70
   var borderL     = 0.50
-  surface1     at oklch(18.5% 0.024 68)
-  surface2     at oklch(22% 0.024 68)
-  surface3     at oklch(25.5% 0.024 68)
-  surfaceHover at oklch(31.5% 0.024 68)
-  text         at oklch(92% 0.008 72)
-  textMuted    at oklch(70% 0.008 72)
-  border       at oklch(50% 0.024 72)
-  borderMuted  at oklch(46% 0.024 72)
-  brandHover   at oklch(84.5% 0.13 132)
-  onBrand      at oklch(16% 0.015 132)
-  accent       at oklch(74% 0.12 312)
-  link         at oklch(74% 0.13 312)
+  surface1     at oklch(19% 0.036 155)
+  surface2     at oklch(23% 0.036 155)
+  surface3     at oklch(26% 0.036 155)
+  surfaceHover at oklch(32% 0.036 155)
+  text         at oklch(92% 0.008 152)
+  textMuted    at oklch(70% 0.008 152)
+  border       at oklch(50% 0.024 152)
+  borderMuted  at oklch(46% 0.024 152)
+  brandHover   at oklch(83% 0.12 72)
+  onBrand      at oklch(16% 0.015 72)
+  accent       at oklch(74% 0.12 282)
+  onAccent     at oklch(16% 0.015 282)
+  link         at oklch(74% 0.13 282)
+  warning      at oklch(80% 0.14 82)
 }
 
 # =========================================================================
-# LIGHT THEMES
+# CANONICAL CORE — LIGHT THEMES
 # =========================================================================
 
-theme light {
+theme newGame {
   canvas      at oklch(97% 0.006 250)
   brand       at oklch(56% 0.15 52)
   warmth      at oklch(88% 0.012 250)
@@ -332,6 +304,8 @@ theme light {
   var surfaceC    = 0.012
   var accentDH    = 180
   var statusL     = 0.46
+  var warningL    = 0.48
+  var warningC    = 0.11
   var onBrandL    = 0.97
   var textL       = 0.24
   var mutedL      = 0.48
@@ -347,13 +321,15 @@ theme light {
   brandHover   at oklch(50% 0.13 52)
   onBrand      at oklch(97% 0.015 52)
   accent       at oklch(46% 0.12 232)
+  onAccent     at oklch(97% 0.015 232)
   link         at oklch(46% 0.13 232)
+  warning      at oklch(48% 0.11 82)
   danger       at oklch(46% 0.16 25)
   success      at oklch(46% 0.14 145)
   arcane       at oklch(46% 0.14 300)
 }
 
-theme terracotta {
+theme questLog {
   canvas      at oklch(95% 0.028 68)
   brand       at oklch(48% 0.12 205)
   warmth      at oklch(86% 0.032 68)
@@ -365,6 +341,8 @@ theme terracotta {
   var surfaceC    = 0.032
   var accentDH    = 155
   var statusL     = 0.45
+  var warningL    = 0.47
+  var warningC    = 0.11
   var onBrandL    = 0.97
   var textL       = 0.24
   var mutedL      = 0.46
@@ -380,13 +358,15 @@ theme terracotta {
   brandHover   at oklch(42% 0.10 205)
   onBrand      at oklch(97% 0.015 205)
   accent       at oklch(45% 0.12 0)
+  onAccent     at oklch(97% 0.015 0)
   link         at oklch(45% 0.13 0)
+  warning      at oklch(47% 0.11 82)
   danger       at oklch(45% 0.16 25)
   success      at oklch(45% 0.14 145)
   arcane       at oklch(45% 0.14 300)
 }
 
-theme matcha {
+theme powerUp {
   canvas      at oklch(95.5% 0.026 128)
   brand       at oklch(46% 0.15 350)
   warmth      at oklch(86% 0.03 128)
@@ -398,6 +378,8 @@ theme matcha {
   var surfaceC    = 0.028
   var accentDH    = -120
   var statusL     = 0.45
+  var warningL    = 0.47
+  var warningC    = 0.11
   var onBrandL    = 0.97
   var textL       = 0.24
   var mutedL      = 0.46
@@ -413,10 +395,84 @@ theme matcha {
   brandHover   at oklch(40% 0.13 350)
   onBrand      at oklch(97% 0.015 350)
   accent       at oklch(45% 0.12 230)
+  onAccent     at oklch(97% 0.015 230)
   link         at oklch(45% 0.13 230)
+  warning      at oklch(47% 0.11 82)
   danger       at oklch(45% 0.16 25)
   success      at oklch(45% 0.14 145)
   arcane       at oklch(45% 0.14 300)
+}
+
+# =========================================================================
+# TIER C SIGNATURE THEMES (DARK & LIGHT)
+# =========================================================================
+
+theme crimsonForge {
+  canvas      at oklch(16% 0.048 15)
+  brand       at oklch(80% 0.15 88)
+  warmth      at oklch(30% 0.042 18)
+  readingGray at oklch(78% 0.01 22)
+  var stepL       = 0.034
+  var hoverStep   = 0.06
+  var borderStep  = -0.04
+  var brandHoverL = 0.045
+  var surfaceC    = 0.04
+  var accentDH    = 155
+  var statusL     = 0.74
+  var warningL    = 0.80
+  var warningC    = 0.14
+  var onBrandL    = 0.16
+  var textL       = 0.92
+  var mutedL      = 0.70
+  var borderL     = 0.50
+  surface1     at oklch(19.5% 0.04 18)
+  surface2     at oklch(23% 0.04 18)
+  surface3     at oklch(26.5% 0.04 18)
+  surfaceHover at oklch(32.5% 0.04 18)
+  text         at oklch(92% 0.008 22)
+  textMuted    at oklch(70% 0.008 22)
+  border       at oklch(50% 0.024 22)
+  borderMuted  at oklch(46% 0.024 22)
+  brandHover   at oklch(84.5% 0.13 88)
+  onBrand      at oklch(16% 0.015 88)
+  accent       at oklch(74% 0.12 243)
+  onAccent     at oklch(16% 0.015 243)
+  link         at oklch(74% 0.13 243)
+  warning      at oklch(80% 0.14 82)
+}
+
+theme amberCrt {
+  canvas      at oklch(15% 0.028 68)
+  brand       at oklch(80% 0.15 132)
+  warmth      at oklch(28% 0.028 68)
+  readingGray at oklch(78% 0.01 72)
+  var stepL       = 0.034
+  var hoverStep   = 0.06
+  var borderStep  = -0.04
+  var brandHoverL = 0.045
+  var surfaceC    = 0.024
+  var accentDH    = 180
+  var statusL     = 0.74
+  var warningL    = 0.80
+  var warningC    = 0.14
+  var onBrandL    = 0.16
+  var textL       = 0.92
+  var mutedL      = 0.70
+  var borderL     = 0.50
+  surface1     at oklch(18.5% 0.024 68)
+  surface2     at oklch(22% 0.024 68)
+  surface3     at oklch(25.5% 0.024 68)
+  surfaceHover at oklch(31.5% 0.024 68)
+  text         at oklch(92% 0.008 72)
+  textMuted    at oklch(70% 0.008 72)
+  border       at oklch(50% 0.024 72)
+  borderMuted  at oklch(46% 0.024 72)
+  brandHover   at oklch(84.5% 0.13 132)
+  onBrand      at oklch(16% 0.015 132)
+  accent       at oklch(74% 0.12 312)
+  onAccent     at oklch(16% 0.015 312)
+  link         at oklch(74% 0.13 312)
+  warning      at oklch(80% 0.14 82)
 }
 
 theme sakura {
@@ -431,6 +487,8 @@ theme sakura {
   var surfaceC    = 0.024
   var accentDH    = -145
   var statusL     = 0.45
+  var warningL    = 0.47
+  var warningC    = 0.11
   var onBrandL    = 0.97
   var textL       = 0.24
   var mutedL      = 0.46
@@ -446,7 +504,9 @@ theme sakura {
   brandHover   at oklch(42% 0.13 268)
   onBrand      at oklch(97% 0.015 268)
   accent       at oklch(45% 0.12 123)
+  onAccent     at oklch(97% 0.015 123)
   link         at oklch(45% 0.13 123)
+  warning      at oklch(47% 0.11 82)
   danger       at oklch(45% 0.16 25)
   success      at oklch(45% 0.14 145)
   arcane       at oklch(45% 0.14 300)
@@ -464,6 +524,8 @@ theme ochrePaper {
   var surfaceC    = 0.03
   var accentDH    = 180
   var statusL     = 0.45
+  var warningL    = 0.47
+  var warningC    = 0.11
   var onBrandL    = 0.97
   var textL       = 0.24
   var mutedL      = 0.46
@@ -479,7 +541,9 @@ theme ochrePaper {
   brandHover   at oklch(44% 0.14 28)
   onBrand      at oklch(97% 0.015 28)
   accent       at oklch(45% 0.12 208)
+  onAccent     at oklch(97% 0.015 208)
   link         at oklch(45% 0.13 208)
+  warning      at oklch(47% 0.11 82)
   danger       at oklch(45% 0.16 25)
   success      at oklch(45% 0.14 145)
   arcane       at oklch(45% 0.14 300)

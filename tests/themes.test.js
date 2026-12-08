@@ -15,13 +15,44 @@ import {
 
 const rootDir = dirname(dirname(fileURLToPath(import.meta.url)));
 
-test('ThemeCAD manifest exposes diverse dark and light themes with valid swatches', () => {
-  assert.ok(manifestThemes.length >= 6, 'expected at least 6 themes');
-  assert.equal(defaultTheme, 'dark');
+const CANONICAL_CORE = [
+  'mainMenu',
+  'newGame',
+  'hardcoreMode',
+  'synthwave',
+  'hydroZone',
+  'jungleBiome',
+  'questLog',
+  'powerUp',
+];
+
+const CORE_TOKENS = [
+  '--color-canvas',
+  '--color-surface-1',
+  '--color-surface-2',
+  '--color-text',
+  '--color-text-muted',
+  '--color-border',
+  '--color-brand',
+  '--color-brand-hover',
+  '--color-accent',
+  '--color-on-accent',
+  '--color-link',
+  '--color-success',
+  '--color-warning',
+  '--color-danger',
+];
+
+test('ThemeCAD manifest exposes all 8 Canonical Core themes, 14 Core UI Tokens, and valid swatches', () => {
+  assert.ok(manifestThemes.length >= 8, 'expected at least 8 themes');
+  assert.equal(defaultTheme, 'mainMenu');
+  for (const id of CANONICAL_CORE) {
+    assert.ok(themeIds.includes(id), `expected Canonical Core theme ${id}`);
+  }
   const darkCount = manifestThemes.filter((t) => t.colorScheme === 'dark').length;
   const lightCount = manifestThemes.filter((t) => t.colorScheme === 'light').length;
-  assert.ok(darkCount >= 4, 'expected multiple dark themes');
-  assert.ok(lightCount >= 4, 'expected multiple light themes');
+  assert.ok(darkCount >= 5, 'expected at least 5 dark themes');
+  assert.ok(lightCount >= 3, 'expected at least 3 light themes');
 
   const hexRe = /^#[0-9a-f]{6}$/i;
   for (const t of manifestThemes) {
@@ -29,21 +60,26 @@ test('ThemeCAD manifest exposes diverse dark and light themes with valid swatche
     for (const key of ['canvas', 'surface', 'text', 'brand', 'accent']) {
       assert.match(t.swatches[key], hexRe, `${t.id}.swatches.${key} should be a 6-digit hex`);
     }
+    for (const tok of CORE_TOKENS) {
+      assert.ok(t.tokens[tok], `${t.id} must define core token ${tok}`);
+    }
   }
 });
 
 test('themes.js dynamically mirrors manifest themes and handles auto/unknown ids', () => {
   assert.deepEqual(THEMES, ['auto', ...themeIds]);
-  assert.equal(themeFromSetting('dark'), 'dark');
+  assert.equal(themeFromSetting('mainMenu'), 'mainMenu');
   assert.equal(themeFromSetting('system'), 'auto');
   assert.equal(themeFromSetting('nonexistent'), 'auto');
   assert.equal(themeLabel('auto'), 'Follow system');
-  assert.equal(themeLabel('emeraldCavern'), 'Emerald Cavern');
-  assert.equal(isLightTheme('dark'), false);
-  assert.equal(isLightTheme('light'), true);
+  assert.equal(themeLabel('jungleBiome'), 'Jungle Biome');
+  assert.equal(isLightTheme('mainMenu'), false);
+  assert.equal(isLightTheme('newGame'), true);
+  assert.equal(isLightTheme('questLog'), true);
+  assert.equal(isLightTheme('powerUp'), true);
   assert.equal(isLightTheme('sakura'), true);
   assert.equal(THEME_GROUPS.length, 3);
-  assert.equal(applyTheme('blueprint'), 'blueprint');
+  assert.equal(applyTheme('hydroZone'), 'hydroZone');
 });
 
 test('generated tokens.css has valid in-range oklch values for every theme', () => {
@@ -55,5 +91,8 @@ test('generated tokens.css has valid in-range oklch values for every theme', () 
       css.includes(`[data-theme="${id}"]`) || css.includes(`[data-theme='${id}']`),
       `tokens.css should emit selector for ${id}`
     );
+  }
+  for (const tok of CORE_TOKENS) {
+    assert.ok(css.includes(`${tok}:`), `tokens.css should define ${tok}`);
   }
 });

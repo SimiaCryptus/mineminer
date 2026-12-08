@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { EventBus } from './EventBus.js';
-import { applyTheme, themeLabel, THEMES } from './themes.js';
+import { themeLabel, THEMES } from './themes.js';
+import { themes as manifestThemes } from './theme-manifest.js';
+import { createThemeSync } from './themeSync.js';
 import {
   boardFromSettings,
   livesFromSetting,
@@ -64,7 +66,17 @@ export class App {
     this.settings = loadSettings();
     this.bus = new EventBus();
     // Paint the palette before anything samples it: SceneRig reads the CSS tokens.
-    applyTheme(this.settings.theme);
+    this.themeSync = createThemeSync({
+      gameId: 'mineminer',
+      themes: manifestThemes,
+      legacyStorageKeys: ['mineminer-theme'],
+      legacySettingsKey: 'mineminer.settings',
+      onApply: (_themeId, meta) => {
+        this.settings = { ...this.settings, theme: meta.choice };
+        this.rig?.applyTheme();
+        this.overlay?.syncTheme(meta.choice);
+      },
+    });
 
     this.rig = new SceneRig(canvas);
     this.rig.setEffects(this.settings.effects);
@@ -129,10 +141,6 @@ export class App {
     this.bus.on('board:started', () => this.hud.setHint(''));
 
     window.addEventListener('hashchange', () => this.startFromHash());
-    // 'Follow system' has to re-sample the tokens when the OS preference flips.
-    window.matchMedia?.('(prefers-color-scheme: light)')?.addEventListener?.('change', () => {
-      if (this.settings.theme === 'auto') this.rig.applyTheme();
-    });
     if (!this.startFromHash()) this.startBoard(this.specFromSettings(), randomSeedString());
 
     this.last = performance.now();
@@ -565,16 +573,14 @@ export class App {
     }
   }
   // ----------------------------------------------------------------- themes
-  /** Selects a palette from themes.css: one attribute on <html>, then re-tint the scene. */
+  /** Selects a palette from tokens.css via themeSync and re-tints the 3D scene. */
   setTheme(theme) {
-    const id = applyTheme(theme);
-    this.settings = { ...this.settings, theme: id };
-    saveSettings(this.settings);
-    this.rig.applyTheme();
-    return id;
+    this.themeSync.select(theme);
+    return this.themeSync.getChoice();
   }
   cycleTheme(dir = 1) {
-    const at = THEMES.indexOf(this.settings.theme);
+    const current = this.themeSync.getChoice();
+    const at = THEMES.indexOf(current);
     const next = THEMES[((at < 0 ? 0 : at) + dir + THEMES.length) % THEMES.length];
     this.hud.flash(`Theme: ${themeLabel(this.setTheme(next))}`);
   }
@@ -621,8 +627,7 @@ export class App {
     saveSettings(next);
     this.audio.setVolume(next.volume);
     if (prev.theme !== next.theme) {
-      applyTheme(next.theme);
-      this.rig.applyTheme();
+      this.themeSync.select(next.theme);
     }
     if (prev.effects !== next.effects) this.rig.setEffects(next.effects);
     if (this.board) {

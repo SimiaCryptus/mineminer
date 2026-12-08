@@ -239,6 +239,6 @@ tartlet-player {
   --tt-muted: var(--color-text-muted);
   --tt-border: var(--color-border);
   --tt-error: var(--color-danger);
-  --tt-warning: var(--color-brand);
+  --tt-warning: var(--color-warning, var(--color-brand));
   --tt-info: var(--color-accent);
 }

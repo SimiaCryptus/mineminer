@@ -1,9 +1,9 @@
 /*
- * Every colour comes from themes.css (Point-CAD tokens, selected by `data-theme`
+ * Every colour comes from tokens.css (ThemeCAD tokens, selected by `data-theme`
  * on <html>). The aliases below are the only place a --color-* token is read, so a
  * theme switch is one attribute and nothing else in the app has to know about it.
  * The literal after each token is the original dark palette, used only if
- * themes.css fails to load.
+ * tokens.css fails to load.
  */
 :root {
   --bg: var(--color-canvas, #0a0c11);
@@ -22,7 +22,7 @@
   --danger: var(--color-danger, #ff4646);
   --success: var(--color-success, #3ddc5a);
   --arcane: var(--color-arcane, #b57bff);
-  color-scheme: dark light;
+  color-scheme: dark;
   font-family:
     system-ui,
     -apple-system,
@@ -31,27 +31,30 @@
     sans-serif;
 }
 
-/* Light-canvas strands: scrollbars, select popups and range tracks follow the theme. */
-:root[data-theme='light'],
-:root[data-theme='sakura'],
-:root[data-theme='azulejo'],
-:root[data-theme='talavera'],
-:root[data-theme='marigold'],
-:root[data-theme='aegean'],
-:root[data-theme='sapmi'],
-:root[data-theme='ndebele'],
-:root[data-theme='porcelain'],
-:root[data-theme='cochineal'],
-:root[data-theme='solarpunk'],
-:root[data-theme='lothlorien'],
-:root[data-theme='spice'] {
-  color-scheme: light dark;
+/* Polarity-matched color-scheme so scrollbars, select popups and range tracks follow the theme. */
+:root[data-theme-scheme='dark'],
+:root[data-theme='mainMenu'],
+:root[data-theme='hardcoreMode'],
+:root[data-theme='synthwave'],
+:root[data-theme='hydroZone'],
+:root[data-theme='jungleBiome'],
+:root[data-theme='crimsonForge'],
+:root[data-theme='amberCrt'] {
+  color-scheme: dark;
 }
 
-/* 'Follow system' (no data-theme) resolves to the light block in themes.css. */
+:root[data-theme-scheme='light'],
+:root[data-theme='newGame'],
+:root[data-theme='questLog'],
+:root[data-theme='powerUp'],
+:root[data-theme='sakura'],
+:root[data-theme='ochrePaper'] {
+  color-scheme: light;
+}
+
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
-    color-scheme: light dark;
+    color-scheme: light;
   }
 }
 

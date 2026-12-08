@@ -65,8 +65,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
   quantumLives: 'inf',
   // Numbers whose neighbourhood is fully resolved stop being drawn.
   hideSatisfied: true,
-  // Colour theme: an id from themes.css, or 'auto' to follow the OS preference.
-  theme: 'dark',
+  // Colour theme: managed by themeSync.js via cognotik:theme ('auto' or canonical/signature id).
+  theme: 'auto',
   effects: 'med', // 'low' | 'med' | 'high'
   volume: 0.6,
   colourblind: false,
@@ -87,7 +87,8 @@ export function loadSettings() {
 
 export function saveSettings(settings) {
   try {
-    globalThis.localStorage?.setItem(KEY, JSON.stringify({ ...settings, version: VERSION }));
+    const { theme: _theme, ...rest } = settings;
+    globalThis.localStorage?.setItem(KEY, JSON.stringify({ ...rest, version: VERSION }));
   } catch {
     /* storage unavailable */
   }

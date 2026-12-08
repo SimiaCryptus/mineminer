@@ -93,6 +93,15 @@ export class Overlay {
     this.el.classList.remove('hidden');
   }
 
+  syncTheme(choice) {
+    if (this.current) this.current = { ...this.current, theme: choice };
+    const sel = this.panel.querySelector('select[name="theme"]');
+    if (sel && sel.value !== choice) {
+      const hasOpt = Array.from(sel.options).some((o) => o.value === choice);
+      if (hasOpt) sel.value = choice;
+    }
+  }
+
   hide() {
     if (!this.isOpen()) return;
     this.el.classList.add('hidden');
@@ -211,9 +220,9 @@ export class Overlay {
         </p>
          <p class="sub">
            <b>Colour theme</b> repaints the whole game — interface, fog, vault steel and lighting —
-           from one solved palette in <code>themes.css</code>. “Follow system” tracks your OS
-           light/dark preference; the strands are constraint-solved variations on the same design
-           system, so every one keeps the contrast floors of the default vault. Press
+           from one solved palette in <code>tokens.css</code>. “Follow system” tracks your OS
+           light/dark preference; every theme is constraint-solved in ThemeCAD so all keep the
+           contrast floors of the default vault. Press
            <code>T</code> (<code>Shift+T</code> to go back) or use the 🎨 button to flip through them
            without opening this panel.
          </p>
