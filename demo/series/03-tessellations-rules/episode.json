@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-tessellations-rules",
+  "title": "Episode 3 — Tessellations, Weights & Quantum Grace",
+  "projectName": "MineMiner",
+  "generatedAt": "2026-12-08T14:36:33.716Z",
+  "theme": "dark",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 3: Hexagonal prisms, truncated octahedra, and rules",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "The Vault & Settings panel with tessellation, weights, and Quantum lives.",
+          "imageRelPath": "screenshots/01-settings-panel.png",
+          "alt": "The Vault & Settings panel with tessellation, weights, and Quantum lives."
+        },
+        {
+          "kind": "screenshot",
+          "text": "A 3D vault tiled with hexagonal prisms (20 neighbours).",
+          "imageRelPath": "screenshots/02-hex-vault.png",
+          "alt": "A 3D vault tiled with hexagonal prisms (20 neighbours)."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Carving into a hexagonal prism vault reveals floating counts.",
+          "imageRelPath": "screenshots/03-hex-carved.png",
+          "alt": "Carving into a hexagonal prism vault reveals floating counts."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Truncated octahedra tiling — 14 face- and edge-sharing neighbours.",
+          "imageRelPath": "screenshots/04-bcc-vault.png",
+          "alt": "Truncated octahedra tiling — 14 face- and edge-sharing neighbours."
+        }
+      ],
+      "durationMs": 45953
+    }
+  ]
+}

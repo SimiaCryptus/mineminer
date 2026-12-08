@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-themes-and-victory",
+  "title": "Episode 4 — Themes & Clearing a Vault",
+  "projectName": "MineMiner",
+  "generatedAt": "2026-12-08T14:36:52.761Z",
+  "theme": "dark",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 3
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 4: Live theme switching and clearing a vault to victory",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Cyberdeck theme — phosphor green vault and HUD.",
+          "imageRelPath": "screenshots/01-theme-cyberdeck.png",
+          "alt": "Cyberdeck theme — phosphor green vault and HUD."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Sakura theme — light washi paper and plum palette.",
+          "imageRelPath": "screenshots/02-theme-sakura.png",
+          "alt": "Sakura theme — light washi paper and plum palette."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Victory overlay with star rating, timing, collapses, and seed.",
+          "imageRelPath": "screenshots/03-vault-cleared.png",
+          "alt": "Victory overlay with star rating, timing, collapses, and seed."
+        }
+      ],
+      "durationMs": 18905
+    }
+  ]
+}

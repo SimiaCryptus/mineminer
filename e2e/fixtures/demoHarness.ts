@@ -1,187 +1,64 @@
-import { existsSync, readFileSync, statSync } from "node:fs";
-import http from "node:http";
 import path from "node:path";
 import type { Page } from "@playwright/test";
-import { DemoReport } from "../demoReport";
-import { DemoNarrator } from "../narrator";
-import { createSplashHelpers } from "./splash";
-import { demoClick, demoSelect, demoType, installDemoCursor } from "./uiMotion";
+import {
+  createDemoHarness,
+  createThreeVendorConfig,
+  demoClick,
+  demoClickCanvas,
+  demoClickPoint,
+  demoDragCanvas,
+  demoHoverPoint,
+  demoPressKey,
+  demoSelect,
+  demoSetRange,
+  demoType,
+  installDemoCursor,
+  type EpisodeContext,
+} from "@cognotik/e2e-demo-kit";
 
-export { demoClick, demoSelect, demoType, installDemoCursor };
+export {
+  demoClick,
+  demoClickCanvas,
+  demoClickPoint,
+  demoDragCanvas,
+  demoHoverPoint,
+  demoPressKey,
+  demoSelect,
+  demoSetRange,
+  demoType,
+  installDemoCursor,
+  type EpisodeContext,
+};
 
-const PROJECT_NAME = "MineMiner";
-const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
 const E2E_ROOT = path.resolve(import.meta.dirname, "..");
-const THREE_DIR = path.join(E2E_ROOT, "node_modules", "three");
-
-export const DEMO_ROOT = path.join(REPO_ROOT, "demo");
-export const SERIES_DIR = path.join(DEMO_ROOT, "series");
+const REPO_ROOT = path.resolve(E2E_ROOT, "..");
 const TOKENS_CSS_PATH = path.join(REPO_ROOT, "styles", "themes.css");
 
-const splash = createSplashHelpers({
+export const harness = createDemoHarness({
+  projectName: "MineMiner",
   brandLabel: "MineMiner · 3D Minesweeper",
+  repoRoot: REPO_ROOT,
   repoUrl: "https://games.cognotik.com/games/mineminer/index.html",
   installCmd: "npm run dev",
   tokensCssPath: TOKENS_CSS_PATH,
+  defaultTheme: "dark",
+  server: createThreeVendorConfig(
+    E2E_ROOT,
+    "https://cdn.jsdelivr.net/npm/three@0.160.0/",
+  ),
 });
 
-export const { showIntroSplash, showOutroSplash } = splash;
+export const {
+  DEMO_ROOT,
+  SERIES_DIR,
+  setupEpisode,
+  defineEpisode,
+  showIntroSplash,
+  showOutroSplash,
+  buildSeriesIndex,
+} = harness;
 
-const MIME_TYPES: Record<string, string> = {
-  ".html": "text/html; charset=utf-8",
-  ".js": "application/javascript; charset=utf-8",
-  ".mjs": "application/javascript; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".json": "application/json; charset=utf-8",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".ico": "image/x-icon",
-  ".woff2": "font/woff2",
-};
-
-interface LocalServer {
-  url: string;
-  stop: () => Promise<void>;
-}
-
-async function startMineMinerServer(): Promise<LocalServer> {
-  const hasLocalThree = existsSync(path.join(THREE_DIR, "build", "three.module.js"));
-
-  const server = http.createServer((req, res) => {
-    const rawUrl = req.url ?? "/";
-    const pathname = decodeURIComponent(rawUrl.split("?")[0] || "/");
-
-    let filePath: string;
-    if (hasLocalThree && pathname.startsWith("/__vendor/three/")) {
-      const rel = pathname.slice("/__vendor/three/".length);
-      filePath = path.resolve(THREE_DIR, rel);
-      if (!filePath.startsWith(THREE_DIR)) {
-        res.writeHead(403);
-        res.end("Forbidden");
-        return;
-      }
-    } else {
-      const rel = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
-      filePath = path.resolve(REPO_ROOT, rel);
-      if (!filePath.startsWith(REPO_ROOT)) {
-        res.writeHead(403);
-        res.end("Forbidden");
-        return;
-      }
-    }
-
-    if (!existsSync(filePath) || statSync(filePath).isDirectory()) {
-      res.writeHead(404);
-      res.end("Not found");
-      return;
-    }
-
-    const ext = path.extname(filePath).toLowerCase();
-    const contentType = MIME_TYPES[ext] ?? "application/octet-stream";
-
-    if (hasLocalThree && filePath === path.join(REPO_ROOT, "index.html")) {
-      const html = readFileSync(filePath, "utf8").replaceAll(
-        "https://cdn.jsdelivr.net/npm/three@0.160.0/",
-        "/__vendor/three/",
-      );
-      res.writeHead(200, {
-        "Content-Type": contentType,
-        "Cache-Control": "no-store",
-      });
-      res.end(html);
-      return;
-    }
-
-    res.writeHead(200, {
-      "Content-Type": contentType,
-      "Cache-Control": "no-store",
-    });
-    res.end(readFileSync(filePath));
-  });
-
-  await new Promise<void>((resolve) => {
-    server.listen(0, "127.0.0.1", () => resolve());
-  });
-  const addr = server.address();
-  if (!addr || typeof addr === "string") {
-    throw new Error("Failed to bind local MineMiner server");
-  }
-  const url = `http://127.0.0.1:${addr.port}/`;
-  return {
-    url,
-    stop: () =>
-      new Promise<void>((resolve, reject) => {
-        server.close((err) => (err ? reject(err) : resolve()));
-      }),
-  };
-}
-
-export interface EpisodeContext {
-  slug: string;
-  title: string;
-  appUrl: string;
-  demo: DemoReport;
-  narrator: DemoNarrator;
-  stopAll: (passed: boolean, rawVideoPath?: string) => Promise<void>;
-}
-
-export async function setupEpisode(options: {
-  slug: string;
-  title: string;
-  narrationLines: readonly string[];
-}): Promise<EpisodeContext> {
-  const episodeDir = path.join(SERIES_DIR, options.slug);
-  const demo = new DemoReport({
-    demoDir: episodeDir,
-    demoRoot: DEMO_ROOT,
-    title: options.title,
-    projectName: PROJECT_NAME,
-    tokensCssPath: TOKENS_CSS_PATH,
-  });
-  const narrator = new DemoNarrator();
-
-  demo.init();
-  await narrator.prerender(options.narrationLines);
-
-  if (process.env.DEMO_THEME?.trim()) {
-    demo.setTheme(process.env.DEMO_THEME.trim());
-  } else {
-    demo.setTheme("dark");
-  }
-
-  const server = await startMineMinerServer();
-
-  return {
-    slug: options.slug,
-    title: options.title,
-    appUrl: server.url,
-    demo,
-    narrator,
-    stopAll: async (passed: boolean, rawVideoPath?: string) => {
-      try {
-        if (passed && narrator.enabled && rawVideoPath) {
-          const composed = narrator.composeVideo(
-            rawVideoPath,
-            demo.demoDir,
-            "video",
-          );
-          demo.setVideo({
-            videoRelPath: path.basename(composed.videoPath),
-            srtRelPath: path.basename(composed.srtPath),
-            vttRelPath: path.basename(composed.vttPath),
-            ttsProvider: composed.provider,
-            durationSec: composed.durationSec,
-            cueCount: composed.cueCount,
-          });
-        }
-      } finally {
-        narrator.cleanup();
-        demo.write();
-        await server.stop();
-      }
-    },
-  };
-}
+// --- MineMiner-specific gameplay & 3D canvas helpers ---
 
 /** Wait until Three.js and window.mineminer have rendered the vault. */
 export async function waitForVaultReady(page: Page): Promise<void> {
@@ -355,14 +232,4 @@ export async function demoOrbit(
   }
   await page.mouse.up({ button: "left" });
   if (paced) await page.waitForTimeout(300);
-}
-
-export async function demoPressKey(
-  page: Page,
-  key: string,
-  paced: boolean,
-  postDelayMs = 450,
-): Promise<void> {
-  await page.keyboard.press(key);
-  if (paced) await page.waitForTimeout(postDelayMs);
 }
