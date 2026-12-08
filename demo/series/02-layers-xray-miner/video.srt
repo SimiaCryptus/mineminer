@@ -1,24 +1,24 @@
 1
-00:00:03,835 --> 00:00:12,955
+00:00:03,924 --> 00:00:13,044
 Reading a deep three-dimensional vault takes the right lens. MineMiner gives you layer slicing, X-ray vision, and a first-person Miner view.
 
 2
-00:00:13,409 --> 00:00:19,249
+00:00:13,498 --> 00:00:19,338
 First, let's carve out an opening so we have floating numbers and an interior pocket to inspect.
 
 3
-00:00:20,179 --> 00:00:30,339
+00:00:20,208 --> 00:00:30,368
 Pressing a number key isolates a single horizontal slice, turning a 3D puzzle into a crisp 2D cross-section. Press zero to restore the full vault.
 
 4
-00:00:30,795 --> 00:00:37,995
+00:00:30,823 --> 00:00:38,023
 Holding Alt enables X-ray vision, fading outer stone blocks so you can read glowing numbers deep inside the rock.
 
 5
-00:00:38,449 --> 00:00:45,729
+00:00:38,476 --> 00:00:45,756
 Once you have tunnelled out a pocket, press V to drop into first-person Miner view and look around from inside the vault itself.
 
 6
-00:00:46,183 --> 00:00:53,063
+00:00:46,211 --> 00:00:53,091
 Switch seamlessly between diorama orbit and first-person exploration whenever a deduction calls for a closer look.
 

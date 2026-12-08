@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-themes-and-victory",
+  "title": "Episode 4 — Themes & Clearing a Vault",
+  "projectName": "MineMiner",
+  "generatedAt": "2026-12-08T15:25:35.951Z",
+  "clockOriginEpochMs": 1796743480263,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 49440,
+    "rawVideoDurationMs": 48920
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2513,
+      "durationMs": 2511,
+      "label": "Themes & Clearing a Vault"
+    },
+    "gameplay": {
+      "startMs": 2513,
+      "endMs": 45108,
+      "durationMs": 42595,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 45108,
+      "endMs": 49011,
+      "durationMs": 3903,
+      "label": "Explore MineMiner · 3D Minesweeper"
+    },
+    "sections": [
+      {
+        "title": "Episode 4: Live theme switching and clearing a vault to victory",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 49013,
+        "durationMs": 57834
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Themes & Clearing a Vault",
+      "startMs": 2,
+      "endMs": 2513,
+      "box": {
+        "x": 164.3,
+        "y": 306.3,
+        "width": 1111.5,
+        "height": 405.6,
+        "normX": 0.1141,
+        "normY": 0.3063,
+        "normWidth": 0.7719,
+        "normHeight": 0.4056
+      },
+      "data": {
+        "badge": "Episode 4",
+        "title": "Themes & Clearing a Vault",
+        "subtitle": "Repaint the 3D scene with 35 ThemeCAD palettes and finish a complete vault run.",
+        "commands": [
+          "T Cycle Theme",
+          "Clear Vault",
+          "Share Seed"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2511
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3794,
+      "endMs": 12754,
+      "durationMs": 8960,
+      "data": {
+        "cueIndex": 1,
+        "text": "MineMiner includes thirty-five constraint-solved colour themes that repaint the entire interface, fog, vault steel, and lighting in one click.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 13209,
+      "endMs": 21289,
+      "durationMs": 8080,
+      "data": {
+        "cueIndex": 2,
+        "text": "Click the palette button or press T to step through strands from Cyberdeck phosphor green to Ukiyo-e indigo and sunlit Sakura.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "click",
+      "label": "🎨",
+      "startMs": 14731,
+      "endMs": 15378,
+      "point": {
+        "x": 1354.7,
+        "y": 32,
+        "normX": 0.9407,
+        "normY": 0.032
+      },
+      "box": {
+        "x": 1333.7,
+        "y": 14,
+        "width": 42,
+        "height": 36,
+        "normX": 0.9262,
+        "normY": 0.014,
+        "normWidth": 0.0291,
+        "normHeight": 0.036
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn theme",
+        "text": "🎨"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 13209
+      },
+      "id": 4,
+      "durationMs": 647
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-cyberdeck",
+      "startMs": 16244,
+      "endMs": 16895,
+      "data": {
+        "slug": "theme-cyberdeck",
+        "narrative": "Cyberdeck theme — phosphor green vault and HUD.",
+        "imageRelPath": "screenshots/01-theme-cyberdeck.png",
+        "index": 1
+      },
+      "id": 5,
+      "durationMs": 651
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-sakura",
+      "startMs": 17758,
+      "endMs": 18274,
+      "data": {
+        "slug": "theme-sakura",
+        "narrative": "Sakura theme — light washi paper and plum palette.",
+        "imageRelPath": "screenshots/02-theme-sakura.png",
+        "index": 2
+      },
+      "id": 6,
+      "durationMs": 516
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 21742,
+      "endMs": 28862,
+      "durationMs": 7120,
+      "data": {
+        "cueIndex": 3,
+        "text": "Now let's clear this compact vault. Each safe strike chips away the remaining blocks until only the mines are left.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
+    },
+    {
+      "kind": "screenshot",
+      "label": "vault-cleared",
+      "startMs": 29322,
+      "endMs": 30114,
+      "data": {
+        "slug": "vault-cleared",
+        "narrative": "Victory overlay with star rating, timing, collapses, and seed.",
+        "imageRelPath": "screenshots/03-vault-cleared.png",
+        "index": 3
+      },
+      "id": 8,
+      "durationMs": 792
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 30114,
+      "endMs": 38914,
+      "durationMs": 8800,
+      "data": {
+        "cueIndex": 4,
+        "text": "Vault cleared! The summary card tracks your stars, elapsed time, quantum collapses, largest cascade, and a shareable seed link.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 9
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 39369,
+      "endMs": 44649,
+      "durationMs": 5280,
+      "data": {
+        "cueIndex": 5,
+        "text": "Thanks for watching the MineMiner demo series. Open a vault in your browser and start digging.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 10
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore MineMiner · 3D Minesweeper",
+      "startMs": 45108,
+      "endMs": 49011,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore MineMiner · 3D Minesweeper",
+        "repoUrl": "https://games.cognotik.com/games/mineminer/index.html",
+        "installCmd": "npm run dev",
+        "theme": "synthwave",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 11,
+      "durationMs": 3903
+    }
+  ]
+}

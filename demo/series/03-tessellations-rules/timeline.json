@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-tessellations-rules",
+  "title": "Episode 3 — Tessellations, Weights & Quantum Grace",
+  "projectName": "MineMiner",
+  "generatedAt": "2026-12-08T15:24:31.388Z",
+  "clockOriginEpochMs": 1796743387683,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 69847,
+    "rawVideoDurationMs": 64960
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2525,
+      "durationMs": 2523,
+      "label": "Tessellations & Quantum Grace"
+    },
+    "gameplay": {
+      "startMs": 2525,
+      "endMs": 69809,
+      "durationMs": 67284,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 69809,
+      "endMs": 73711,
+      "durationMs": 3902,
+      "label": "Explore MineMiner · 3D Minesweeper"
+    },
+    "sections": [
+      {
+        "title": "Episode 3: Hexagonal prisms, truncated octahedra, and rules",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 73711,
+        "durationMs": 73794
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Tessellations & Quantum Grace",
+      "startMs": 2,
+      "endMs": 2525,
+      "box": {
+        "x": 168.4,
+        "y": 316.7,
+        "width": 1103.2,
+        "height": 402.6,
+        "normX": 0.1169,
+        "normY": 0.3167,
+        "normWidth": 0.7661,
+        "normHeight": 0.4026
+      },
+      "data": {
+        "badge": "Episode 3",
+        "title": "Tessellations & Quantum Grace",
+        "subtitle": "Tile vaults with hex prisms or polyhedra, tune neighbour weights, and eliminate coin flips.",
+        "commands": [
+          "Hex Prisms",
+          "Truncated Octahedra",
+          "Quantum Ψ"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2523
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 8789,
+      "endMs": 17669,
+      "durationMs": 8880,
+      "data": {
+        "cueIndex": 1,
+        "text": "MineMiner vaults are not limited to cubes. Open the settings panel to reshape the geometry, tune neighbour weights, and configure Quantum Grace.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "click",
+      "label": "⚙",
+      "startMs": 11061,
+      "endMs": 11714,
+      "point": {
+        "x": 1405.8,
+        "y": 32,
+        "normX": 0.9763,
+        "normY": 0.032
+      },
+      "box": {
+        "x": 1387.7,
+        "y": 14,
+        "width": 36.3,
+        "height": 36,
+        "normX": 0.9637,
+        "normY": 0.014,
+        "normWidth": 0.0252,
+        "normHeight": 0.036
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn gear",
+        "text": "⚙"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 8790
+      },
+      "id": 3,
+      "durationMs": 653
+    },
+    {
+      "kind": "screenshot",
+      "label": "settings-panel",
+      "startMs": 18132,
+      "endMs": 19119,
+      "data": {
+        "slug": "settings-panel",
+        "narrative": "The Vault & Settings panel with tessellation, weights, and Quantum lives.",
+        "imageRelPath": "screenshots/01-settings-panel.png",
+        "index": 1
+      },
+      "id": 4,
+      "durationMs": 987
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 19119,
+      "endMs": 25679,
+      "durationMs": 6560,
+      "data": {
+        "cueIndex": 2,
+        "text": "Switch the cell shape to hexagonal prisms for a twenty-neighbour honeycomb lattice, then dig a fresh vault.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 5
+    },
+    {
+      "kind": "select",
+      "label": "select",
+      "startMs": 19119,
+      "endMs": 23592,
+      "point": {
+        "x": 830.5,
+        "y": 158,
+        "normX": 0.5767,
+        "normY": 0.158
+      },
+      "box": {
+        "x": 666,
+        "y": 141,
+        "width": 329,
+        "height": 34,
+        "normX": 0.4625,
+        "normY": 0.141,
+        "normWidth": 0.2285,
+        "normHeight": 0.034
+      },
+      "target": {
+        "tag": "select",
+        "text": "Cubes · 26 neighbours Hexagonal prisms · 20 neighbours Rhombic dodecahedra · 18 "
+      },
+      "data": {
+        "value": "hex"
+      },
+      "id": 6,
+      "durationMs": 4473
+    },
+    {
+      "kind": "click",
+      "label": "Resume",
+      "startMs": 27677,
+      "endMs": 28705,
+      "point": {
+        "x": 490.3,
+        "y": 500,
+        "normX": 0.3405,
+        "normY": 0.5
+      },
+      "box": {
+        "x": 445,
+        "y": 1025,
+        "width": 90.5,
+        "height": 40,
+        "normX": 0.309,
+        "normY": 1.025,
+        "normWidth": 0.0629,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn primary",
+        "text": "Resume"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 23592
+      },
+      "id": 7,
+      "durationMs": 1028
+    },
+    {
+      "kind": "screenshot",
+      "label": "hex-vault",
+      "startMs": 28720,
+      "endMs": 29563,
+      "data": {
+        "slug": "hex-vault",
+        "narrative": "A 3D vault tiled with hexagonal prisms (20 neighbours).",
+        "imageRelPath": "screenshots/02-hex-vault.png",
+        "index": 2
+      },
+      "id": 8,
+      "durationMs": 843
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 29563,
+      "endMs": 38043,
+      "durationMs": 8480,
+      "data": {
+        "cueIndex": 3,
+        "text": "Every strike and cascade adapts to the new tessellation, with edge and corner weights configurable as one, one-half, or ignored.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 9
+    },
+    {
+      "kind": "screenshot",
+      "label": "hex-carved",
+      "startMs": 38504,
+      "endMs": 38885,
+      "data": {
+        "slug": "hex-carved",
+        "narrative": "Carving into a hexagonal prism vault reveals floating counts.",
+        "imageRelPath": "screenshots/03-hex-carved.png",
+        "index": 3
+      },
+      "id": 10,
+      "durationMs": 381
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 38885,
+      "endMs": 46645,
+      "durationMs": 7760,
+      "data": {
+        "cueIndex": 4,
+        "text": "With Quantum Grace enabled, ambiguous coin-flip guesses collapse into a consistent world instead of punishing you with pure luck.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 11
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 47102,
+      "endMs": 54462,
+      "durationMs": 7360,
+      "data": {
+        "cueIndex": 5,
+        "text": "You can also tile the vault with rhombic dodecahedra or truncated octahedra for fourteen-neighbour polyhedral puzzles.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "click",
+      "label": "⚙",
+      "startMs": 48602,
+      "endMs": 49119,
+      "point": {
+        "x": 1405.8,
+        "y": 32,
+        "normX": 0.9763,
+        "normY": 0.032
+      },
+      "box": {
+        "x": 1387.7,
+        "y": 14,
+        "width": 36.3,
+        "height": 36,
+        "normX": 0.9637,
+        "normY": 0.014,
+        "normWidth": 0.0252,
+        "normHeight": 0.036
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn gear",
+        "text": "⚙"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 47102
+      },
+      "id": 13,
+      "durationMs": 517
+    },
+    {
+      "kind": "select",
+      "label": "select",
+      "startMs": 49119,
+      "endMs": 53110,
+      "point": {
+        "x": 830.5,
+        "y": -387,
+        "normX": 0.5767,
+        "normY": -0.387
+      },
+      "box": {
+        "x": 666,
+        "y": -404,
+        "width": 329,
+        "height": 34,
+        "normX": 0.4625,
+        "normY": -0.404,
+        "normWidth": 0.2285,
+        "normHeight": 0.034
+      },
+      "target": {
+        "tag": "select",
+        "text": "Cubes · 26 neighbours Hexagonal prisms · 20 neighbours Rhombic dodecahedra · 18 "
+      },
+      "data": {
+        "value": "bcc"
+      },
+      "id": 14,
+      "durationMs": 3991
+    },
+    {
+      "kind": "click",
+      "label": "Resume",
+      "startMs": 57166,
+      "endMs": 58320,
+      "point": {
+        "x": 490.3,
+        "y": 500,
+        "normX": 0.3405,
+        "normY": 0.5
+      },
+      "box": {
+        "x": 445,
+        "y": 1025,
+        "width": 90.5,
+        "height": 40,
+        "normX": 0.309,
+        "normY": 1.025,
+        "normWidth": 0.0629,
+        "normHeight": 0.04
+      },
+      "target": {
+        "tag": "button",
+        "className": "btn primary",
+        "text": "Resume"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 53110
+      },
+      "id": 15,
+      "durationMs": 1154
+    },
+    {
+      "kind": "screenshot",
+      "label": "bcc-vault",
+      "startMs": 62246,
+      "endMs": 62947,
+      "data": {
+        "slug": "bcc-vault",
+        "narrative": "Truncated octahedra tiling — 14 face- and edge-sharing neighbours.",
+        "imageRelPath": "screenshots/04-bcc-vault.png",
+        "index": 4
+      },
+      "id": 16,
+      "durationMs": 701
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 62947,
+      "endMs": 69347,
+      "durationMs": 6400,
+      "data": {
+        "cueIndex": 6,
+        "text": "Mix any geometry, size, mine density, and collapse budget to craft your own custom challenge.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 17
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore MineMiner · 3D Minesweeper",
+      "startMs": 69809,
+      "endMs": 73711,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore MineMiner · 3D Minesweeper",
+        "repoUrl": "https://games.cognotik.com/games/mineminer/index.html",
+        "installCmd": "npm run dev",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 18,
+      "durationMs": 3902
+    }
+  ]
+}

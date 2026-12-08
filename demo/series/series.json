@@ -1,43 +1,63 @@
 {
   "schemaVersion": 1,
   "projectName": "MineMiner",
-  "generatedAt": "2026-12-08T14:36:58.386Z",
+  "generatedAt": "2026-12-08T15:25:36.192Z",
   "episodes": [
     {
       "slug": "01-vault-basics",
       "title": "Episode 1 — The 3D Vault & First Strikes",
+      "duration": "55.3s",
+      "durationSec": 55.32,
+      "provider": "elevenlabs",
+      "cueCount": 6,
       "hasVideo": true,
       "hasSrt": true,
       "hasVtt": true,
       "hasReport": true,
-      "hasManifest": true
+      "hasManifest": true,
+      "hasTimeline": true
     },
     {
       "slug": "02-layers-xray-miner",
       "title": "Episode 2 — Layers, X-Ray & Miner View",
+      "duration": "57.8s",
+      "durationSec": 57.84,
+      "provider": "elevenlabs",
+      "cueCount": 6,
       "hasVideo": true,
       "hasSrt": true,
       "hasVtt": true,
       "hasReport": true,
-      "hasManifest": true
+      "hasManifest": true,
+      "hasTimeline": true
     },
     {
       "slug": "03-tessellations-rules",
       "title": "Episode 3 — Tessellations, Weights & Quantum Grace",
+      "duration": "69.8s",
+      "durationSec": 69.847,
+      "provider": "elevenlabs",
+      "cueCount": 6,
       "hasVideo": true,
       "hasSrt": true,
       "hasVtt": true,
       "hasReport": true,
-      "hasManifest": true
+      "hasManifest": true,
+      "hasTimeline": true
     },
     {
       "slug": "04-themes-and-victory",
       "title": "Episode 4 — Themes & Clearing a Vault",
+      "duration": "49.4s",
+      "durationSec": 49.44,
+      "provider": "elevenlabs",
+      "cueCount": 5,
       "hasVideo": true,
       "hasSrt": true,
       "hasVtt": true,
       "hasReport": true,
-      "hasManifest": true
+      "hasManifest": true,
+      "hasTimeline": true
     }
   ]
 }

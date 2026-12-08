@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-layers-xray-miner",
+  "title": "Episode 2 — Layers, X-Ray & Miner View",
+  "projectName": "MineMiner",
+  "generatedAt": "2026-12-08T15:23:07.530Z",
+  "clockOriginEpochMs": 1796743321793,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 57840,
+    "rawVideoDurationMs": 57320
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2505,
+      "durationMs": 2503,
+      "label": "Layers, X-Ray & Miner View"
+    },
+    "gameplay": {
+      "startMs": 2505,
+      "endMs": 53551,
+      "durationMs": 51046,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 53551,
+      "endMs": 57447,
+      "durationMs": 3896,
+      "label": "Explore MineMiner · 3D Minesweeper"
+    },
+    "sections": [
+      {
+        "title": "Episode 2: Layer isolation, X-ray mode, and first-person Miner view",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 57448,
+        "durationMs": 66401
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Layers, X-Ray & Miner View",
+      "startMs": 2,
+      "endMs": 2505,
+      "box": {
+        "x": 165.1,
+        "y": 326.1,
+        "width": 1109.7,
+        "height": 369.8,
+        "normX": 0.1147,
+        "normY": 0.3261,
+        "normWidth": 0.7706,
+        "normHeight": 0.3698
+      },
+      "data": {
+        "badge": "Episode 2",
+        "title": "Layers, X-Ray & Miner View",
+        "subtitle": "Inspect the vault slice by slice, see through solid stone, or walk inside.",
+        "commands": [
+          "1-9 Layers",
+          "Alt X-Ray",
+          "V Miner View"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2503
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3924,
+      "endMs": 13044,
+      "durationMs": 9120,
+      "data": {
+        "cueIndex": 1,
+        "text": "Reading a deep three-dimensional vault takes the right lens. MineMiner gives you layer slicing, X-ray vision, and a first-person Miner view.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 13498,
+      "endMs": 19338,
+      "durationMs": 5840,
+      "data": {
+        "cueIndex": 2,
+        "text": "First, let's carve out an opening so we have floating numbers and an interior pocket to inspect.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "screenshot",
+      "label": "carved-pocket",
+      "startMs": 19800,
+      "endMs": 20208,
+      "data": {
+        "slug": "carved-pocket",
+        "narrative": "An excavated pocket ready for multi-lens inspection.",
+        "imageRelPath": "screenshots/01-carved-pocket.png",
+        "index": 1
+      },
+      "id": 4,
+      "durationMs": 408
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 20208,
+      "endMs": 30368,
+      "durationMs": 10160,
+      "data": {
+        "cueIndex": 3,
+        "text": "Pressing a number key isolates a single horizontal slice, turning a 3D puzzle into a crisp 2D cross-section. Press zero to restore the full vault.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 5
+    },
+    {
+      "kind": "key",
+      "label": "Digit2",
+      "startMs": 20208,
+      "endMs": 21464,
+      "data": {
+        "key": "Digit2"
+      },
+      "id": 6,
+      "durationMs": 1256
+    },
+    {
+      "kind": "screenshot",
+      "label": "layer-2-isolated",
+      "startMs": 21467,
+      "endMs": 22088,
+      "data": {
+        "slug": "layer-2-isolated",
+        "narrative": "Layer 2 isolated with the '2' key for 2D slice reading.",
+        "imageRelPath": "screenshots/02-layer-2-isolated.png",
+        "index": 2
+      },
+      "id": 7,
+      "durationMs": 621
+    },
+    {
+      "kind": "key",
+      "label": "Digit3",
+      "startMs": 22088,
+      "endMs": 23095,
+      "data": {
+        "key": "Digit3"
+      },
+      "id": 8,
+      "durationMs": 1007
+    },
+    {
+      "kind": "key",
+      "label": "Digit0",
+      "startMs": 23095,
+      "endMs": 23704,
+      "data": {
+        "key": "Digit0"
+      },
+      "id": 9,
+      "durationMs": 609
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 30823,
+      "endMs": 38023,
+      "durationMs": 7200,
+      "data": {
+        "cueIndex": 4,
+        "text": "Holding Alt enables X-ray vision, fading outer stone blocks so you can read glowing numbers deep inside the rock.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 10
+    },
+    {
+      "kind": "screenshot",
+      "label": "xray-active",
+      "startMs": 33809,
+      "endMs": 34285,
+      "data": {
+        "slug": "xray-active",
+        "narrative": "X-ray mode reveals interior numbers through translucent stone.",
+        "imageRelPath": "screenshots/03-xray-active.png",
+        "index": 3
+      },
+      "id": 11,
+      "durationMs": 476
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 38476,
+      "endMs": 45756,
+      "durationMs": 7280,
+      "data": {
+        "cueIndex": 5,
+        "text": "Once you have tunnelled out a pocket, press V to drop into first-person Miner view and look around from inside the vault itself.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "key",
+      "label": "KeyV",
+      "startMs": 38477,
+      "endMs": 39390,
+      "data": {
+        "key": "KeyV"
+      },
+      "id": 13,
+      "durationMs": 913
+    },
+    {
+      "kind": "screenshot",
+      "label": "miner-view",
+      "startMs": 39396,
+      "endMs": 39730,
+      "data": {
+        "slug": "miner-view",
+        "narrative": "First-person Miner view standing inside the carved cavern.",
+        "imageRelPath": "screenshots/04-miner-view.png",
+        "index": 4
+      },
+      "id": 14,
+      "durationMs": 334
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 46211,
+      "endMs": 53091,
+      "durationMs": 6880,
+      "data": {
+        "cueIndex": 6,
+        "text": "Switch seamlessly between diorama orbit and first-person exploration whenever a deduction calls for a closer look.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 15
+    },
+    {
+      "kind": "key",
+      "label": "KeyV",
+      "startMs": 46211,
+      "endMs": 46996,
+      "data": {
+        "key": "KeyV"
+      },
+      "id": 16,
+      "durationMs": 785
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore MineMiner · 3D Minesweeper",
+      "startMs": 53551,
+      "endMs": 57447,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore MineMiner · 3D Minesweeper",
+        "repoUrl": "https://games.cognotik.com/games/mineminer/index.html",
+        "installCmd": "npm run dev",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 17,
+      "durationMs": 3896
+    }
+  ]
+}

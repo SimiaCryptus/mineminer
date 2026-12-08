@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-vault-basics",
+  "title": "Episode 1 — The 3D Vault & First Strikes",
+  "projectName": "MineMiner",
+  "generatedAt": "2026-12-08T15:21:52.760Z",
+  "clockOriginEpochMs": 1796743248930,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 55320,
+    "rawVideoDurationMs": 54800
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 9,
+      "endMs": 2532,
+      "durationMs": 2523,
+      "label": "The 3D Vault & First Strikes"
+    },
+    "gameplay": {
+      "startMs": 2532,
+      "endMs": 51465,
+      "durationMs": 48933,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 51465,
+      "endMs": 55360,
+      "durationMs": 3895,
+      "label": "Explore MineMiner · 3D Minesweeper"
+    },
+    "sections": [
+      {
+        "title": "Episode 1: Orbit, cascade strike, and mark-to-defuse",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 55362,
+        "durationMs": 55476
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "The 3D Vault & First Strikes",
+      "startMs": 9,
+      "endMs": 2532,
+      "box": {
+        "x": 168.4,
+        "y": 316.7,
+        "width": 1103.2,
+        "height": 402.6,
+        "normX": 0.1169,
+        "normY": 0.3167,
+        "normWidth": 0.7661,
+        "normHeight": 0.4026
+      },
+      "data": {
+        "badge": "Episode 1",
+        "title": "The 3D Vault & First Strikes",
+        "subtitle": "Orbit a three-dimensional Minesweeper vault, trigger cascades, and defuse marked mines.",
+        "commands": [
+          "LMB Strike",
+          "RMB Mark",
+          "Drag Orbit"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2523
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 4430,
+      "endMs": 12030,
+      "durationMs": 7600,
+      "data": {
+        "cueIndex": 1,
+        "text": "Welcome to MineMiner — classic Minesweeper rebuilt as a three-dimensional stone vault you can orbit and carve apart.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "initial-vault",
+      "startMs": 12496,
+      "endMs": 13127,
+      "data": {
+        "slug": "initial-vault",
+        "narrative": "A fresh 6×6×4 cubic stone vault with 10 hidden mines.",
+        "imageRelPath": "screenshots/01-initial-vault.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 631
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 13127,
+      "endMs": 20167,
+      "durationMs": 7040,
+      "data": {
+        "cueIndex": 2,
+        "text": "Drag anywhere on the canvas to spin the vault. Every block can touch up to twenty-six neighbours across three axes.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 20621,
+      "endMs": 28941,
+      "durationMs": 8320,
+      "data": {
+        "cueIndex": 3,
+        "text": "Left-click a safe block to strike it. Empty pockets trigger a 3D cascade, leaving glowing numbers floating in the space you carved.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 5
+    },
+    {
+      "kind": "screenshot",
+      "label": "cascade-carved",
+      "startMs": 29405,
+      "endMs": 29865,
+      "data": {
+        "slug": "cascade-carved",
+        "narrative": "A 3D cascade carves open a pocket and leaves glowing floating digits.",
+        "imageRelPath": "screenshots/02-cascade-carved.png",
+        "index": 2
+      },
+      "id": 6,
+      "durationMs": 460
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 29865,
+      "endMs": 35625,
+      "durationMs": 5760,
+      "data": {
+        "cueIndex": 4,
+        "text": "Those translucent numbers stay behind as a readable hologram of your deduction from any angle.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 36079,
+      "endMs": 42799,
+      "durationMs": 6720,
+      "data": {
+        "cueIndex": 5,
+        "text": "Right-click a suspected mine to mark it. Striking a marked mine defuses it safely instead of detonating.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 8
+    },
+    {
+      "kind": "screenshot",
+      "label": "mine-marked",
+      "startMs": 38086,
+      "endMs": 38585,
+      "data": {
+        "slug": "mine-marked",
+        "narrative": "A mine block marked with a caution flag.",
+        "imageRelPath": "screenshots/03-mine-marked.png",
+        "index": 3
+      },
+      "id": 9,
+      "durationMs": 499
+    },
+    {
+      "kind": "screenshot",
+      "label": "mine-defused",
+      "startMs": 43258,
+      "endMs": 43636,
+      "data": {
+        "slug": "mine-defused",
+        "narrative": "Striking the marked mine defuses it safely.",
+        "imageRelPath": "screenshots/04-mine-defused.png",
+        "index": 4
+      },
+      "id": 10,
+      "durationMs": 378
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 43637,
+      "endMs": 50997,
+      "durationMs": 7360,
+      "data": {
+        "cueIndex": 6,
+        "text": "Next up, we explore layer isolation, X-ray vision, and dropping right inside the vault in first-person Miner view.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 11
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore MineMiner · 3D Minesweeper",
+      "startMs": 51465,
+      "endMs": 55360,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore MineMiner · 3D Minesweeper",
+        "repoUrl": "https://games.cognotik.com/games/mineminer/index.html",
+        "installCmd": "npm run dev",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 12,
+      "durationMs": 3895
+    }
+  ]
+}
