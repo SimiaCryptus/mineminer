@@ -15,17 +15,17 @@
 }
 
 .hud-tl {
-  top: 14px;
-  left: 16px;
+  top: calc(var(--cognotik-bar-height, 0px) + 14px + env(safe-area-inset-top, 0px));
+  left: max(16px, var(--cognotik-safe-left, 0px));
 }
 
 .hud-tr {
-  top: 14px;
-  right: 16px;
+  top: calc(var(--cognotik-bar-height, 0px) + 14px + env(safe-area-inset-top, 0px));
+  right: calc(16px + env(safe-area-inset-right, 0px));
 }
 
 .hud-bc {
-  bottom: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
   flex-direction: column;
@@ -133,7 +133,7 @@
 
 .flash {
   position: absolute;
-  top: 96px;
+  top: calc(var(--cognotik-bar-height, 0px) + 96px + env(safe-area-inset-top, 0px));
   left: 50%;
   transform: translateX(-50%);
   background: color-mix(in oklab, var(--accent) 15%, transparent);
@@ -198,10 +198,11 @@ body.miner .crosshair {
 /* Collapsible Tartlet Synth drawer */
 .audio-drawer {
   position: absolute;
-  top: 58px;
-  right: 16px;
+  top: calc(var(--cognotik-bar-height, 0px) + 58px + env(safe-area-inset-top, 0px));
+  right: calc(16px + env(safe-area-inset-right, 0px));
   width: min(92vw, 520px);
   max-height: 70vh;
+  max-height: 70dvh;
   overflow: auto;
   padding: 12px 14px;
   border-radius: 12px;

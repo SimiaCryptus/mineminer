@@ -91,7 +91,16 @@ export class App {
       onMute: () => this.toggleMute(),
       onAudioDrawer: () => this.toggleAudioDrawer(),
     });
-    this.audio = new AudioManager(this.hud.playerEl, { volume: this.settings.volume });
+    this.audio = new AudioManager(this.hud.playerEl, {
+      volume: this.settings.volume,
+      onSyncChange: (prefs) => {
+        this.hud.setMuted(prefs.muted);
+        if (this.settings && this.settings.volume !== prefs.volume) {
+          this.settings = { ...this.settings, volume: prefs.volume };
+        }
+        this.overlay?.syncVolume(prefs.volume);
+      },
+    });
     this.sfx = this.audio.sfx;
     this.audio.loadSoundtrack('./audio/soundtrack.tartlet');
     this.xrayActive = false;
@@ -558,10 +567,10 @@ export class App {
   }
 
   async toggleMute() {
-    if (!this.audio.unlocked) {
+    const muted = this.audio.toggleMute();
+    if (!muted && !this.audio.unlocked) {
       await this.audio.unlockAndStartMusic();
     }
-    const muted = this.audio.toggleMute();
     this.hud.setMuted(muted);
   }
 
@@ -625,7 +634,9 @@ export class App {
     const prev = this.settings;
     this.settings = next;
     saveSettings(next);
-    this.audio.setVolume(next.volume);
+    if (prev.volume !== next.volume) {
+      this.audio.setVolume(next.volume);
+    }
     if (prev.theme !== next.theme) {
       this.themeSync.select(next.theme);
     }

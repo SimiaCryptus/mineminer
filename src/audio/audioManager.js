@@ -1,5 +1,6 @@
 import { defineTartletPlayer } from '../../vendor/tartlet-player.mjs';
 import { SfxEngine } from './sfxEngine.js';
+import { createAudioSync } from './audioSync.js';
 
 /**
  * Coordinates MineMiner's adaptive Tartlet soundtrack (`<tartlet-player>`)
@@ -25,13 +26,15 @@ function clamp(val, lo, hi) {
 }
 
 export class AudioManager {
-  constructor(playerElement, { volume = 0.6 } = {}) {
+  constructor(playerElement, { volume = 0.6, onSyncChange = null } = {}) {
     defineTartletPlayer();
     this.player = playerElement;
     this.sfx = new SfxEngine(playerElement, volume);
+    this._onSyncChange = onSyncChange;
     this.unlocked = false;
     this.muted = false;
     this.musicEnabled = true;
+    this.sfxMuted = false;
     this.volume = clamp(Number(volume) || 0, 0, 1);
     this._sourceLoaded = false;
 
@@ -48,6 +51,33 @@ export class AudioManager {
     this._energy = 0.35;
     this._space = 0.3;
     this._tension = 0.16;
+
+    this.audioSync = createAudioSync({
+      onApply: (prefs, meta) => this._applySyncPrefs(prefs, meta),
+    });
+  }
+
+  _applySyncPrefs(prefs, meta) {
+    this.muted = Boolean(prefs.muted);
+    this.musicEnabled = !Boolean(prefs.musicMuted);
+    this.sfxMuted = Boolean(prefs.sfxMuted);
+    this.volume = clamp(Number(prefs.volume ?? this.volume) || 0, 0, 1);
+
+    this.sfx.setMuted(this.muted || this.sfxMuted);
+    this.sfx.setVolume(this.volume);
+
+    if (this.player) {
+      const shouldPlay = this.unlocked && !this.muted && this.musicEnabled && this.volume > 0.01;
+      if (!shouldPlay) {
+        if (this.player.playing) this.player.stop();
+      } else if (!this.player.playing) {
+        this.player.play().catch(() => {});
+      }
+    }
+
+    if (typeof this._onSyncChange === 'function') {
+      this._onSyncChange(prefs, meta);
+    }
   }
 
   get paramFlushCount() {
@@ -80,7 +110,13 @@ export class AudioManager {
     if (!this._sourceLoaded) {
       await this.loadSoundtrack();
     }
-    if (!this.muted && this.musicEnabled && this.volume > 0.01 && this.player && !this.player.playing) {
+    if (
+      !this.audioSync.isMuted() &&
+      !this.audioSync.isMusicMuted() &&
+      this.volume > 0.01 &&
+      this.player &&
+      !this.player.playing
+    ) {
       try {
         await this.player.play();
       } catch (err) {
@@ -90,46 +126,20 @@ export class AudioManager {
   }
 
   toggleMute() {
-    this.setMuted(!this.muted);
-    return this.muted;
+    const next = this.audioSync.toggleMute();
+    return next.muted;
   }
 
   setMuted(muted) {
-    this.muted = Boolean(muted);
-    this.sfx.setMuted(this.muted);
-    if (!this.player) return;
-    if (this.muted) {
-      if (this.player.playing) this.player.stop();
-    } else if (this.unlocked && this.musicEnabled && this.volume > 0.01 && !this.player.playing) {
-      this.player.play().catch(() => {});
-    }
+    this.audioSync.set({ muted: Boolean(muted) });
   }
 
   setVolume(vol) {
-    this.volume = clamp(Number(vol) || 0, 0, 1);
-    this.sfx.setVolume(this.volume);
-    if (!this.player) return;
-    if (this.volume <= 0.01) {
-      if (this.player.playing) this.player.stop();
-    } else if (!this.muted && this.unlocked && this.musicEnabled && !this.player.playing) {
-      this.player.play().catch(() => {});
-    }
+    this.audioSync.set({ volume: clamp(Number(vol) || 0, 0, 1) });
   }
 
   setMusicEnabled(enabled) {
-    this.musicEnabled = Boolean(enabled);
-    if (!this.player) return;
-    if (!this.musicEnabled && this.player.playing) {
-      this.player.stop();
-    } else if (
-      this.musicEnabled &&
-      !this.muted &&
-      this.volume > 0.01 &&
-      this.unlocked &&
-      !this.player.playing
-    ) {
-      this.player.play().catch(() => {});
-    }
+    this.audioSync.set({ musicMuted: !Boolean(enabled) });
   }
 
   /**

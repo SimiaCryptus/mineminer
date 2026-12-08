@@ -102,6 +102,14 @@ export class Overlay {
     }
   }
 
+  syncVolume(volume) {
+    if (this.current) this.current = { ...this.current, volume };
+    const range = this.panel.querySelector('input[name="volume"]');
+    if (range && Number(range.value) !== Number(volume)) {
+      range.value = String(volume);
+    }
+  }
+
   hide() {
     if (!this.isOpen()) return;
     this.el.classList.add('hidden');
