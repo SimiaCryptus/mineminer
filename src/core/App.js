@@ -5,6 +5,7 @@ import { themes as manifestThemes } from './theme-manifest.js';
 import { createThemeSync } from './themeSync.js';
 import {
   boardFromSettings,
+  DEFAULT_SETTINGS,
   livesFromSetting,
   loadSettings,
   quantumLivesFromSetting,
@@ -15,7 +16,12 @@ import { randomSeedString, rngFromSeed } from './rng.js';
 import { Grid, MINED, normaliseWeights } from '../game/Grid.js';
 import { Board } from '../game/Board.js';
 import { placeMines } from '../game/MineGenerator.js';
-import { customLevel } from '../game/LevelDefs.js';
+import {
+  CLASSIC_PRESETS,
+  classicLevel,
+  customLevel,
+  SIGNATURE_PRESETS,
+} from '../game/LevelDefs.js';
 import { GameState, loadProgress, recordProgress } from '../game/GameState.js';
 import { SceneRig } from '../render/Scene.js';
 import { BoardView } from '../render/BoardView.js';
@@ -28,7 +34,25 @@ import { Overlay } from '../ui/Overlay.js';
 import { AudioManager } from '../audio/audioManager.js';
 
 const HINT =
-  'LMB strike · RMB mark · MMB probe · drag to orbit · 1-9 isolate layer · Alt x-ray · V miner view · T theme · Space menu';
+  'LMB strike · RMB mark · MMB probe · drag to orbit · 1-9 isolate layer · Alt x-ray · V miner view · ? help · Esc pause';
+const CLASSIC_HINT =
+  'LMB strike · RMB mark · MMB chord · scroll/pinch zoom · Z undo · ? help · Esc pause';
+
+function parseQuery() {
+  const p = new URLSearchParams(location.search);
+  const classicRaw = p.get('classic');
+  const modeRaw = (p.get('mode') || '').toLowerCase();
+  const hasClassic = p.has('classic') || modeRaw === 'classic';
+  const classic =
+    classicRaw === '1' || classicRaw === 'true' || modeRaw === 'classic';
+  const diffRaw = (p.get('diff') || '').toLowerCase();
+  let classicPreset = null;
+  if (diffRaw === 'beginner' || diffRaw === 'easy') classicPreset = 'beginner';
+  else if (diffRaw === 'intermediate' || diffRaw === 'normal') classicPreset = 'intermediate';
+  else if (diffRaw === 'expert' || diffRaw === 'hard') classicPreset = 'expert';
+  const autostart = p.get('autostart') === '1' || p.has('room');
+  return { hasClassic, classic, classicPreset, autostart };
+}
 
 function parseWeights(p) {
   // Legacy links used adj=26 / adj=6; the modern form is we=<edge>&wc=<corner>.
@@ -64,6 +88,18 @@ export class App {
   constructor({ canvas, uiRoot }) {
     this.canvas = canvas;
     this.settings = loadSettings();
+    const query = parseQuery();
+    if (query.hasClassic) {
+      this.settings = { ...this.settings, classicMode: query.classic };
+    }
+    if (query.classicPreset) {
+      this.settings = { ...this.settings, classicPreset: query.classicPreset };
+    }
+    this.signaturePreset = this._inferSignaturePreset(this.settings);
+    this._openedFromWelcome = false;
+    this._reducedMotionMq = window.matchMedia?.('(prefers-reduced-motion: reduce)') || null;
+    this.prefersReducedMotion = Boolean(this._reducedMotionMq?.matches);
+
     this.bus = new EventBus();
     // Paint the palette before anything samples it: SceneRig reads the CSS tokens.
     this.themeSync = createThemeSync({
@@ -80,12 +116,18 @@ export class App {
 
     this.rig = new SceneRig(canvas);
     this.rig.setEffects(this.settings.effects);
+    this.rig.setReducedMotion(this.isReducedMotion());
+    this._reducedMotionMq?.addEventListener?.('change', (e) => {
+      this.prefersReducedMotion = e.matches;
+      this.rig.setReducedMotion(this.isReducedMotion());
+    });
     this.highlighter = new Highlighter(this.rig.scene);
 
     this.hud = new Hud(uiRoot, {
       onLayer: (y) => this.setLayerFocus(y),
       onCamera: () => this.toggleCameraMode(),
       onSettings: () => this.openSettings(),
+      onHelp: () => this.openHelp(),
       onTouchMode: () => this.toggleTouchMode(),
       onTheme: (dir) => this.cycleTheme(dir),
       onMute: () => this.toggleMute(),
@@ -149,72 +191,152 @@ export class App {
     this.bus.on('board:action', (r) => this.onAction(r));
     this.bus.on('board:started', () => this.hud.setHint(''));
 
+    document.addEventListener('visibilitychange', () => {
+      if (
+        document.hidden &&
+        this.gameState &&
+        this.gameState.startTime !== null &&
+        this.gameState.endTime === null &&
+        !this.overlay.isOpen()
+      ) {
+        this.openSettings();
+      }
+    });
+
     window.addEventListener('hashchange', () => this.startFromHash());
-    if (!this.startFromHash()) this.startBoard(this.specFromSettings(), randomSeedString());
+    const startedFromHash = this.startFromHash();
+    if (!startedFromHash) {
+      this.startBoard(this.specFromSettings(), randomSeedString(), {
+        keepOverlay: !query.autostart,
+      });
+      if (!query.autostart) {
+        this.showWelcome();
+      }
+    }
 
     this.last = performance.now();
     this.loop = this.loop.bind(this);
     requestAnimationFrame(this.loop);
   }
 
+  isReducedMotion() {
+    return this.prefersReducedMotion || Boolean(this.settings?.reducedMotion);
+  }
+
+  _inferSignaturePreset(s) {
+    for (const p of Object.values(SIGNATURE_PRESETS)) {
+      if (s.boardW === p.w && s.boardD === p.d && s.boardH === p.h && s.boardMines === p.mines) {
+        return p.id;
+      }
+    }
+    return 'standard';
+  }
+
   // ------------------------------------------------------------------ boards
 
   specFromSettings(s = this.settings) {
+    if (s.classicMode) return classicLevel(s.classicPreset);
     return customLevel(boardFromSettings(s));
   }
 
-  /** Progress is kept per board spec and rule set; the seed is deliberately not part of it. */
-  progressKey() {
-    const w = this.grid.weights;
-    return `${this.spec.id}:e${w.edge}c${w.corner}`;
+  /** Progress is kept per mode, board spec and rule set; Classic and Signature are isolated. */
+  progressKey(spec = this.spec, grid = this.grid) {
+    if (spec?.classic || this.settings.classicMode) {
+      const preset = spec?.preset || this.settings.classicPreset || 'intermediate';
+      return `classic:${preset}:${spec.w}x${spec.d}-${spec.mines}`;
+    }
+    const w = grid?.weights || weightsFromSettings(this.settings);
+    return `${spec.id}:e${w.edge}c${w.corner}`;
+  }
+
+  syncUrl() {
+    if (!this.spec || !this.grid) return;
+    const params = new URLSearchParams(location.search);
+    if (this.settings.classicMode) {
+      params.set('classic', '1');
+      if (params.get('mode') === 'classic') params.delete('mode');
+      const preset = this.settings.classicPreset || 'intermediate';
+      if (preset !== 'intermediate') params.set('diff', preset);
+      else params.delete('diff');
+    } else {
+      params.delete('classic');
+      if (params.get('mode') === 'classic') params.delete('mode');
+      params.delete('diff');
+    }
+    const qs = params.toString();
+    const hash = buildHash(this.spec, this.seed, this.grid.weights);
+    const nextUrl = `${location.pathname}${qs ? `?${qs}` : ''}#${hash}`;
+    history.replaceState(null, '', nextUrl);
   }
 
   startFromHash() {
     const p = parseHash();
     if (!p) return false;
-    this.settings = {
-      ...this.settings,
-      edgeWeight: p.weights.edge,
-      cornerWeight: p.weights.corner,
-    };
-    this.startBoard(customLevel(p), p.seed);
+    const isClassic = this.settings.classicMode && p.h === 1 && p.tess === 'cubic';
+    if (!isClassic) {
+      this.settings = {
+        ...this.settings,
+        classicMode: false,
+        edgeWeight: p.weights.edge,
+        cornerWeight: p.weights.corner,
+      };
+    }
+    const spec = isClassic
+      ? {
+          ...customLevel(p),
+          classic: true,
+          preset: this.settings.classicPreset || 'intermediate',
+          name: `Classic ${p.w}×${p.d}`,
+        }
+      : customLevel(p);
+    this.startBoard(spec, p.seed);
     return true;
   }
 
-  startBoard(spec, seed) {
+  startBoard(spec, seed, { keepOverlay = false } = {}) {
     this.runToken++;
-    this.spec = spec;
+    const isClassic = Boolean(spec.classic || this.settings.classicMode);
+    this.spec = isClassic ? { ...spec, classic: true } : spec;
     this.seed = seed;
     this.disposeBoard();
 
-    // The settings panel always shows the vault that is actually being played.
-    this.settings = {
-      ...this.settings,
-      boardW: spec.w,
-      boardD: spec.d,
-      boardH: spec.h,
-      boardMines: spec.mines,
-      tessellation: spec.tess,
-    };
+    // Keep Signature vault dimensions untouched when playing Classic 2D mode.
+    if (!isClassic) {
+      this.settings = {
+        ...this.settings,
+        boardW: spec.w,
+        boardD: spec.d,
+        boardH: spec.h,
+        boardMines: spec.mines,
+        tessellation: spec.tess,
+      };
+    }
     const s = this.settings;
-    const grid = new Grid(spec.w, spec.d, spec.h, weightsFromSettings(s), spec.tess);
+    const weights = isClassic ? { face: 1, edge: 1, corner: 1 } : weightsFromSettings(s);
+    const grid = new Grid(
+      spec.w,
+      spec.d,
+      isClassic ? 1 : spec.h,
+      weights,
+      isClassic ? 'cubic' : spec.tess
+    );
     placeMines(grid, spec.mines, rngFromSeed(seed));
     this.grid = grid;
-    const quantumLives = quantumLivesFromSetting(s.quantumLives);
+    const quantumLives = isClassic ? 0 : quantumLivesFromSetting(s.quantumLives);
     this.board = new Board(
       grid,
       {
-        cascade: s.cascade,
+        cascade: isClassic ? 'on' : s.cascade,
         strictMarks: s.strictMarks,
-        lives: livesFromSetting(s.lives),
-        safeFirstStrike: s.safeFirstStrike,
+        lives: isClassic ? 1 : livesFromSetting(s.lives),
+        safeFirstStrike: isClassic ? true : s.safeFirstStrike,
         quantum: quantumLives > 0 ? 'on' : 'off',
         quantumLives,
         seed,
       },
       this.bus
     );
-    this.gameState = new GameState(this.bus, { level: spec });
+    this.gameState = new GameState(this.bus, { level: this.spec });
     this.view = new BoardView(this.rig.scene, grid, {
       colourblind: s.colourblind,
       hideSatisfied: s.hideSatisfied,
@@ -224,20 +346,21 @@ export class App {
 
     this.rig.buildVault(grid);
     if (this.cameraMode === 'miner') this.exitMiner(false);
-    this.rig.frameBoard(grid, false);
+    this.rig.frameBoard(grid, false, { classic: isClassic });
 
     this.revealQueue.length = 0;
     this.undoStack.length = 0;
     this.layerFocus = -1;
     this.hud.setLayers(grid.height);
     this.setLayerFocus(-1);
-    this.hud.setLevel(spec.name, seed);
-    this.hud.setHint(HINT);
+    this.hud.setClassicMode(isClassic);
+    this.hud.setLevel(this.spec.name, seed);
+    this.hud.setHint(isClassic ? CLASSIC_HINT : HINT);
     this.updateHud();
     this.highlighter.hide();
-    this.overlay.hide();
+    if (!keepOverlay) this.overlay.hide();
 
-    history.replaceState(null, '', `#${buildHash(spec, seed, grid.weights)}`);
+    this.syncUrl();
   }
 
   disposeBoard() {
@@ -305,23 +428,70 @@ export class App {
 
   handleKey(e) {
     this.audio.unlockAndStartMusic();
-    if (this.overlay.isOpen()) {
-      if (e.code === 'Escape' || e.code === 'Space') {
-        e.preventDefault();
-        this.overlay.hide();
+    const isHelpKey = e.key === '?' || e.code === 'F1';
+
+    if (e.key === 'Escape' || e.code === 'Escape') {
+      e.preventDefault();
+      if (this.hud.isAudioDrawerOpen()) {
+        this.hud.setAudioDrawerOpen(false);
+        return;
+      }
+      if (this.overlay.isOpen()) {
+        if (
+          (this.overlay.mode === 'help' || this.overlay.mode === 'settings') &&
+          this._openedFromWelcome
+        ) {
+          this.showWelcome();
+        } else if (this.overlay.mode !== 'end') {
+          this.overlay.hide();
+        }
+        return;
+      }
+      if (this.cameraMode === 'miner') {
+        this.exitMiner();
+        return;
+      }
+      this.openSettings();
+      return;
+    }
+
+    if (isHelpKey) {
+      e.preventDefault();
+      if (this.overlay.isOpen() && this.overlay.mode === 'help') {
+        if (this._openedFromWelcome) this.showWelcome();
+        else this.overlay.hide();
+      } else {
+        this.openHelp();
       }
       return;
     }
+
+    if (this.overlay.isOpen()) {
+      if (this.overlay.mode === 'welcome' && (e.code === 'Enter' || e.code === 'Space')) {
+        if (document.activeElement?.closest('.welcome-card button')) return;
+        e.preventDefault();
+        this.overlay.hide();
+        return;
+      }
+      if (this.overlay.mode === 'settings' && (e.code === 'KeyP' || e.code === 'Space')) {
+        e.preventDefault();
+        if (this._openedFromWelcome) this.showWelcome();
+        else this.overlay.hide();
+      }
+      return;
+    }
+
     switch (e.code) {
       case 'KeyV':
         this.toggleCameraMode();
         break;
       case 'Space':
+      case 'KeyP':
         e.preventDefault();
         this.openSettings();
         break;
-      case 'Escape':
-        if (this.cameraMode === 'miner') this.exitMiner();
+      case 'KeyM':
+        this.toggleMute();
         break;
       case 'KeyR':
         this.startBoard(this.spec, this.seed);
@@ -336,6 +506,7 @@ export class App {
         this.cycleTheme(e.shiftKey ? -1 : 1);
         break;
       default: {
+        if (this.settings.classicMode) break;
         const m = /^(Digit|Numpad)(\d)$/.exec(e.code);
         if (m) {
           const n = Number(m[2]);
@@ -350,7 +521,7 @@ export class App {
 
   onAction(r) {
     const now = performance.now();
-    const instant = this.settings.reducedMotion;
+    const instant = this.isReducedMotion();
     // Revealing / marking a cell can satisfy (or un-satisfy) every number around
     // it, so every touched cell dirties its whole neighbourhood.
     const dirty = new Set();
@@ -438,6 +609,7 @@ export class App {
     const stats = this.gameState.summary();
     this.overlay.showEnd({
       ...stats,
+      classic: Boolean(this.spec?.classic || this.settings.classicMode),
       seed: this.seed,
       lives: this.board?.lives,
       quantumLives: this.board?.quantumLives,
@@ -525,6 +697,10 @@ export class App {
   }
 
   toggleCameraMode() {
+    if (this.settings.classicMode) {
+      this.hud.flash('Miner view is only available in Signature 3D mode');
+      return;
+    }
     if (this.cameraMode === 'miner') {
       this.exitMiner();
       return;
@@ -596,26 +772,113 @@ export class App {
 
   // ---------------------------------------------------------------- overlay
 
-  openSettings() {
+  showWelcome() {
+    this._openedFromWelcome = false;
     this.gameState?.pause();
-    this.overlay.showSettings(this.settings, { seed: this.seed, tess: this.grid.tess });
+    const bestMs = loadProgress()[this.progressKey()]?.best ?? null;
+    this.overlay.showWelcome({
+      classicMode: Boolean(this.settings.classicMode),
+      classicPreset: this.settings.classicPreset || 'intermediate',
+      signaturePreset: this.signaturePreset || 'standard',
+      bestMs,
+    });
+  }
+
+  openHelp() {
+    this._openedFromWelcome = this.overlay.mode === 'welcome';
+    this.gameState?.pause();
+    this.overlay.showHelp({
+      classicMode: Boolean(this.settings.classicMode),
+      fromWelcome: this._openedFromWelcome,
+    });
+  }
+
+  openSettings() {
+    if (this.overlay.mode === 'welcome') this._openedFromWelcome = true;
+    else if (!this.overlay.isOpen()) this._openedFromWelcome = false;
+    this.gameState?.pause();
+    this.overlay.showSettings(this.settings, {
+      seed: this.seed,
+      tess: this.grid.tess,
+      fromWelcome: this._openedFromWelcome,
+    });
   }
 
   overlayAction(act, data) {
     switch (act) {
+      case 'play':
       case 'resume':
+        this._openedFromWelcome = false;
+        this.audio.unlockAndStartMusic();
         this.overlay.hide();
         break;
+      case 'welcome':
+        this.showWelcome();
+        break;
+      case 'help':
+        this.openHelp();
+        break;
+      case 'set-classic': {
+        const nextClassic = data.classic === '1';
+        if (Boolean(this.settings.classicMode) !== nextClassic) {
+          this.settings = { ...this.settings, classicMode: nextClassic };
+          saveSettings(this.settings);
+          this.startBoard(this.specFromSettings(), randomSeedString(), { keepOverlay: true });
+        }
+        this.showWelcome();
+        break;
+      }
+      case 'set-preset': {
+        const presetId = data.preset;
+        if (this.settings.classicMode) {
+          if (CLASSIC_PRESETS[presetId]) {
+            this.settings = { ...this.settings, classicPreset: presetId };
+            saveSettings(this.settings);
+            this.startBoard(this.specFromSettings(), randomSeedString(), { keepOverlay: true });
+          }
+        } else if (SIGNATURE_PRESETS[presetId]) {
+          const p = SIGNATURE_PRESETS[presetId];
+          this.signaturePreset = presetId;
+          this.settings = {
+            ...this.settings,
+            boardW: p.w,
+            boardD: p.d,
+            boardH: p.h,
+            boardMines: p.mines,
+            tessellation: p.tess,
+          };
+          saveSettings(this.settings);
+          this.startBoard(this.specFromSettings(), randomSeedString(), { keepOverlay: true });
+        }
+        this.showWelcome();
+        break;
+      }
+      case 'reset-defaults': {
+        const next = {
+          ...DEFAULT_SETTINGS,
+          theme: this.settings.theme,
+          volume: this.settings.volume,
+        };
+        this.signaturePreset = 'standard';
+        this.applySettings(next, { restart: false });
+        this.startBoard(this.specFromSettings(), randomSeedString(), { keepOverlay: true });
+        this.openSettings();
+        this.hud.flash('Settings reset to defaults');
+        break;
+      }
       case 'restart':
+        this._openedFromWelcome = false;
         this.startBoard(this.spec, this.seed);
         break;
       case 'newseed':
+        this._openedFromWelcome = false;
         this.startBoard(this.spec, randomSeedString());
         break;
       case 'settings':
         this.openSettings();
         break;
       case 'dig': {
+        this._openedFromWelcome = false;
         // Take the panel's current values (rules included) and dig a fresh vault
         // from them; the rule-change restart is skipped since we restart anyway.
         if (data.settings) this.applySettings(data.settings, { restart: false });
@@ -634,6 +897,7 @@ export class App {
     const prev = this.settings;
     this.settings = next;
     saveSettings(next);
+    this.rig.setReducedMotion(this.isReducedMotion());
     if (prev.volume !== next.volume) {
       this.audio.setVolume(next.volume);
     }
@@ -642,9 +906,9 @@ export class App {
     }
     if (prev.effects !== next.effects) this.rig.setEffects(next.effects);
     if (this.board) {
-      this.board.opts.cascade = next.cascade;
+      this.board.opts.cascade = next.classicMode ? 'on' : next.cascade;
       this.board.opts.strictMarks = next.strictMarks;
-      this.board.opts.safeFirstStrike = next.safeFirstStrike;
+      this.board.opts.safeFirstStrike = next.classicMode ? true : next.safeFirstStrike;
       this.updateHud();
     }
     if (prev.colourblind !== next.colourblind && this.grid) {
@@ -660,14 +924,30 @@ export class App {
     } else if (prev.hideSatisfied !== next.hideSatisfied) {
       this.view?.setHideSatisfied(next.hideSatisfied);
     }
+    const modeChanged =
+      Boolean(prev.classicMode) !== Boolean(next.classicMode) ||
+      (next.classicMode && prev.classicPreset !== next.classicPreset);
+    if (modeChanged && restart) {
+      this.startBoard(this.specFromSettings(next), randomSeedString(), { keepOverlay: true });
+      this.hud.flash(
+        next.classicMode
+          ? `Classic 2D mode (${CLASSIC_PRESETS[next.classicPreset]?.label || 'Intermediate'})`
+          : 'Signature 3D vault mode'
+      );
+      this.openSettings();
+      return;
+    }
     const rulesChanged =
-      prev.edgeWeight !== next.edgeWeight ||
-      prev.cornerWeight !== next.cornerWeight ||
-      prev.lives !== next.lives ||
-      prev.quantumLives !== next.quantumLives ||
-      prev.tessellation !== next.tessellation;
+      !next.classicMode &&
+      (prev.edgeWeight !== next.edgeWeight ||
+        prev.cornerWeight !== next.cornerWeight ||
+        prev.lives !== next.lives ||
+        prev.quantumLives !== next.quantumLives ||
+        prev.tessellation !== next.tessellation);
     if (rulesChanged && restart) {
-      this.startBoard(customLevel({ ...this.spec, tess: next.tessellation }), this.seed);
+      this.startBoard(customLevel({ ...this.spec, tess: next.tessellation }), this.seed, {
+        keepOverlay: true,
+      });
       this.hud.flash('Board restarted to apply the new rules');
       this.openSettings();
     }

@@ -1,0 +1,67 @@
+{
+  "projectName": "MineMiner",
+  "tagline": "3D Minesweeper carved inside a rotating stone vault — with layer slicing, X-ray vision, and first-person Miner view.",
+  "repoUrl": "games.cognotik.com/games/mineminer/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#0d1017",
+    "surface": "#181c28",
+    "brand": "#f49d37",
+    "accent": "#5bb0e8",
+    "text": "#f0f3f9",
+    "textMuted": "#c2c8d6"
+  },
+  "intro": {
+    "durationSec": 3.0,
+    "eyebrow": "Cognotik Games",
+    "title": "MineMiner",
+    "subtitle": "3D stone vaults, floating clues, and hidden mines.",
+    "badges": ["3D Tessellations", "X-Ray & Miner View", "Quantum Grace"]
+  },
+  "outro": {
+    "durationSec": 3.6,
+    "heading": "Play MineMiner",
+    "subtitle": "Play free in your browser — 35 ThemeCAD palettes, shareable seeds, zero installs.",
+    "url": "games.cognotik.com/games/mineminer/",
+    "cta": "Play Now"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 15,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-vault-basics",
+      "label": "3D Cascades & Floating Hologram Clues",
+      "offsetSec": 17.9,
+      "maxDurationSec": 15.3
+    },
+    {
+      "slug": "02-layers-xray-miner",
+      "label": "X-Ray Vision & First-Person Miner View",
+      "offsetSec": 28.1,
+      "maxDurationSec": 15.3
+    },
+    {
+      "slug": "03-tessellations-rules",
+      "label": "Hexagonal Prisms & Custom Tessellations",
+      "offsetSec": 16.4,
+      "maxDurationSec": 10.5
+    },
+    {
+      "slug": "04-themes-and-victory",
+      "label": "35 ThemeCAD Palettes & Vault Victory",
+      "offsetSec": 10.5,
+      "maxDurationSec": 17.0
+    }
+  ]
+}

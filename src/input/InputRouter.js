@@ -86,13 +86,38 @@ export class InputRouter {
   }
 
   onKeyDown(e) {
-    const tag = e.target?.tagName;
-    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+    const target = e.target;
+    const tag = target?.tagName;
+    const isEditable =
+      tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || target?.isContentEditable;
+
+    // Never intercept Alt+G (reserved by <cognotik-game-bar>).
+    if (e.altKey && (e.code === 'KeyG' || e.key?.toLowerCase() === 'g')) return;
+
+    // Allow Escape even inside inputs (to blur/close modals).
+    if (e.key === 'Escape' || e.code === 'Escape') {
+      if (isEditable && typeof target.blur === 'function') target.blur();
+      this.h.onKey?.(e);
+      return;
+    }
+
+    if (isEditable) return;
+
     if (e.code === 'AltLeft' || e.code === 'AltRight') {
       e.preventDefault();
       this.h.onXray?.(true);
       return;
     }
+
+    // Never swallow browser shortcuts (Ctrl/Cmd+R, T, W, L, etc.), except Ctrl/Cmd+Z for Undo.
+    if (e.ctrlKey || e.metaKey || e.altKey) {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.code === 'KeyZ') {
+        e.preventDefault();
+        this.h.onKey?.(e);
+      }
+      return;
+    }
+
     if (e.repeat) return;
     const { x, y } = this.lastPointer;
     if (e.code === 'KeyE') this.h.onIntent({ type: 'strike', x, y, source: 'key' });

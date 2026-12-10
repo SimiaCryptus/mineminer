@@ -3,8 +3,8 @@
   "slug": "02-layers-xray-miner",
   "title": "Episode 2 — Layers, X-Ray & Miner View",
   "projectName": "MineMiner",
-  "generatedAt": "2026-12-08T15:23:07.530Z",
-  "clockOriginEpochMs": 1796743321793,
+  "generatedAt": "2026-12-10T19:58:22.246Z",
+  "clockOriginEpochMs": 1796932636570,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 57840,
-    "rawVideoDurationMs": 57320
+    "durationMs": 57960,
+    "rawVideoDurationMs": 57440
   },
   "segments": {
     "introSplash": {
       "startMs": 2,
-      "endMs": 2505,
-      "durationMs": 2503,
+      "endMs": 2499,
+      "durationMs": 2497,
       "label": "Layers, X-Ray & Miner View"
     },
     "gameplay": {
-      "startMs": 2505,
-      "endMs": 53551,
-      "durationMs": 51046,
+      "startMs": 2499,
+      "endMs": 53629,
+      "durationMs": 51130,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 53551,
-      "endMs": 57447,
-      "durationMs": 3896,
+      "startMs": 53629,
+      "endMs": 57516,
+      "durationMs": 3887,
       "label": "Explore MineMiner · 3D Minesweeper"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Layer isolation, X-ray mode, and first-person Miner view",
         "status": "passed",
         "startMs": 0,
-        "endMs": 57448,
-        "durationMs": 66401
+        "endMs": 57517,
+        "durationMs": 67452
       }
     ]
   },
@@ -50,7 +50,7 @@
       "kind": "splash_intro",
       "label": "Layers, X-Ray & Miner View",
       "startMs": 2,
-      "endMs": 2505,
+      "endMs": 2499,
       "box": {
         "x": 165.1,
         "y": 326.1,
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2503
+      "durationMs": 2497
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3924,
-      "endMs": 13044,
+      "startMs": 3850,
+      "endMs": 12970,
       "durationMs": 9120,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13498,
-      "endMs": 19338,
+      "startMs": 13424,
+      "endMs": 19264,
       "durationMs": 5840,
       "data": {
         "cueIndex": 2,
@@ -106,8 +106,8 @@
     {
       "kind": "screenshot",
       "label": "carved-pocket",
-      "startMs": 19800,
-      "endMs": 20208,
+      "startMs": 19723,
+      "endMs": 20283,
       "data": {
         "slug": "carved-pocket",
         "narrative": "An excavated pocket ready for multi-lens inspection.",
@@ -115,13 +115,13 @@
         "index": 1
       },
       "id": 4,
-      "durationMs": 408
+      "durationMs": 560
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 20208,
-      "endMs": 30368,
+      "startMs": 20283,
+      "endMs": 30443,
       "durationMs": 10160,
       "data": {
         "cueIndex": 3,
@@ -134,19 +134,19 @@
     {
       "kind": "key",
       "label": "Digit2",
-      "startMs": 20208,
-      "endMs": 21464,
+      "startMs": 20283,
+      "endMs": 21393,
       "data": {
         "key": "Digit2"
       },
       "id": 6,
-      "durationMs": 1256
+      "durationMs": 1110
     },
     {
       "kind": "screenshot",
       "label": "layer-2-isolated",
-      "startMs": 21467,
-      "endMs": 22088,
+      "startMs": 21396,
+      "endMs": 22025,
       "data": {
         "slug": "layer-2-isolated",
         "narrative": "Layer 2 isolated with the '2' key for 2D slice reading.",
@@ -154,24 +154,24 @@
         "index": 2
       },
       "id": 7,
-      "durationMs": 621
+      "durationMs": 629
     },
     {
       "kind": "key",
       "label": "Digit3",
-      "startMs": 22088,
-      "endMs": 23095,
+      "startMs": 22025,
+      "endMs": 23044,
       "data": {
         "key": "Digit3"
       },
       "id": 8,
-      "durationMs": 1007
+      "durationMs": 1019
     },
     {
       "kind": "key",
       "label": "Digit0",
-      "startMs": 23095,
-      "endMs": 23704,
+      "startMs": 23044,
+      "endMs": 23653,
       "data": {
         "key": "Digit0"
       },
@@ -181,8 +181,8 @@
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 30823,
-      "endMs": 38023,
+      "startMs": 30898,
+      "endMs": 38098,
       "durationMs": 7200,
       "data": {
         "cueIndex": 4,
@@ -195,8 +195,8 @@
     {
       "kind": "screenshot",
       "label": "xray-active",
-      "startMs": 33809,
-      "endMs": 34285,
+      "startMs": 33804,
+      "endMs": 34306,
       "data": {
         "slug": "xray-active",
         "narrative": "X-ray mode reveals interior numbers through translucent stone.",
@@ -204,13 +204,13 @@
         "index": 3
       },
       "id": 11,
-      "durationMs": 476
+      "durationMs": 502
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 38476,
-      "endMs": 45756,
+      "startMs": 38552,
+      "endMs": 45832,
       "durationMs": 7280,
       "data": {
         "cueIndex": 5,
@@ -223,19 +223,19 @@
     {
       "kind": "key",
       "label": "KeyV",
-      "startMs": 38477,
-      "endMs": 39390,
+      "startMs": 38552,
+      "endMs": 39464,
       "data": {
         "key": "KeyV"
       },
       "id": 13,
-      "durationMs": 913
+      "durationMs": 912
     },
     {
       "kind": "screenshot",
       "label": "miner-view",
-      "startMs": 39396,
-      "endMs": 39730,
+      "startMs": 39478,
+      "endMs": 39859,
       "data": {
         "slug": "miner-view",
         "narrative": "First-person Miner view standing inside the carved cavern.",
@@ -243,13 +243,13 @@
         "index": 4
       },
       "id": 14,
-      "durationMs": 334
+      "durationMs": 381
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 46211,
-      "endMs": 53091,
+      "startMs": 46287,
+      "endMs": 53167,
       "durationMs": 6880,
       "data": {
         "cueIndex": 6,
@@ -262,19 +262,19 @@
     {
       "kind": "key",
       "label": "KeyV",
-      "startMs": 46211,
-      "endMs": 46996,
+      "startMs": 46287,
+      "endMs": 47035,
       "data": {
         "key": "KeyV"
       },
       "id": 16,
-      "durationMs": 785
+      "durationMs": 748
     },
     {
       "kind": "splash_outro",
       "label": "Explore MineMiner · 3D Minesweeper",
-      "startMs": 53551,
-      "endMs": 57447,
+      "startMs": 53629,
+      "endMs": 57516,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -302,7 +302,7 @@
         }
       },
       "id": 17,
-      "durationMs": 3896
+      "durationMs": 3887
     }
   ]
 }

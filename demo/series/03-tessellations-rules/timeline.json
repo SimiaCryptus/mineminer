@@ -3,8 +3,8 @@
   "slug": "03-tessellations-rules",
   "title": "Episode 3 — Tessellations, Weights & Quantum Grace",
   "projectName": "MineMiner",
-  "generatedAt": "2026-12-08T15:24:31.388Z",
-  "clockOriginEpochMs": 1796743387683,
+  "generatedAt": "2026-12-10T19:59:43.541Z",
+  "clockOriginEpochMs": 1796932702383,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 69847,
-    "rawVideoDurationMs": 64960
+    "durationMs": 67734,
+    "rawVideoDurationMs": 63680
   },
   "segments": {
     "introSplash": {
       "startMs": 2,
-      "endMs": 2525,
-      "durationMs": 2523,
+      "endMs": 2522,
+      "durationMs": 2520,
       "label": "Tessellations & Quantum Grace"
     },
     "gameplay": {
-      "startMs": 2525,
-      "endMs": 69809,
-      "durationMs": 67284,
+      "startMs": 2522,
+      "endMs": 67699,
+      "durationMs": 65177,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 69809,
-      "endMs": 73711,
-      "durationMs": 3902,
+      "startMs": 67699,
+      "endMs": 71591,
+      "durationMs": 3892,
       "label": "Explore MineMiner · 3D Minesweeper"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Hexagonal prisms, truncated octahedra, and rules",
         "status": "passed",
         "startMs": 0,
-        "endMs": 73711,
-        "durationMs": 73794
+        "endMs": 71592,
+        "durationMs": 71678
       }
     ]
   },
@@ -50,7 +50,7 @@
       "kind": "splash_intro",
       "label": "Tessellations & Quantum Grace",
       "startMs": 2,
-      "endMs": 2525,
+      "endMs": 2522,
       "box": {
         "x": 168.4,
         "y": 316.7,
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2523
+      "durationMs": 2520
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 8789,
-      "endMs": 17669,
+      "startMs": 7944,
+      "endMs": 16824,
       "durationMs": 8880,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "click",
       "label": "⚙",
-      "startMs": 11061,
-      "endMs": 11714,
+      "startMs": 10081,
+      "endMs": 10759,
       "point": {
         "x": 1405.8,
         "y": 32,
@@ -117,16 +117,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 8790
+        "glideStartMs": 7944
       },
       "id": 3,
-      "durationMs": 653
+      "durationMs": 678
     },
     {
       "kind": "screenshot",
       "label": "settings-panel",
-      "startMs": 18132,
-      "endMs": 19119,
+      "startMs": 17285,
+      "endMs": 18117,
       "data": {
         "slug": "settings-panel",
         "narrative": "The Vault & Settings panel with tessellation, weights, and Quantum lives.",
@@ -134,13 +134,13 @@
         "index": 1
       },
       "id": 4,
-      "durationMs": 987
+      "durationMs": 832
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 19119,
-      "endMs": 25679,
+      "startMs": 18117,
+      "endMs": 24677,
       "durationMs": 6560,
       "data": {
         "cueIndex": 2,
@@ -153,8 +153,8 @@
     {
       "kind": "select",
       "label": "select",
-      "startMs": 19119,
-      "endMs": 23592,
+      "startMs": 18117,
+      "endMs": 22592,
       "point": {
         "x": 830.5,
         "y": 158,
@@ -179,13 +179,13 @@
         "value": "hex"
       },
       "id": 6,
-      "durationMs": 4473
+      "durationMs": 4475
     },
     {
       "kind": "click",
       "label": "Resume",
-      "startMs": 27677,
-      "endMs": 28705,
+      "startMs": 26786,
+      "endMs": 27722,
       "point": {
         "x": 490.3,
         "y": 500,
@@ -209,16 +209,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23592
+        "glideStartMs": 22592
       },
       "id": 7,
-      "durationMs": 1028
+      "durationMs": 936
     },
     {
       "kind": "screenshot",
       "label": "hex-vault",
-      "startMs": 28720,
-      "endMs": 29563,
+      "startMs": 27737,
+      "endMs": 28473,
       "data": {
         "slug": "hex-vault",
         "narrative": "A 3D vault tiled with hexagonal prisms (20 neighbours).",
@@ -226,13 +226,13 @@
         "index": 2
       },
       "id": 8,
-      "durationMs": 843
+      "durationMs": 736
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 29563,
-      "endMs": 38043,
+      "startMs": 28473,
+      "endMs": 36953,
       "durationMs": 8480,
       "data": {
         "cueIndex": 3,
@@ -245,8 +245,8 @@
     {
       "kind": "screenshot",
       "label": "hex-carved",
-      "startMs": 38504,
-      "endMs": 38885,
+      "startMs": 37413,
+      "endMs": 37859,
       "data": {
         "slug": "hex-carved",
         "narrative": "Carving into a hexagonal prism vault reveals floating counts.",
@@ -254,13 +254,13 @@
         "index": 3
       },
       "id": 10,
-      "durationMs": 381
+      "durationMs": 446
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 38885,
-      "endMs": 46645,
+      "startMs": 37859,
+      "endMs": 45619,
       "durationMs": 7760,
       "data": {
         "cueIndex": 4,
@@ -273,8 +273,8 @@
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 47102,
-      "endMs": 54462,
+      "startMs": 46075,
+      "endMs": 53435,
       "durationMs": 7360,
       "data": {
         "cueIndex": 5,
@@ -287,8 +287,8 @@
     {
       "kind": "click",
       "label": "⚙",
-      "startMs": 48602,
-      "endMs": 49119,
+      "startMs": 47370,
+      "endMs": 47955,
       "point": {
         "x": 1405.8,
         "y": 32,
@@ -312,16 +312,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 47102
+        "glideStartMs": 46075
       },
       "id": 13,
-      "durationMs": 517
+      "durationMs": 585
     },
     {
       "kind": "select",
       "label": "select",
-      "startMs": 49119,
-      "endMs": 53110,
+      "startMs": 47955,
+      "endMs": 51903,
       "point": {
         "x": 830.5,
         "y": -387,
@@ -346,13 +346,13 @@
         "value": "bcc"
       },
       "id": 14,
-      "durationMs": 3991
+      "durationMs": 3948
     },
     {
       "kind": "click",
       "label": "Resume",
-      "startMs": 57166,
-      "endMs": 58320,
+      "startMs": 55915,
+      "endMs": 56908,
       "point": {
         "x": 490.3,
         "y": 500,
@@ -376,16 +376,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 53110
+        "glideStartMs": 51903
       },
       "id": 15,
-      "durationMs": 1154
+      "durationMs": 993
     },
     {
       "kind": "screenshot",
       "label": "bcc-vault",
-      "startMs": 62246,
-      "endMs": 62947,
+      "startMs": 60418,
+      "endMs": 60834,
       "data": {
         "slug": "bcc-vault",
         "narrative": "Truncated octahedra tiling — 14 face- and edge-sharing neighbours.",
@@ -393,13 +393,13 @@
         "index": 4
       },
       "id": 16,
-      "durationMs": 701
+      "durationMs": 416
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 62947,
-      "endMs": 69347,
+      "startMs": 60834,
+      "endMs": 67234,
       "durationMs": 6400,
       "data": {
         "cueIndex": 6,
@@ -412,8 +412,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore MineMiner · 3D Minesweeper",
-      "startMs": 69809,
-      "endMs": 73711,
+      "startMs": 67699,
+      "endMs": 71591,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -441,7 +441,7 @@
         }
       },
       "id": 18,
-      "durationMs": 3902
+      "durationMs": 3892
     }
   ]
 }

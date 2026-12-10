@@ -1,0 +1,75 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 75% 25%, color-mix(in oklch, var(--brandColor, #f49d37) 22%, transparent), transparent 48%),
+        radial-gradient(circle at 25% 75%, color-mix(in oklch, var(--accentColor, #5bb0e8) 18%, transparent), transparent 48%),
+        var(--bgCanvas, #0d1017);
+      font-family: Inter, sans-serif;
+      color: var(--textColor, #f0f3f9);
+    }
+    .outro-card {
+      text-align: center;
+      width: 1260px;
+      padding: 68px 72px;
+      border-radius: 28px;
+      background: color-mix(in oklch, var(--bgSurface, #181c28) 92%, transparent);
+      border: 1px solid color-mix(in oklch, var(--brandColor, #f49d37) 34%, transparent);
+      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.52);
+    }
+    .outro-vault {
+      display: flex;
+      gap: 12px;
+      max-width: 520px;
+      margin: 0 auto 28px;
+    }
+    .outro-block {
+      height: 8px;
+      flex: 1;
+      border-radius: 4px;
+    }
+    .outro-heading { margin: 0 0 18px; font-size: 76px; font-weight: 900; letter-spacing: -0.025em; }
+    .outro-sub { margin: 0 0 34px; font-size: 28px; color: var(--textMuted, #c2c8d6); }
+    .outro-url {
+      display: inline-block;
+      padding: 18px 36px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--bgCanvas, #0d1017);
+      background: var(--brandColor, #f49d37);
+    }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <div class="outro-card">
+      <div class="outro-vault" data-layout-ignore>
+        <div class="outro-block" style="background:#3b82f6;"></div>
+        <div class="outro-block" style="background:#5bb0e8;"></div>
+        <div class="outro-block" style="background:#5ec97e;"></div>
+        <div class="outro-block" style="background:#f49d37;"></div>
+        <div class="outro-block" style="background:#f07167;"></div>
+        <div class="outro-block" style="background:#b68ef2;"></div>
+      </div>
+      <h1 class="outro-heading" id="outro-heading">Play MineMiner</h1>
+      <p class="outro-sub" id="outro-sub"></p>
+      <div class="outro-url" id="outro-url"></div>
+    </div>
+  </div>
+  <script>
+    const vars = window.__hyperframes?.getVariables?.() || {};
+    if (vars.heading) document.getElementById("outro-heading").textContent = vars.heading;
+    if (vars.subtitle) document.getElementById("outro-sub").textContent = vars.subtitle;
+    if (vars.url) document.getElementById("outro-url").textContent = vars.url;
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".outro-card", { opacity: 0, y: 24, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 0.05)
+      .fromTo("#outro-url", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 0.35);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

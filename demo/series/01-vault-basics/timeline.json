@@ -3,8 +3,8 @@
   "slug": "01-vault-basics",
   "title": "Episode 1 — The 3D Vault & First Strikes",
   "projectName": "MineMiner",
-  "generatedAt": "2026-12-08T15:21:52.760Z",
-  "clockOriginEpochMs": 1796743248930,
+  "generatedAt": "2026-12-10T19:57:06.570Z",
+  "clockOriginEpochMs": 1796932563097,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 55320,
-    "rawVideoDurationMs": 54800
+    "durationMs": 55160,
+    "rawVideoDurationMs": 54640
   },
   "segments": {
     "introSplash": {
       "startMs": 9,
-      "endMs": 2532,
-      "durationMs": 2523,
+      "endMs": 2530,
+      "durationMs": 2521,
       "label": "The 3D Vault & First Strikes"
     },
     "gameplay": {
-      "startMs": 2532,
-      "endMs": 51465,
-      "durationMs": 48933,
+      "startMs": 2530,
+      "endMs": 51306,
+      "durationMs": 48776,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 51465,
-      "endMs": 55360,
-      "durationMs": 3895,
+      "startMs": 51306,
+      "endMs": 55195,
+      "durationMs": 3889,
       "label": "Explore MineMiner · 3D Minesweeper"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Orbit, cascade strike, and mark-to-defuse",
         "status": "passed",
         "startMs": 0,
-        "endMs": 55362,
-        "durationMs": 55476
+        "endMs": 55197,
+        "durationMs": 55312
       }
     ]
   },
@@ -50,7 +50,7 @@
       "kind": "splash_intro",
       "label": "The 3D Vault & First Strikes",
       "startMs": 9,
-      "endMs": 2532,
+      "endMs": 2530,
       "box": {
         "x": 168.4,
         "y": 316.7,
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2523
+      "durationMs": 2521
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 4430,
-      "endMs": 12030,
+      "startMs": 3938,
+      "endMs": 11538,
       "durationMs": 7600,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "initial-vault",
-      "startMs": 12496,
-      "endMs": 13127,
+      "startMs": 12012,
+      "endMs": 12843,
       "data": {
         "slug": "initial-vault",
         "narrative": "A fresh 6×6×4 cubic stone vault with 10 hidden mines.",
@@ -101,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 631
+      "durationMs": 831
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13127,
-      "endMs": 20167,
+      "startMs": 12843,
+      "endMs": 19883,
       "durationMs": 7040,
       "data": {
         "cueIndex": 2,
@@ -120,8 +120,8 @@
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 20621,
-      "endMs": 28941,
+      "startMs": 20338,
+      "endMs": 28658,
       "durationMs": 8320,
       "data": {
         "cueIndex": 3,
@@ -134,8 +134,8 @@
     {
       "kind": "screenshot",
       "label": "cascade-carved",
-      "startMs": 29405,
-      "endMs": 29865,
+      "startMs": 29118,
+      "endMs": 29630,
       "data": {
         "slug": "cascade-carved",
         "narrative": "A 3D cascade carves open a pocket and leaves glowing floating digits.",
@@ -143,13 +143,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 460
+      "durationMs": 512
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 29865,
-      "endMs": 35625,
+      "startMs": 29630,
+      "endMs": 35390,
       "durationMs": 5760,
       "data": {
         "cueIndex": 4,
@@ -162,8 +162,8 @@
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 36079,
-      "endMs": 42799,
+      "startMs": 35844,
+      "endMs": 42564,
       "durationMs": 6720,
       "data": {
         "cueIndex": 5,
@@ -176,8 +176,8 @@
     {
       "kind": "screenshot",
       "label": "mine-marked",
-      "startMs": 38086,
-      "endMs": 38585,
+      "startMs": 37776,
+      "endMs": 38267,
       "data": {
         "slug": "mine-marked",
         "narrative": "A mine block marked with a caution flag.",
@@ -185,13 +185,13 @@
         "index": 3
       },
       "id": 9,
-      "durationMs": 499
+      "durationMs": 491
     },
     {
       "kind": "screenshot",
       "label": "mine-defused",
-      "startMs": 43258,
-      "endMs": 43636,
+      "startMs": 43021,
+      "endMs": 43481,
       "data": {
         "slug": "mine-defused",
         "narrative": "Striking the marked mine defuses it safely.",
@@ -199,13 +199,13 @@
         "index": 4
       },
       "id": 10,
-      "durationMs": 378
+      "durationMs": 460
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 43637,
-      "endMs": 50997,
+      "startMs": 43481,
+      "endMs": 50841,
       "durationMs": 7360,
       "data": {
         "cueIndex": 6,
@@ -218,8 +218,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore MineMiner · 3D Minesweeper",
-      "startMs": 51465,
-      "endMs": 55360,
+      "startMs": 51306,
+      "endMs": 55195,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -247,7 +247,7 @@
         }
       },
       "id": 12,
-      "durationMs": 3895
+      "durationMs": 3889
     }
   ]
 }

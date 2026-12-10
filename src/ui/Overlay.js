@@ -1,7 +1,7 @@
 import { esc, fmtTime } from './Hud.js';
 import { LIVES_OPTIONS, QUANTUM_LIVES_OPTIONS } from '../core/settings.js';
 import { THEME_GROUPS } from '../core/themes.js';
-import { CUSTOM_LIMITS } from '../game/LevelDefs.js';
+import { CLASSIC_PRESETS, CUSTOM_LIMITS, SIGNATURE_PRESETS } from '../game/LevelDefs.js';
 import { neighbourCount, TESSELLATIONS } from '../game/Tessellation.js';
 
 const WEIGHT_OPTS = [
@@ -50,15 +50,19 @@ export class Overlay {
     this.h = handlers;
     this.mode = null;
     this.current = null;
+    this._prevFocus = null;
     this.el = document.createElement('div');
     this.el.className = 'overlay hidden';
     this.panel = document.createElement('div');
     this.panel.className = 'panel';
+    this.panel.setAttribute('role', 'dialog');
+    this.panel.setAttribute('aria-modal', 'true');
+    this.panel.setAttribute('aria-labelledby', 'overlay-title');
     this.el.appendChild(this.panel);
     root.appendChild(this.el);
 
     this.el.addEventListener('click', (e) => {
-      if (e.target === this.el && this.mode !== 'end') this.hide();
+      if (e.target === this.el && this.mode !== 'end' && this.mode !== 'welcome') this.hide();
     });
     this.panel.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-act]');
@@ -87,10 +91,19 @@ export class Overlay {
     return !this.el.classList.contains('hidden');
   }
 
-  open(mode, html) {
+  open(mode, html, { focusSelector = '.btn.primary' } = {}) {
+    if (!this.isOpen()) {
+      this._prevFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    }
     this.mode = mode;
     this.panel.innerHTML = html;
     this.el.classList.remove('hidden');
+    if (focusSelector) {
+      const target = this.panel.querySelector(focusSelector);
+      if (target instanceof HTMLElement) {
+        requestAnimationFrame(() => target.focus());
+      }
+    }
   }
 
   syncTheme(choice) {
@@ -114,6 +127,10 @@ export class Overlay {
     if (!this.isOpen()) return;
     this.el.classList.add('hidden');
     this.mode = null;
+    if (this._prevFocus && typeof this._prevFocus.focus === 'function' && this._prevFocus.isConnected) {
+      this._prevFocus.focus();
+    }
+    this._prevFocus = null;
     this.h.onClose?.();
   }
 
@@ -124,40 +141,165 @@ export class Overlay {
     const weight = (name) => (fd.has(name) ? Number(fd.get(name)) : this.current[name]);
     return {
       ...this.current,
-      tessellation: fd.get('tessellation'),
-      boardW: Number(fd.get('boardW')),
-      boardD: Number(fd.get('boardD')),
-      boardH: Number(fd.get('boardH')),
-      boardMines: Number(fd.get('boardMines')),
-      cascade: fd.get('cascade'),
-      quantumLives: fd.get('quantumLives'),
+      classicMode: form.classicMode ? form.classicMode.checked : this.current.classicMode,
+      classicPreset: fd.get('classicPreset') || this.current.classicPreset || 'intermediate',
+      tessellation: fd.get('tessellation') || this.current.tessellation,
+      boardW: Number(fd.get('boardW')) || this.current.boardW,
+      boardD: Number(fd.get('boardD')) || this.current.boardD,
+      boardH: Number(fd.get('boardH')) || this.current.boardH,
+      boardMines: Number(fd.get('boardMines')) || this.current.boardMines,
+      cascade: fd.get('cascade') || this.current.cascade,
+      quantumLives: fd.get('quantumLives') ?? this.current.quantumLives,
       edgeWeight: weight('edgeWeight'),
       cornerWeight: weight('cornerWeight'),
-      lives: fd.get('lives'),
+      lives: fd.get('lives') || this.current.lives,
       safeFirstStrike: form.safeFirstStrike.checked,
       strictMarks: form.strictMarks.checked,
       undo: form.undo.checked,
       hideSatisfied: form.hideSatisfied.checked,
       colourblind: form.colourblind.checked,
       reducedMotion: form.reducedMotion.checked,
-      theme: fd.get('theme'),
-      effects: fd.get('effects'),
+      theme: fd.get('theme') || this.current.theme,
+      effects: fd.get('effects') || this.current.effects,
       volume: Number(fd.get('volume')),
     };
+  }
+
+  showWelcome({ classicMode, classicPreset, signaturePreset, bestMs }) {
+    const presets = classicMode
+      ? Object.values(CLASSIC_PRESETS)
+      : Object.values(SIGNATURE_PRESETS);
+    const activePreset = classicMode ? classicPreset : signaturePreset;
+    const presetHtml = presets
+      .map(
+        (p) => `
+          <button
+            type="button"
+            class="btn preset-btn ${p.id === activePreset ? 'active' : ''}"
+            data-act="set-preset"
+            data-preset="${p.id}"
+            aria-pressed="${p.id === activePreset}"
+          >
+            <span>${esc(p.label)}</span>
+            <span class="preset-meta">${esc(p.meta)}</span>
+          </button>`
+      )
+      .join('');
+    const modeDesc = classicMode
+      ? 'Classic 2D Minesweeper · flat single-layer board · 8 neighbours · locked top-down view'
+      : '3D stone vault · 26 neighbours · orbit & first-person tunnel camera';
+    const bestText = bestMs != null ? `Personal best: ${fmtTime(bestMs)}` : 'No clear recorded yet for this setup';
+
+    this.open(
+      'welcome',
+      `
+      <div class="welcome-card">
+        <h1 id="overlay-title">MineMiner</h1>
+        <p class="hook">Clear every safe block by reading neighbour mine counts — in a 3D vault or classic 2D.</p>
+        <div class="segmented" role="group" aria-label="Game Mode">
+          <button
+            type="button"
+            id="btn-signature-mode"
+            class="seg-btn ${!classicMode ? 'active' : ''}"
+            data-act="set-classic"
+            data-classic="0"
+            aria-pressed="${!classicMode}"
+          >Signature 3D</button>
+          <button
+            type="button"
+            id="btn-classic-mode"
+            class="seg-btn ${classicMode ? 'active' : ''}"
+            data-act="set-classic"
+            data-classic="1"
+            aria-pressed="${classicMode}"
+          >Classic 2D</button>
+        </div>
+        <p class="mode-desc">${esc(modeDesc)}</p>
+        <div class="preset-pills" role="group" aria-label="Difficulty Preset">
+          ${presetHtml}
+        </div>
+        <div class="welcome-best">${esc(bestText)}</div>
+        <button type="button" class="btn primary welcome-play" data-act="play">Play</button>
+        <div class="welcome-utils">
+          <button type="button" class="btn" data-act="help">How to Play (?)</button>
+          <button type="button" class="btn" data-act="settings">Settings (⚙)</button>
+        </div>
+      </div>
+      `,
+      { focusSelector: '.welcome-play' }
+    );
+  }
+
+  showHelp({ classicMode, fromWelcome = false } = {}) {
+    this.open(
+      'help',
+      `
+      <h2 id="overlay-title">How to Play &amp; Controls</h2>
+      <p class="sub">${
+        classicMode
+          ? 'Classic 2D Minesweeper: reveal every safe square on a flat top-down board using 8-neighbour counts.'
+          : '3D Minesweeper: clear safe blocks in a layered stone vault using neighbour counts.'
+      }</p>
+      <h3>Mouse &amp; Touch</h3>
+      <div class="help-grid">
+        <kbd>Left Click / Tap</kbd><span>Strike / reveal block</span>
+        <kbd>Right Click / Long-press</kbd><span>Flag / mark mine (or tap ⛏/🚩 toggle on mobile)</span>
+        <kbd>Middle Click</kbd><span>Chord / probe around a satisfied number</span>
+        <kbd>${classicMode ? 'Scroll / Pinch' : 'Drag / Pinch'}</kbd><span>${
+          classicMode ? 'Zoom or pan the 2D board (orbit locked)' : 'Orbit and zoom the 3D vault'
+        }</span>
+      </div>
+      <h3>Keyboard Shortcuts</h3>
+      <div class="help-grid">
+        <kbd>Esc</kbd><span>Close dialog or pause / resume</span>
+        <kbd>P</kbd><span>Pause / resume</span>
+        <kbd>?</kbd><span>Toggle this help screen</span>
+        <kbd>E / Q / F</kbd><span>Strike / Mark / Probe hovered block</span>
+        <kbd>Z / Ctrl+Z</kbd><span>Undo last move</span>
+        <kbd>R / N</kbd><span>Restart same seed / New random seed</span>
+        <kbd>M</kbd><span>Toggle sound mute</span>
+        <kbd>T / Shift+T</kbd><span>Cycle colour theme</span>
+        ${
+          classicMode
+            ? ''
+            : `<kbd>1–9 / 0</kbd><span>Isolate layer / show all layers</span>
+               <kbd>Alt (hold)</kbd><span>X-ray view through solid blocks</span>
+               <kbd>V</kbd><span>Toggle first-person Miner camera</span>`
+        }
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" data-act="${fromWelcome ? 'welcome' : 'resume'}">${
+          fromWelcome ? 'Back' : 'Close'
+        }</button>
+      </div>
+      `,
+      { focusSelector: '.btn.primary' }
+    );
   }
 
   showSettings(settings, ctx) {
     this.current = settings;
     const cls = ctx.tess.classes;
+    const isClassic = Boolean(settings.classicMode);
     const weightLabel = (what, n) =>
       n ? `${what} neighbours (${n})` : `${what} neighbours (none in this shape)`;
     const shapes = TESSELLATIONS.map((t) => [t.id, `${t.name} · ${neighbourCount(t)} neighbours`]);
+    const classicOpts = Object.values(CLASSIC_PRESETS).map((p) => [p.id, `${p.label} (${p.meta})`]);
     const { min, max } = CUSTOM_LIMITS;
     this.open(
       'settings',
       `
-      <h2>Paused · Settings</h2>
+      <h2 id="overlay-title">Paused · Settings</h2>
       <form class="settings">
+        <h3>Mode</h3>
+        <label class="row">
+          <span>Classic 2D Mode (flat board, 8 neighbours)</span>
+          <input type="checkbox" id="cfg-classic-mode" name="classicMode" ${isClassic ? 'checked' : ''}>
+        </label>
+        ${
+          isClassic
+            ? select('classicPreset', 'Classic preset', classicOpts, settings.classicPreset || 'intermediate')
+            : `
         <h3>Vault</h3>
         ${select('tessellation', 'Cell shape', shapes, settings.tessellation)}
         <div class="grid">
@@ -170,8 +312,16 @@ export class Overlay {
         <div class="actions">
           <button type="button" class="btn primary" data-act="dig">Dig new vault</button>
           <span class="sub">Current: <code>${esc(ctx.tess.name)}</code> seed <code>${esc(ctx.seed)}</code></span>
-        </div>
+        </div>`
+        }
         <h3>Rules</h3>
+        ${
+          isClassic
+            ? `
+        ${check('strictMarks', 'Strict marks (limited to mine count)', settings.strictMarks)}
+        ${check('undo', 'Undo (Z)', settings.undo)}
+        <p class="sub" style="margin-top:4px">Classic Mode uses standard single-layer 2D Minesweeper rules (8 neighbours, 1 life, safe first click).</p>`
+            : `
         ${select(
           'cascade',
           'Cascade',
@@ -188,8 +338,9 @@ export class Overlay {
         ${select('lives', 'Lives (mistakes allowed)', LIVES_OPTIONS, settings.lives)}
         ${check('safeFirstStrike', 'Safe first strike', settings.safeFirstStrike)}
         ${check('strictMarks', 'Strict marks (limited to mine count)', settings.strictMarks)}
-        ${check('undo', 'Undo (Z)', settings.undo)}
-        <h3>Display</h3>
+        ${check('undo', 'Undo (Z)', settings.undo)}`
+        }
+        <h3>Display &amp; Audio</h3>
          ${selectGroups('theme', 'Colour theme', THEME_GROUPS, settings.theme)}
         ${check('hideSatisfied', 'Hide solved numbers', settings.hideSatisfied)}
         ${check('colourblind', 'Colourblind digits (underline 6 / 9)', settings.colourblind)}
@@ -208,48 +359,18 @@ export class Overlay {
           <input type="range" name="volume" min="0" max="1" step="0.05" value="${settings.volume}"></label>
       </form>
       <div class="actions">
-        <button class="btn primary" data-act="resume">Resume</button>
-        <button class="btn" data-act="restart">Restart (R)</button>
-        <button class="btn" data-act="newseed">New seed (N)</button>
-        <button class="btn" data-act="copy">Copy link</button>
+        <button type="button" class="btn primary" data-act="${ctx.fromWelcome ? 'welcome' : 'resume'}">${
+          ctx.fromWelcome ? 'Back' : 'Resume'
+        }</button>
+        <button type="button" class="btn" data-act="restart">Restart (R)</button>
+        <button type="button" class="btn" data-act="newseed">New seed (N)</button>
+        <button type="button" class="btn" data-act="copy">Copy link</button>
+        <button type="button" class="btn" data-act="help">Help (?)</button>
+        <button type="button" class="btn" data-act="welcome">Main Menu</button>
+        <button type="button" class="btn" data-act="reset-defaults">Reset defaults</button>
       </div>
-       <p class="sub" style="margin-top:14px">
-         The vault can be tiled with cubes (26 neighbours), hexagonal prisms (20), rhombic
-         dodecahedra (18) or truncated octahedra (14). Face-touching neighbours always count as 1.
-         Edge- and corner-touching neighbours can count as 1, ½ or nothing — half-weights show
-         up as numbers like <code>3½</code>. Changing the shape, the weights or either kind of
-         lives restarts the current board; size and mine changes take effect when you dig.
-       </p>
-        <p class="sub">
-          Lives are mistakes you survive: each misfire or detonation costs one, and the run ends at
-           zero. A flawless run (no misfires, no detonations, no collapses) still earns the extra star.
-          “Hide solved numbers” fades out a number once every block around it is cleared or marked
-          and the marks add up — it has nothing left to tell you.
-        </p>
-         <p class="sub">
-           <b>Colour theme</b> repaints the whole game — interface, fog, vault steel and lighting —
-           from one solved palette in <code>tokens.css</code>. “Follow system” tracks your OS
-           light/dark preference; every theme is constraint-solved in ThemeCAD so all keep the
-           contrast floors of the default vault. Press
-           <code>T</code> (<code>Shift+T</code> to go back) or use the 🎨 button to flip through them
-           without opening this panel.
-         </p>
-         <p class="sub">
-           <b>Quantum grace</b> removes coin flips. When you mark a block next to revealed numbers
-           whose content those numbers do <em>not</em> prove, the vault collapses into a valid world
-           where it <em>is</em> a mine (Ψ). Striking such a block collapses the vault into a valid
-           world where it is <em>safe</em>. Provable mines still detonate, provably safe marks still
-            misfire. A blind dig in the dark is repaired too, by swapping the mine with a block no
-            number has seen yet — it only detonates once every remaining dark block is a mine.
-         </p>
-         <p class="sub">
-           <b>Quantum lives</b> are your budget of collapses. Each quantum flag or graced strike
-           spends one, and they are spent <em>before</em> your classical lives: once they hit zero
-           the vault turns classical again and an ambiguous mine detonates for real. <code>0</code>
-           is plain Minesweeper; <code>∞</code> means you never have to guess. A flawless run spends
-           none of them.
-         </p>
-    `
+    `,
+      { focusSelector: '.actions .btn.primary' }
     );
   }
 
@@ -271,26 +392,33 @@ export class Overlay {
       'end',
       `
       <div class="end ${cls}">
-        <h2>${stats.won ? 'Vault cleared!' : 'Detonation'}</h2>
+        <h2 id="overlay-title">${stats.won ? (stats.classic ? 'Board cleared!' : 'Vault cleared!') : 'Detonation'}</h2>
+        ${stats.classic ? `<div class="classic-badge" style="margin-bottom:8px">CLASSIC</div>` : ''}
         ${stats.won ? `<div class="stars big">${'★'.repeat(stats.stars)}${'☆'.repeat(3 - stats.stars)}</div>` : ''}
         <dl>
           <dt>Time</dt><dd>${fmtTime(stats.timeMs)}${stats.par ? ` <span class="sub">(par ${fmtTime(stats.par * 1000)})</span>` : ''}</dd>
-          ${stats.best != null ? `<dt>Best</dt><dd>${fmtTime(stats.best)}</dd>` : ''}
+          ${stats.best != null ? `<dt>Best${stats.classic ? ' (Classic)' : ''}</dt><dd>${fmtTime(stats.best)}</dd>` : ''}
           <dt>Misfires</dt><dd>${stats.misfires}</dd>
           <dt>Detonations</dt><dd>${stats.detonations}</dd>
-           <dt>Collapses</dt><dd>Ψ ${stats.collapses ?? 0}${qLeft !== null ? ` <span class="sub">(${qLeft} left)</span>` : ''}</dd>
+          ${
+            stats.classic
+              ? ''
+              : `<dt>Collapses</dt><dd>Ψ ${stats.collapses ?? 0}${qLeft !== null ? ` <span class="sub">(${qLeft} left)</span>` : ''}</dd>`
+          }
            ${livesLeft !== null ? `<dt>Lives left</dt><dd>${livesLeft}</dd>` : ''}
           <dt>Largest cascade</dt><dd>${stats.largestCascade} blocks</dd>
           <dt>Seed</dt><dd><code>${esc(stats.seed)}</code></dd>
         </dl>
         <div class="actions">
-          <button class="btn primary" data-act="newseed">New seed (N)</button>
-          <button class="btn" data-act="restart">Retry seed (R)</button>
-          <button class="btn" data-act="settings">Vault &amp; settings</button>
-          <button class="btn" data-act="copy">Copy link</button>
+          <button type="button" class="btn primary" data-act="newseed">Play Again (N)</button>
+          <button type="button" class="btn" data-act="restart">Retry seed (R)</button>
+          <button type="button" class="btn" data-act="welcome">Main Menu</button>
+          <button type="button" class="btn" data-act="settings">Settings</button>
+          <button type="button" class="btn" data-act="copy">Copy link</button>
         </div>
       </div>
-    `
+    `,
+      { focusSelector: '.actions .btn.primary' }
     );
   }
 }

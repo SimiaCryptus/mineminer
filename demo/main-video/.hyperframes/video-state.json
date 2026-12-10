@@ -1,0 +1,461 @@
+{
+  "version": 1,
+  "historyId": "1995a586-b7c8-475a-a365-a2a6b7f2c1a4",
+  "currentRevision": "93f143e1-bb8d-4e04-bca6-c92bb27b48a6",
+  "pendingChanges": false,
+  "files": {
+    "build-composition.mjs": {
+      "hash": "0519c74964983c87744d7b07a2ec7a1da457383809186676fd02deba57726932",
+      "content": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/05/0519c74964983c87744d7b07a2ec7a1da457383809186676fd02deba57726932"
+    },
+    "compositions/chapter-banner.html": {
+      "hash": "1ee05cf76a595e5f3fb144ff6ca18f6dec72fe8db138326422be866eb7d646ce",
+      "content": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/1e/1ee05cf76a595e5f3fb144ff6ca18f6dec72fe8db138326422be866eb7d646ce"
+    },
+    "compositions/fx-overlay.html": {
+      "hash": "666d0ce53ee3f8a1c0da4518bac9f41696ee2059930ac7c223246fdfcfa93026",
+      "content": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/66/666d0ce53ee3f8a1c0da4518bac9f41696ee2059930ac7c223246fdfcfa93026"
+    },
+    "compositions/generated/banner-1.html": {
+      "hash": "78ca2f5c086a3319a3f9217d247ac0093d0364e21d722d09f8f97a5e2e77b792",
+      "content": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/78/78ca2f5c086a3319a3f9217d247ac0093d0364e21d722d09f8f97a5e2e77b792"
+    },
+    "compositions/generated/banner-2.html": {
+      "hash": "2381979a9501a2edc796a20dabf9278db0c9cc6d663876cc3f0f3d35e6ab61f6",
+      "content": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/23/2381979a9501a2edc796a20dabf9278db0c9cc6d663876cc3f0f3d35e6ab61f6"
+    },
+    "compositions/generated/banner-3.html": {
+      "hash": "d9312ab38f64dc50a6e464fb41c353cc150a65b273500689f820afe69f342f5f",
+      "content": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/d9/d9312ab38f64dc50a6e464fb41c353cc150a65b273500689f820afe69f342f5f"
+    },
+    "compositions/generated/banner-4.html": {
+      "hash": "718eb41ae265dcf8345a04b3d6bb453a5e7d378b112c233830df9e2a07877f18",
+      "content": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/71/718eb41ae265dcf8345a04b3d6bb453a5e7d378b112c233830df9e2a07877f18"
+    },
+    "compositions/generated/fx-3-1.html": {
+      "hash": "56efb307ad746f1cf769aa96e2fcd8bd1fde1e52e95078b8af6298dafdc96194",
+      "content": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/56/56efb307ad746f1cf769aa96e2fcd8bd1fde1e52e95078b8af6298dafdc96194"
+    },
+    "compositions/generated/fx-4-1.html": {
+      "hash": "f7162d0f9ef8a6a5bffdb947960470a4bf6b1dc393aed46da83c8249e12472da",
+      "content": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/f7/f7162d0f9ef8a6a5bffdb947960470a4bf6b1dc393aed46da83c8249e12472da"
+    },
+    "compositions/intro.html": {
+      "hash": "5e22f3613f80b9e83f1b3d580757743371f9bb42774e969ba328057a7a0a7bd3",
+      "content": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/5e/5e22f3613f80b9e83f1b3d580757743371f9bb42774e969ba328057a7a0a7bd3"
+    },
+    "compositions/outro.html": {
+      "hash": "55248f8017c4990ddd5a4d63cd3e856426f179da8ad97bc2f7907508eec729ca",
+      "content": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/55/55248f8017c4990ddd5a4d63cd3e856426f179da8ad97bc2f7907508eec729ca"
+    },
+    "index.html": {
+      "hash": "4d61c99486d2b923093263405a70aab3c1ba275ed933121fa85b76cb172c4d13",
+      "content": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/4d/4d61c99486d2b923093263405a70aab3c1ba275ed933121fa85b76cb172c4d13"
+    },
+    "render.sh": {
+      "hash": "b0129dd8d52831623cb2ff722425c81f5be58c29adf7fe78ed23b074d900ade4",
+      "content": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/b0/b0129dd8d52831623cb2ff722425c81f5be58c29adf7fe78ed23b074d900ade4"
+    },
+    "trailer.config.json": {
+      "hash": "59d5cd61d721758b451cefca421690ea8b9604a82cf888e5a4d34cc90db1cff3",
+      "content": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/59/59d5cd61d721758b451cefca421690ea8b9604a82cf888e5a4d34cc90db1cff3"
+    },
+    "assets/clips/01-vault-basics.mp4": {
+      "hash": "faaeae4deb00ea0efc7f18e978afa3c9b3fe266d575d238211e1bf2baaeb8715",
+      "content": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/fa/faaeae4deb00ea0efc7f18e978afa3c9b3fe266d575d238211e1bf2baaeb8715"
+    },
+    "assets/clips/02-layers-xray-miner.mp4": {
+      "hash": "26e5745d708ddb93ba54b670bd223b733039584a8fa6ecfb14f0832861f8a7d2",
+      "content": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/26/26e5745d708ddb93ba54b670bd223b733039584a8fa6ecfb14f0832861f8a7d2"
+    },
+    "assets/clips/03-tessellations-rules.mp4": {
+      "hash": "8819d34c7ca24b74d275d9b117997957e83ae39a030a7fd1447739be9189ff3e",
+      "content": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/88/8819d34c7ca24b74d275d9b117997957e83ae39a030a7fd1447739be9189ff3e"
+    },
+    "assets/clips/04-themes-and-victory.mp4": {
+      "hash": "b051e0addcf989ee760d559dd8d7e58b8d9502027bf232e5674f45ab5105c5e2",
+      "content": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/b0/b051e0addcf989ee760d559dd8d7e58b8d9502027bf232e5674f45ab5105c5e2"
+    },
+    "assets/gsap.min.js": {
+      "hash": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
+      "content": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/c1/c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280"
+    }
+  },
+  "revisions": {
+    "f4491bb8-9345-4a0d-bb5f-e23e981284eb": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796927168355,
+      "endedAt": 1796927168380,
+      "files": {
+        "assets/gsap.min.js": {
+          "before": null,
+          "after": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/c1/c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280"
+        },
+        "build-composition.mjs": {
+          "before": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/f7/f78646f5cd67d023100748ab1c5c0045fb8ce5a0ce47415ee6b63d5a80c695f1",
+          "after": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/05/0519c74964983c87744d7b07a2ec7a1da457383809186676fd02deba57726932"
+        },
+        "index.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/42/425de96437c7800269d66b7de954e03786a851a3e5bf405e8759d52dce1e689b",
+          "after": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/a4/a4207056d00487a0555143d840170c2013201e243a126a083f796bc83c8fa4c9"
+        }
+      }
+    },
+    "a85cf2b3-bbab-4b0c-8dec-707f63c54990": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796927188572,
+      "endedAt": 1796927188581,
+      "files": {
+        "index.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/a4/a4207056d00487a0555143d840170c2013201e243a126a083f796bc83c8fa4c9",
+          "after": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/d5/d5af7e38281903b3925b65ed9cdff92f124991bfb3020a48bf9da6ca4aa56c3c"
+        },
+        "trailer.config.json": {
+          "before": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/55/55ba53e8b9b01c0ae73b1e34de0319c7fd573d1dfd4630f8120c52e134a3467f",
+          "after": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/59/59d5cd61d721758b451cefca421690ea8b9604a82cf888e5a4d34cc90db1cff3"
+        }
+      }
+    },
+    "93f143e1-bb8d-4e04-bca6-c92bb27b48a6": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796932847792,
+      "endedAt": 1796932847831,
+      "files": {
+        "assets/clips/01-vault-basics.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/76/7649d0de1910aa210c3ad4df0802406b7e147c4b9a688fd972129b2bce208674",
+          "after": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/fa/faaeae4deb00ea0efc7f18e978afa3c9b3fe266d575d238211e1bf2baaeb8715"
+        },
+        "assets/clips/02-layers-xray-miner.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/72/722459b29f6018394d6fdf9ace1fa8494e599b1a78faf04529240a04f5ecece5",
+          "after": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/26/26e5745d708ddb93ba54b670bd223b733039584a8fa6ecfb14f0832861f8a7d2"
+        },
+        "assets/clips/03-tessellations-rules.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/07/07be934217f0b142a5da4985f16a3648ad93690ed2ffc771c49842aa01ab4052",
+          "after": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/88/8819d34c7ca24b74d275d9b117997957e83ae39a030a7fd1447739be9189ff3e"
+        },
+        "assets/clips/04-themes-and-victory.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/a7/a7d5b98708c023549b1307cbdd0e07747790dd22a0a64addbf4c5c27ce8e69a9",
+          "after": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/b0/b051e0addcf989ee760d559dd8d7e58b8d9502027bf232e5674f45ab5105c5e2"
+        },
+        "index.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/d5/d5af7e38281903b3925b65ed9cdff92f124991bfb3020a48bf9da6ca4aa56c3c",
+          "after": "/home/andrew/.cache/hyperframes/history/1995a586-b7c8-475a-a365-a2a6b7f2c1a4/blobs/4d/4d61c99486d2b923093263405a70aab3c1ba275ed933121fa85b76cb172c4d13"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "93f143e1-bb8d-4e04-bca6-c92bb27b48a6",
+      "id": "843cb071-196b-494a-a360-5f5ca22dde98"
+    },
+    "revisions": {
+      "f4491bb8-9345-4a0d-bb5f-e23e981284eb": [
+        {
+          "id": "4b377425-5474-4828-b993-21d1c9f03699",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796927179786,
+          "contentHash": "9aa7af7912f572755ccc40c36beaaa7b288bdfcb1601bec0c6bd134f5cb36aa1",
+          "revision": "f4491bb8-9345-4a0d-bb5f-e23e981284eb",
+          "inputFingerprint": "277df9e96b2782acc3aa2e5a412f106cad34c482ac3fe6bf0041396ab395b3fe",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "b1932a1e-b88f-4339-a2ef-ae3df49700c1"
+        }
+      ],
+      "a85cf2b3-bbab-4b0c-8dec-707f63c54990": [
+        {
+          "id": "00943e61-66d0-4dee-8478-dd7496debe91",
+          "scope": "project",
+          "report": "/home/andrew/code/cognotik-sites/Games/games/mineminer/demo/main-video/.hyperframes/artifacts/checks/00943e61-66d0-4dee-8478-dd7496debe91.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796927239937,
+          "contentHash": "f8cd0f1adb895add68491224aeee0a7609e5f9866e36c4ad56a7d4f85786c323",
+          "revision": "a85cf2b3-bbab-4b0c-8dec-707f63c54990",
+          "inputFingerprint": "bccaf6a2c4ba35bfd0b5fbbbca60c542073326732b0d56356d70f663e369324e",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "93f143e1-bb8d-4e04-bca6-c92bb27b48a6": [
+        {
+          "id": "843cb071-196b-494a-a360-5f5ca22dde98",
+          "scope": "project",
+          "report": "/home/andrew/code/cognotik-sites/Games/games/mineminer/demo/main-video/.hyperframes/artifacts/checks/843cb071-196b-494a-a360-5f5ca22dde98.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796932856339,
+          "contentHash": "f8cd0f1adb895add68491224aeee0a7609e5f9866e36c4ad56a7d4f85786c323",
+          "revision": "93f143e1-bb8d-4e04-bca6-c92bb27b48a6",
+          "inputFingerprint": "0a888d86cc71b1a3c8b55081dec39dce588ae5de27024fa66c2992ba755a1309",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "bf982785-6fa9-47c7-b153-dfdb788b7ef5",
+        "scope": "project",
+        "report": "/home/andrew/code/cognotik-sites/Games/games/mineminer/demo/main-video/.hyperframes/artifacts/checks/bf982785-6fa9-47c7-b153-dfdb788b7ef5.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796927102247,
+        "contentHash": "66e7a2d7a1854ecfa4f59bde9e9f8ac5af95af72db1ff1596d502323fc0adb21",
+        "revision": null,
+        "inputFingerprint": "2693e7d43060645e6588cdbcce21f8b9cab68fad1293c38535f6aa608f772b8e",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "a85cf2b3-bbab-4b0c-8dec-707f63c54990",
+      "id": "ac33b984-c7f0-4bba-857d-fc8700d667cb-3"
+    },
+    "revisions": {
+      "a85cf2b3-bbab-4b0c-8dec-707f63c54990": [
+        {
+          "scope": "full",
+          "id": "b29918eb-3443-4ef7-9644-7f08a44a21cb-0",
+          "image": "/home/andrew/code/cognotik-sites/Games/games/mineminer/demo/main-video/.hyperframes/artifacts/snapshots/4fcc5fdc-e1ae-4a7c-ab46-ef5b1f031f53/frame-00-at-63s.png",
+          "time": 63,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796927192882,
+          "contentHash": "62a373b7a26c7c90a957b2c4cf9255ef55d11cfb6eeeedb97996b52eb2eea1ff",
+          "revision": "a85cf2b3-bbab-4b0c-8dec-707f63c54990",
+          "inputFingerprint": "bccaf6a2c4ba35bfd0b5fbbbca60c542073326732b0d56356d70f663e369324e",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "b29918eb-3443-4ef7-9644-7f08a44a21cb-1",
+          "image": "/home/andrew/code/cognotik-sites/Games/games/mineminer/demo/main-video/.hyperframes/artifacts/snapshots/4fcc5fdc-e1ae-4a7c-ab46-ef5b1f031f53/frame-01-at-64.45s.png",
+          "time": 64.45,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796927192882,
+          "contentHash": "62a373b7a26c7c90a957b2c4cf9255ef55d11cfb6eeeedb97996b52eb2eea1ff",
+          "revision": "a85cf2b3-bbab-4b0c-8dec-707f63c54990",
+          "inputFingerprint": "bccaf6a2c4ba35bfd0b5fbbbca60c542073326732b0d56356d70f663e369324e",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "ac33b984-c7f0-4bba-857d-fc8700d667cb-0",
+          "image": "/home/andrew/code/cognotik-sites/Games/games/mineminer/demo/main-video/.hyperframes/artifacts/snapshots/f8d599ca-2f87-4e43-8ccb-c8035bae99b6/frame-00-at-1.5s.png",
+          "time": 1.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796927207306,
+          "contentHash": "7c5987e9d39084c4f30d4a08e73efd8a9525821af0bb00437ff1ddd8b323d8cf",
+          "revision": "a85cf2b3-bbab-4b0c-8dec-707f63c54990",
+          "inputFingerprint": "bccaf6a2c4ba35bfd0b5fbbbca60c542073326732b0d56356d70f663e369324e",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "ac33b984-c7f0-4bba-857d-fc8700d667cb-1",
+          "image": "/home/andrew/code/cognotik-sites/Games/games/mineminer/demo/main-video/.hyperframes/artifacts/snapshots/f8d599ca-2f87-4e43-8ccb-c8035bae99b6/frame-01-at-5s.png",
+          "time": 5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796927207306,
+          "contentHash": "4b1e5752fc80f1f0554989a870118fcbd5f435df5f39952e7d701d42e6804db7",
+          "revision": "a85cf2b3-bbab-4b0c-8dec-707f63c54990",
+          "inputFingerprint": "bccaf6a2c4ba35bfd0b5fbbbca60c542073326732b0d56356d70f663e369324e",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "ac33b984-c7f0-4bba-857d-fc8700d667cb-2",
+          "image": "/home/andrew/code/cognotik-sites/Games/games/mineminer/demo/main-video/.hyperframes/artifacts/snapshots/f8d599ca-2f87-4e43-8ccb-c8035bae99b6/frame-02-at-63s.png",
+          "time": 63,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796927207307,
+          "contentHash": "62a373b7a26c7c90a957b2c4cf9255ef55d11cfb6eeeedb97996b52eb2eea1ff",
+          "revision": "a85cf2b3-bbab-4b0c-8dec-707f63c54990",
+          "inputFingerprint": "bccaf6a2c4ba35bfd0b5fbbbca60c542073326732b0d56356d70f663e369324e",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "ac33b984-c7f0-4bba-857d-fc8700d667cb-3",
+          "image": "/home/andrew/code/cognotik-sites/Games/games/mineminer/demo/main-video/.hyperframes/artifacts/snapshots/f8d599ca-2f87-4e43-8ccb-c8035bae99b6/frame-03-at-64.45s.png",
+          "time": 64.45,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796927207307,
+          "contentHash": "62a373b7a26c7c90a957b2c4cf9255ef55d11cfb6eeeedb97996b52eb2eea1ff",
+          "revision": "a85cf2b3-bbab-4b0c-8dec-707f63c54990",
+          "inputFingerprint": "bccaf6a2c4ba35bfd0b5fbbbca60c542073326732b0d56356d70f663e369324e",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "4fa8cab0-bd61-4e09-83ba-426ae0e85bcc",
+      "completedAt": 1796932896571,
+      "output": "/home/andrew/code/cognotik-sites/Games/games/mineminer/demo/demo.mp4",
+      "status": "completed",
+      "revision": "93f143e1-bb8d-4e04-bca6-c92bb27b48a6"
+    },
+    "retainedRevisions": [
+      "93f143e1-bb8d-4e04-bca6-c92bb27b48a6",
+      "a85cf2b3-bbab-4b0c-8dec-707f63c54990"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

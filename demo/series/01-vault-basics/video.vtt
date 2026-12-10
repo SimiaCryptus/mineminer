@@ -1,26 +1,26 @@
 WEBVTT
 
 1
-00:00:04.430 --> 00:00:12.030
+00:00:03.938 --> 00:00:11.538
 Welcome to MineMiner — classic Minesweeper rebuilt as a three-dimensional stone vault you can orbit and carve apart.
 
 2
-00:00:13.127 --> 00:00:20.167
+00:00:12.843 --> 00:00:19.883
 Drag anywhere on the canvas to spin the vault. Every block can touch up to twenty-six neighbours across three axes.
 
 3
-00:00:20.621 --> 00:00:28.941
+00:00:20.338 --> 00:00:28.658
 Left-click a safe block to strike it. Empty pockets trigger a 3D cascade, leaving glowing numbers floating in the space you carved.
 
 4
-00:00:29.865 --> 00:00:35.625
+00:00:29.630 --> 00:00:35.390
 Those translucent numbers stay behind as a readable hologram of your deduction from any angle.
 
 5
-00:00:36.079 --> 00:00:42.799
+00:00:35.844 --> 00:00:42.564
 Right-click a suspected mine to mark it. Striking a marked mine defuses it safely instead of detonating.
 
 6
-00:00:43.637 --> 00:00:50.997
+00:00:43.481 --> 00:00:50.841
 Next up, we explore layer isolation, X-ray vision, and dropping right inside the vault in first-person Miner view.
 

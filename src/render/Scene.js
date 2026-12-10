@@ -47,10 +47,42 @@ export class SceneRig {
     this.lidMat = null;
     this.tween = null;
     this.shakeAmt = 0;
+    this.classicMode = false;
+    this.reducedMotion = false;
+    this._lastGrid = null;
 
     window.addEventListener('resize', () => this.resize());
+    if (typeof ResizeObserver !== 'undefined') {
+      this._resizeObserver = new ResizeObserver(() => this.resize());
+      this._resizeObserver.observe(canvas);
+    }
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+    });
     this.resize();
     this.applyTheme();
+  }
+
+  setReducedMotion(on) {
+    this.reducedMotion = Boolean(on);
+    if (this.reducedMotion) this.shakeAmt = 0;
+  }
+
+  setClassicMode(on) {
+    this.classicMode = Boolean(on);
+    if (this.classicMode) {
+      this.controls.enableRotate = false;
+      this.controls.enablePan = true;
+      this.controls.enableZoom = true;
+      this.controls.mouseButtons = { LEFT: -1, MIDDLE: THREE.MOUSE.PAN, RIGHT: -1 };
+      this.controls.touches = { ONE: -1, TWO: THREE.TOUCH.DOLLY_PAN };
+    } else {
+      this.controls.enableRotate = true;
+      this.controls.enablePan = true;
+      this.controls.enableZoom = true;
+      this.controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.PAN, RIGHT: -1 };
+      this.controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+    }
   }
   /**
    * Pulls the palette out of the CSS custom properties (themes.css) so the vault,
@@ -174,17 +206,38 @@ export class SceneRig {
     this.scene.fog.density = Math.min(0.012, 0.25 / (R + 8));
   }
 
-  frameBoard(grid, animate = false) {
+  frameBoard(grid, animate = false, { classic = this.classicMode } = {}) {
+    this._lastGrid = grid;
+    this.setClassicMode(classic);
     const { min, max } = grid.bounds;
-    const R = Math.max(max[0] - min[0], max[2] - min[2]);
+    const bw = max[0] - min[0];
+    const bd = max[2] - min[2];
+    const R = Math.max(bw, bd);
     const h = max[1] - min[1];
     const cx = (min[0] + max[0]) / 2;
     const cz = (min[2] + max[2]) / 2;
-    const pos = new THREE.Vector3(cx + R * 0.55, min[1] + h + R * 0.8, cz + R * 1.05);
-    const target = new THREE.Vector3(cx, min[1] + h / 2, cz);
-    this.controls.minDistance = 1.5;
-    this.controls.maxDistance = R * 4 + 10;
-    if (animate) {
+    const cy = min[1] + h / 2;
+    const target = new THREE.Vector3(cx, cy, cz);
+    let pos;
+    if (classic) {
+      const fovRad = THREE.MathUtils.degToRad(this.camera.fov);
+      const tanHalfV = Math.tan(fovRad / 2);
+      const tanHalfH = tanHalfV * Math.max(0.4, this.camera.aspect || 1);
+      const pad = 1.24;
+      const distV = (bd * 0.5 * pad) / tanHalfV;
+      const distH = (bw * 0.5 * pad) / tanHalfH;
+      const dist = Math.max(distV, distH, 8) + h * 0.5;
+      // Tiny +Z offset avoids gimbal ambiguity while keeping -Z cleanly at the top of the screen.
+      pos = new THREE.Vector3(cx, cy + dist, cz + 0.001);
+      this.controls.minDistance = 4;
+      this.controls.maxDistance = dist * 2.5 + 10;
+    } else {
+      pos = new THREE.Vector3(cx + R * 0.55, min[1] + h + R * 0.8, cz + R * 1.05);
+      this.controls.minDistance = 1.5;
+      this.controls.maxDistance = R * 4 + 10;
+    }
+    const doAnimate = animate && !this.reducedMotion;
+    if (doAnimate) {
       this.tweenTo(pos, target, 0.7);
     } else {
       this.tween = null;
@@ -207,6 +260,7 @@ export class SceneRig {
   }
 
   shake(intensity) {
+    if (this.reducedMotion) return;
     this.shakeAmt = Math.max(this.shakeAmt, intensity);
   }
 

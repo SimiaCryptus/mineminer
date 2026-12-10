@@ -3,7 +3,7 @@
   "slug": "02-layers-xray-miner",
   "title": "Episode 2 — Layers, X-Ray & Miner View",
   "projectName": "MineMiner",
-  "generatedAt": "2026-12-08T15:23:07.532Z",
+  "generatedAt": "2026-12-10T19:58:22.248Z",
   "theme": "dark",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 57.84,
+    "durationSec": 57.96,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -52,7 +52,7 @@
           "alt": "First-person Miner view standing inside the carved cavern."
         }
       ],
-      "durationMs": 66401
+      "durationMs": 67452
     }
   ]
 }

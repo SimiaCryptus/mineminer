@@ -28,19 +28,21 @@ export class Hud {
     this.el.className = 'hud';
     this.el.innerHTML = `
       <div class="hud-tl">
-        <div class="mines-ring"><div class="mines-count">0</div></div>
+        <div class="mines-ring"><div class="mines-count" aria-live="polite">0</div></div>
         <div class="hud-stack">
           <div class="timer">00:00.0</div>
           <div class="lives"></div>
-           <div class="collapses" title="Quantum collapses spent (Ψ) · quantum lives left"></div>
+          <div class="collapses" title="Quantum collapses spent (Ψ) · quantum lives left"></div>
+          <span class="classic-badge" data-classic-badge hidden>CLASSIC</span>
           <div class="level-name"></div>
         </div>
       </div>
       <div class="hud-tr">
-        <button id="btn-mute" type="button" class="btn" aria-pressed="false" title="Toggle sound">Sound: On</button>
+        <button id="btn-mute" type="button" class="btn" aria-pressed="false" title="Toggle sound (M)">Sound: On</button>
         <button id="btn-audio-drawer" type="button" class="btn" aria-expanded="false" title="Toggle Tartlet adaptive soundtrack synth">Synth</button>
-        <button class="btn theme" title="Next colour theme (T · Shift+T for previous)">🎨</button>
-        <button class="btn gear" title="Pause / vault &amp; settings (Space)">⚙</button>
+        <button class="btn theme" type="button" title="Next colour theme (T · Shift+T for previous)">🎨</button>
+        <button id="btn-help" type="button" class="btn" title="Help &amp; keyboard shortcuts (?)">?</button>
+        <button class="btn gear" type="button" title="Pause / vault &amp; settings (Esc / Space)">⚙</button>
       </div>
       <section id="audio-drawer" class="audio-drawer" hidden>
         <div class="drawer-header">
@@ -58,7 +60,7 @@ export class Hud {
         <button class="btn touch-mode hidden" title="Tap action">⛏</button>
         <div class="hint"></div>
       </div>
-      <div class="flash"></div>
+      <div class="flash" aria-live="polite"></div>
       <div class="crosshair"></div>
     `;
     root.appendChild(this.el);
@@ -68,22 +70,29 @@ export class Hud {
     this.timerEl = q('.timer');
     this.livesEl = q('.lives');
     this.collapsesEl = q('.collapses');
+    this.classicBadgeEl = q('.classic-badge');
     this.levelEl = q('.level-name');
     this.touchBtn = q('.touch-mode');
     this.hintEl = q('.hint');
     this.flashEl = q('.flash');
     this.muteBtn = q('#btn-mute');
+    this.helpBtn = q('#btn-help');
     this.audioDrawerBtn = q('#btn-audio-drawer');
     this.audioDrawerEl = q('#audio-drawer');
     this.playerEl = q('#soundtrack-player');
 
     q('.gear').addEventListener('click', () => this.h.onSettings());
+    this.helpBtn.addEventListener('click', () => this.h.onHelp?.());
     q('.theme').addEventListener('click', (e) => this.h.onTheme?.(e.shiftKey ? -1 : 1));
     this.muteBtn.addEventListener('click', () => this.h.onMute?.());
     this.audioDrawerBtn.addEventListener('click', () => this.h.onAudioDrawer?.());
     this.touchBtn.addEventListener('click', () => this.h.onTouchMode());
     if ('ontouchstart' in window || navigator.maxTouchPoints > 0)
       this.touchBtn.classList.remove('hidden');
+  }
+
+  setClassicMode(on) {
+    if (this.classicBadgeEl) this.classicBadgeEl.hidden = !on;
   }
 
   setLevel(name, seed) {

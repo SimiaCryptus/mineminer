@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-composition-variables='[{"id":"bgCanvas","type":"color","label":"Canvas","default":"#0d1017"},{"id":"bgSurface","type":"color","label":"Surface","default":"#181c28"},{"id":"brandColor","type":"color","label":"Brand","default":"#f49d37"},{"id":"accentColor","type":"color","label":"Accent","default":"#5bb0e8"},{"id":"textColor","type":"color","label":"Text","default":"#f0f3f9"},{"id":"textMuted","type":"color","label":"Muted","default":"#c2c8d6"}]'>
+<head>
+  <meta charset="utf-8" />
+  <title>MineMiner — Main Demo Video</title>
+  <script src="assets/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bgCanvas, #0d1017); overflow: hidden; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    .backdrop { position: absolute; inset: 0; background: var(--bgCanvas, #0d1017); z-index: 0; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="64.7" data-width="1920" data-height="1080">
+    <div class="backdrop"></div>
+    <div id="intro" class="clip" data-composition-id="intro" data-composition-src="compositions/intro.html" data-variable-values="{&quot;durationSec&quot;:3,&quot;eyebrow&quot;:&quot;Cognotik Games&quot;,&quot;title&quot;:&quot;MineMiner&quot;,&quot;subtitle&quot;:&quot;3D stone vaults, floating clues, and hidden mines.&quot;,&quot;badges&quot;:[&quot;3D Tessellations&quot;,&quot;X-Ray &amp; Miner View&quot;,&quot;Quantum Grace&quot;]}" data-start="0" data-duration="3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:20;"></div>
+    <video id="clip-1" class="clip" src="assets/clips/01-vault-basics.mp4" data-start="3" data-duration="15.3" data-media-start="20.43" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:10;"></video>
+    <video id="clip-2" class="clip" src="assets/clips/02-layers-xray-miner.mp4" data-start="18.3" data-duration="15.3" data-media-start="30.599" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:11;"></video>
+    <video id="clip-3" class="clip" src="assets/clips/03-tessellations-rules.mp4" data-start="33.6" data-duration="10.5" data-media-start="18.922" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:12;"></video>
+    <video id="clip-4" class="clip" src="assets/clips/04-themes-and-victory.mp4" data-start="44.1" data-duration="17" data-media-start="13.021" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:13;"></video>
+    <div id="banner-1" class="clip" data-composition-id="banner-1" data-composition-src="compositions/generated/banner-1.html" data-variable-values="{&quot;eyebrow&quot;:&quot;01 · MineMiner&quot;,&quot;title&quot;:&quot;3D Cascades &amp; Floating Hologram Clues&quot;}" data-start="3.15" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:30;"></div>
+    <div id="banner-2" class="clip" data-composition-id="banner-2" data-composition-src="compositions/generated/banner-2.html" data-variable-values="{&quot;eyebrow&quot;:&quot;02 · MineMiner&quot;,&quot;title&quot;:&quot;X-Ray Vision &amp; First-Person Miner View&quot;}" data-start="18.45" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:31;"></div>
+    <div id="banner-3" class="clip" data-composition-id="banner-3" data-composition-src="compositions/generated/banner-3.html" data-variable-values="{&quot;eyebrow&quot;:&quot;03 · MineMiner&quot;,&quot;title&quot;:&quot;Hexagonal Prisms &amp; Custom Tessellations&quot;}" data-start="33.75" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:32;"></div>
+    <div id="banner-4" class="clip" data-composition-id="banner-4" data-composition-src="compositions/generated/banner-4.html" data-variable-values="{&quot;eyebrow&quot;:&quot;04 · MineMiner&quot;,&quot;title&quot;:&quot;35 ThemeCAD Palettes &amp; Vault Victory&quot;}" data-start="44.25" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:33;"></div>
+    <div id="fx-3-1" class="clip" data-composition-id="fx-3-1" data-composition-src="compositions/generated/fx-3-1.html" data-variable-values="{&quot;x&quot;:712,&quot;y&quot;:540,&quot;label&quot;:&quot;Resume&quot;}" data-start="41.464" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:50;"></div>
+    <div id="fx-4-1" class="clip" data-composition-id="fx-4-1" data-composition-src="compositions/generated/fx-4-1.html" data-variable-values="{&quot;x&quot;:1645,&quot;y&quot;:35,&quot;label&quot;:&quot;🎨&quot;}" data-start="51.955" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:51;"></div>
+    <div id="outro" class="clip" data-composition-id="outro" data-composition-src="compositions/outro.html" data-variable-values="{&quot;durationSec&quot;:3.6,&quot;heading&quot;:&quot;Play MineMiner&quot;,&quot;subtitle&quot;:&quot;Play free in your browser — 35 ThemeCAD palettes, shareable seeds, zero installs.&quot;,&quot;url&quot;:&quot;games.cognotik.com/games/mineminer/&quot;,&quot;cta&quot;:&quot;Play Now&quot;}" data-start="61.1" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:80;"></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = gsap.timeline({ paused: true });
+  </script>
+</body>
+</html>

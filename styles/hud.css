@@ -16,12 +16,32 @@
 
 .hud-tl {
   top: calc(var(--cognotik-bar-height, 0px) + 14px + env(safe-area-inset-top, 0px));
-  left: max(16px, var(--cognotik-safe-left, 0px));
+  left: max(16px, var(--cognotik-safe-left, 0px), env(safe-area-inset-left, 0px));
 }
 
 .hud-tr {
   top: calc(var(--cognotik-bar-height, 0px) + 14px + env(safe-area-inset-top, 0px));
   right: calc(16px + env(safe-area-inset-right, 0px));
+  gap: 8px;
+}
+
+.classic-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: color-mix(in oklab, var(--accent) 18%, var(--bg));
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  width: fit-content;
+}
+
+.classic-badge[hidden] {
+  display: none;
 }
 
 .hud-bc {
@@ -204,6 +224,8 @@ body.miner .crosshair {
   max-height: 70vh;
   max-height: 70dvh;
   overflow: auto;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
   padding: 12px 14px;
   border-radius: 12px;
   background: var(--panel);
@@ -242,4 +264,70 @@ tartlet-player {
   --tt-error: var(--color-danger);
   --tt-warning: var(--color-warning, var(--color-brand));
   --tt-info: var(--color-accent);
+}
+
+@media (pointer: coarse) {
+  .hud-tr .btn,
+  .touch-mode {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 639px) {
+  .hud-tl {
+    gap: 8px;
+  }
+
+  .mines-ring {
+    width: 48px;
+    height: 48px;
+    padding: 4px;
+  }
+
+  .mines-count {
+    font-size: 1.05em;
+  }
+
+  .timer {
+    font-size: 1.05em;
+  }
+
+  .level-name {
+    font-size: 0.75em;
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hud-tr {
+    gap: 6px;
+  }
+
+  .hud-tr .btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 6px 8px;
+  }
+
+  #btn-audio-drawer,
+  .hud-tr .btn.theme {
+    display: none;
+  }
+
+  .hint {
+    display: none;
+  }
+}
+
+@media (max-height: 500px) and (pointer: coarse) {
+  .hud-tl,
+  .hud-tr {
+    top: calc(var(--cognotik-bar-height, 0px) + 6px + env(safe-area-inset-top, 0px));
+  }
+
+  .hud-bc {
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  }
 }

@@ -42,6 +42,9 @@ export const QUANTUM_LIVES_OPTIONS = [
 
 export const DEFAULT_SETTINGS = Object.freeze({
   version: VERSION,
+  // Classic 2D Minesweeper mode (single-layer top-down, 8 neighbours, locked overhead camera).
+  classicMode: false,
+  classicPreset: 'intermediate', // 'beginner' | 'intermediate' | 'expert'
   // The vault: cell shape and size. Dug on demand from the settings panel.
   tessellation: 'cubic', // 'cubic' | 'hex' | 'fcc' | 'bcc' (see game/Tessellation.js)
   boardW: 8,
