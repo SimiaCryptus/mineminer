@@ -6,6 +6,15 @@
     "readme": "README.md",
     "video": "demo/demo.mp4",
     "thumbnail": "logo.svg",
+    "screenshots": [
+        "demo/series/01-vault-basics/screenshots/02-cascade-carved.png",
+        "demo/series/02-layers-xray-miner/screenshots/03-xray-active.png",
+        "demo/series/02-layers-xray-miner/screenshots/04-miner-view.png",
+        "demo/series/03-tessellations-rules/screenshots/03-hex-carved.png",
+        "demo/series/03-tessellations-rules/screenshots/04-bcc-vault.png",
+        "demo/series/04-themes-and-victory/screenshots/01-theme-cyberdeck.png"
+    ],
+    "display": "catalog-display.js",
     "order": 2,
     "section": "games",
     "icon": "MM",
