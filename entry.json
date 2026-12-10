@@ -5,6 +5,7 @@
     "href": "index.html",
     "readme": "README.md",
     "video": "/videos/demo_mineminer.mp4",
+    "thumbnail": "logo.svg",
     "order": 2,
     "section": "games",
     "icon": "MM",

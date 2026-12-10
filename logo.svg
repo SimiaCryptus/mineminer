@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#171e2f" />
+      <stop offset="100%" stop-color="#0a0e16" />
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0b429" stop-opacity="0.65" />
+      <stop offset="50%" stop-color="#3b4d70" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0.62" />
+    </linearGradient>
+    <linearGradient id="topFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6cb4ff" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <linearGradient id="leftFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#243b63" />
+      <stop offset="100%" stop-color="#162440" />
+    </linearGradient>
+    <linearGradient id="rightFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3e64a3" />
+      <stop offset="100%" stop-color="#27416e" />
+    </linearGradient>
+    <linearGradient id="cavityWallL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#121a2b" />
+      <stop offset="100%" stop-color="#0a0f1c" />
+    </linearGradient>
+    <linearGradient id="cavityWallR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e2b45" />
+      <stop offset="100%" stop-color="#0f1728" />
+    </linearGradient>
+    <radialGradient id="cavityFloorGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#7f1d1d" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#162238" stop-opacity="1" />
+    </radialGradient>
+    <radialGradient id="mineGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff6b6b" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#ff6b6b" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="mineCore" cx="36%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#fecaca" />
+      <stop offset="35%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#991b1b" />
+    </radialGradient>
+    <linearGradient id="goldFlag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded-square badge backdrop -->
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bg)" />
+
+  <!-- Subtle ambient glow behind excavated mine -->
+  <circle cx="256" cy="260" r="145" fill="url(#mineGlow)" />
+
+  <!-- Shifted +6px vertically for exact optical centering (top flag y=80, bottom cube y=438) -->
+  <g transform="translate(0, 6)">
+    <!-- Excavated cavity interior walls -->
+    <g stroke="#0a0f1c" stroke-width="3" stroke-linejoin="round">
+      <polygon points="185,227 256,186 256,268 185,309" fill="url(#cavityWallR)" />
+      <polygon points="256,186 327,227 327,309 256,268" fill="url(#cavityWallL)" />
+      <polygon points="256,268 327,309 256,350 185,309" fill="url(#cavityFloorGlow)" />
+    </g>
+
+    <!-- Outer solid voxel faces around the excavated pocket -->
+    <g stroke="#0e1626" stroke-width="3.5" stroke-linejoin="round">
+      <!-- Top L-shaped deck -->
+      <polygon points="256,104 327,145 256,186 185,145" fill="url(#topFace)" />
+      <polygon points="185,145 256,186 185,227 114,186" fill="url(#topFace)" />
+      <polygon points="327,145 398,186 327,227 256,186" fill="url(#topFace)" />
+
+      <!-- Left outer wall -->
+      <polygon points="114,186 185,227 185,309 114,268" fill="url(#leftFace)" />
+      <polygon points="114,268 185,309 185,391 114,350" fill="url(#leftFace)" />
+      <polygon points="185,309 256,350 256,432 185,391" fill="url(#leftFace)" />
+
+      <!-- Right outer wall -->
+      <polygon points="398,186 327,227 327,309 398,268" fill="url(#rightFace)" />
+      <polygon points="398,268 327,309 327,391 398,350" fill="url(#rightFace)" />
+      <polygon points="327,309 256,350 256,432 327,391" fill="url(#rightFace)" />
+    </g>
+
+    <!-- Crisp isometric highlights along outer top ridge & cavity bevel -->
+    <polyline points="114,186 256,104 398,186" fill="none" stroke="#dbeafe" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.78" />
+    <polyline points="185,227 256,186 327,227" fill="none" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+
+    <!-- Glowing 3D spiked Minesweeper mine inside the excavated pocket -->
+    <g transform="translate(256, 266)">
+      <!-- Tapered/shaded 3D spikes (darker base stroke + bright inner core) -->
+      <g stroke="#7f1d1d" stroke-width="14" stroke-linecap="round">
+        <line x1="0" y1="-53" x2="0" y2="53" />
+        <line x1="-53" y1="0" x2="53" y2="0" />
+        <line x1="-38" y1="-38" x2="38" y2="38" />
+        <line x1="-38" y1="38" x2="38" y2="-38" />
+      </g>
+      <g stroke="#f87171" stroke-width="8" stroke-linecap="round">
+        <line x1="0" y1="-53" x2="0" y2="53" />
+        <line x1="-53" y1="0" x2="53" y2="0" />
+        <line x1="-38" y1="-38" x2="38" y2="38" />
+        <line x1="-38" y1="38" x2="38" y2="-38" />
+      </g>
+      <!-- Mine sphere -->
+      <circle cx="0" cy="0" r="36" fill="url(#mineCore)" stroke="#450a0a" stroke-width="3.5" />
+      <!-- Specular glint -->
+      <circle cx="-11" cy="-12" r="9.5" fill="#fff1f2" opacity="0.88" />
+    </g>
+
+    <!-- Warm amber-gold Minesweeper flag planted on top-back voxel -->
+    <g>
+      <ellipse cx="256" cy="146" rx="16" ry="7" fill="#1e3a8a" opacity="0.48" />
+      <line x1="256" y1="145" x2="256" y2="74" stroke="#f8fafc" stroke-width="7.5" stroke-linecap="round" />
+      <polygon points="256,74 318,96 256,118" fill="url(#goldFlag)" stroke="#78350f" stroke-width="2.5" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  <!-- Crisp rim border -->
+  <rect x="26" y="26" width="460" height="460" rx="106" fill="none" stroke="url(#rim)" stroke-width="4" />
+</svg>
