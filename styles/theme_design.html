@@ -1,37 +1,37 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>theme_design — Minefield 3D palette · multiverse pack</title>
-    <style>
-      html,
-      body {
-        margin: 0;
-        height: 100%;
-        background: #0a0c11;
-        color: #e6e9ef;
-        font:
-          14px/1.5 system-ui,
-          -apple-system,
-          'Segoe UI',
-          Roboto,
-          sans-serif;
-      }
-      point-cad {
-        position: fixed;
-        inset: 0;
-        display: block;
-      }
-    </style>
-  </head>
-  <body>
-    <point-cad
-      id="cad"
-      panels="swatches,preview,handoff,variables,points,constraints,script,solve"
-    ></point-cad>
 
-    <script type="application/json" id="theme-doc">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>theme_design — Minefield 3D palette · multiverse pack</title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      background: #0a0c11;
+      color: #e6e9ef;
+      font:
+        14px/1.5 system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+    }
+
+    point-cad {
+      position: fixed;
+      inset: 0;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <point-cad id="cad" panels="swatches,preview,handoff,variables,points,constraints,script,solve"></point-cad>
+
+  <script type="application/json" id="theme-doc">
       {
         "generator": "analyze.op",
         "generated": "2025-01-01T00:00:00Z",
@@ -75,417 +75,418 @@
       }
     </script>
 
-    <script type="module">
-      import { bootHarness } from 'https://math.cognotik.com/experiments/point-cad/extensions/theme/ui/harness.js';
+  <script type="module">
+    import { bootHarness } from 'https://games.cognotik.com/experiments/point-cad/extensions/theme/ui/harness.js';
 
-      /* ------------------------------------------------------------------
-       Multiverse palette pack.
+    /* ------------------------------------------------------------------
+     Multiverse palette pack.
 
-       Each row below becomes one `theme <name> { … }` block appended to the
-       pcad sketch immediately before the `solver` line. A theme only ever
-       declares the two anchors (canvas, brand), the two orientation points
-       (warmth, readingGray), the two ramp variables, and seeds for the
-       derived points. No rule is relaxed: the even surface ramp, the gray
-       family hue lock, the contrast floors and the measured hue arcs are
-       re-solved for every palette, so all of them obey one design system.
-       ------------------------------------------------------------------ */
-      const DARK_STEP = 0.03,
-        DARK_HOVER = 0.07;
-      const LIGHT_STEP = -0.025,
-        LIGHT_HOVER = -0.05;
+     Each row below becomes one `theme <name> { … }` block appended to the
+     pcad sketch immediately before the `solver` line. A theme only ever
+     declares the two anchors (canvas, brand), the two orientation points
+     (warmth, readingGray), the two ramp variables, and seeds for the
+     derived points. No rule is relaxed: the even surface ramp, the gray
+     family hue lock, the contrast floors and the measured hue arcs are
+     re-solved for every palette, so all of them obey one design system.
+     ------------------------------------------------------------------ */
+    const DARK_STEP = 0.03,
+      DARK_HOVER = 0.07;
+    const LIGHT_STEP = -0.025,
+      LIGHT_HOVER = -0.05;
 
-      const wrap = (h) => ((h % 360) + 360) % 360;
-      const ok = ([l, c, h]) => `oklch(${(l * 100).toFixed(1)}% ${c} ${wrap(h).toFixed(0)})`;
+    const wrap = (h) => ((h % 360) + 360) % 360;
+    const ok = ([l, c, h]) => `oklch(${(l * 100).toFixed(1)}% ${c} ${wrap(h).toFixed(0)})`;
 
-      // name, note, mode, canvas, brand, warmth, readingGray   — OKLCH as [L, C, H]
-      const MULTIVERSE = [
-        // ---- dark canvases ------------------------------------------------
-        [
-          'ukiyoe',
-          'Edo Japan - indigo nightfall, vermilion seal',
-          'dark',
-          [0.17, 0.045, 265],
-          [0.64, 0.19, 35],
-          [0.32, 0.05, 265],
-          [0.62, 0.014, 262],
-        ],
-        [
-          'kente',
-          'Asante Ghana - black cloth shot with gold',
-          'dark',
-          [0.15, 0.03, 70],
-          [0.8, 0.16, 88],
-          [0.3, 0.04, 70],
-          [0.62, 0.015, 75],
-        ],
-        [
-          'marrakech',
-          'Maghreb - Majorelle blue court, saffron lamps',
-          'dark',
-          [0.21, 0.1, 272],
-          [0.8, 0.15, 75],
-          [0.35, 0.09, 272],
-          [0.65, 0.02, 270],
-        ],
-        [
-          'isfahan',
-          'Safavid Persia - turquoise tilework, rose garden',
-          'dark',
-          [0.18, 0.055, 200],
-          [0.66, 0.17, 10],
-          [0.33, 0.06, 200],
-          [0.63, 0.015, 198],
-        ],
-        [
-          'byzantium',
-          'Constantinople - porphyry walls, mosaic gold',
-          'dark',
-          [0.16, 0.06, 330],
-          [0.82, 0.14, 90],
-          [0.31, 0.07, 330],
-          [0.63, 0.016, 325],
-        ],
-        [
-          'nile',
-          'Kemet - lapis, faience and beaten gold',
-          'dark',
-          [0.18, 0.09, 265],
-          [0.81, 0.15, 88],
-          [0.33, 0.08, 265],
-          [0.64, 0.016, 262],
-        ],
-        [
-          'aurora',
-          'Circumpolar north - polar night under green fire',
-          'dark',
-          [0.13, 0.04, 250],
-          [0.8, 0.17, 155],
-          [0.28, 0.05, 250],
-          [0.62, 0.012, 246],
-        ],
-        [
-          'paua',
-          'Aotearoa - paua shell, teal and violet fire',
-          'dark',
-          [0.14, 0.05, 215],
-          [0.74, 0.14, 192],
-          [0.3, 0.06, 215],
-          [0.62, 0.014, 210],
-        ],
-        [
-          'dreamtime',
-          'Central desert - ochre, charcoal and red earth',
-          'dark',
-          [0.16, 0.05, 45],
-          [0.62, 0.16, 40],
-          [0.31, 0.06, 45],
-          [0.62, 0.015, 48],
-        ],
-        [
-          'andes',
-          'Quechua highlands - alpaca reds on volcanic stone',
-          'dark',
-          [0.15, 0.04, 20],
-          [0.64, 0.2, 28],
-          [0.3, 0.05, 20],
-          [0.62, 0.014, 25],
-        ],
-        [
-          'amazonia',
-          'Rainforest canopy - jungle dark, macaw scarlet',
-          'dark',
-          [0.14, 0.05, 150],
-          [0.64, 0.21, 30],
-          [0.29, 0.06, 150],
-          [0.62, 0.014, 150],
-        ],
-        [
-          'khokhloma',
-          'Volga lacquerware - black ground, gold, vermilion',
-          'dark',
-          [0.12, 0.025, 45],
-          [0.62, 0.21, 32],
-          [0.27, 0.04, 50],
-          [0.62, 0.015, 55],
-        ],
-        [
-          'obangsaek',
-          'Korea - five cardinal colours over ink',
-          'dark',
-          [0.14, 0.02, 265],
-          [0.66, 0.19, 25],
-          [0.29, 0.03, 265],
-          [0.62, 0.012, 262],
-        ],
-        [
-          'peatfire',
-          'Gaelic west - peat smoke, moss and copper',
-          'dark',
-          [0.16, 0.03, 110],
-          [0.66, 0.13, 55],
-          [0.31, 0.04, 110],
-          [0.62, 0.013, 108],
-        ],
-        [
-          'highland',
-          'Tartan - bottle green sett, heather thread',
-          'dark',
-          [0.17, 0.05, 160],
-          [0.68, 0.13, 320],
-          [0.32, 0.05, 160],
-          [0.63, 0.013, 155],
-        ],
-        [
-          'batik',
-          'Java - soga brown wax on indigo',
-          'dark',
-          [0.16, 0.045, 285],
-          [0.64, 0.11, 62],
-          [0.31, 0.05, 285],
-          [0.62, 0.014, 280],
-        ],
-        [
-          'vaporwave',
-          'Strand 88 - mall neon at three in the morning',
-          'dark',
-          [0.15, 0.08, 300],
-          [0.7, 0.24, 340],
-          [0.3, 0.09, 300],
-          [0.64, 0.02, 300],
-        ],
-        [
-          'voidsong',
-          'Outside the wall - eldritch violet, pale sigils',
-          'dark',
-          [0.11, 0.05, 295],
-          [0.68, 0.2, 312],
-          [0.26, 0.06, 295],
-          [0.6, 0.016, 295],
-        ],
-        [
-          'cyberdeck',
-          'Console strand - phosphor green on smoked glass',
-          'dark',
-          [0.12, 0.02, 150],
-          [0.86, 0.21, 140],
-          [0.26, 0.03, 150],
-          [0.62, 0.012, 150],
-        ],
-        [
-          'ironforge',
-          'Deep roads - basalt halls, lava seams',
-          'dark',
-          [0.14, 0.012, 50],
-          [0.66, 0.2, 45],
-          [0.28, 0.02, 50],
-          [0.6, 0.01, 60],
-        ],
-        [
-          'nebula',
-          'Orion arm - dust lanes and ion teal',
-          'dark',
-          [0.13, 0.06, 288],
-          [0.78, 0.15, 195],
-          [0.28, 0.07, 288],
-          [0.62, 0.015, 288],
-        ],
+    // name, note, mode, canvas, brand, warmth, readingGray   — OKLCH as [L, C, H]
+    const MULTIVERSE = [
+      // ---- dark canvases ------------------------------------------------
+      [
+        'ukiyoe',
+        'Edo Japan - indigo nightfall, vermilion seal',
+        'dark',
+        [0.17, 0.045, 265],
+        [0.64, 0.19, 35],
+        [0.32, 0.05, 265],
+        [0.62, 0.014, 262],
+      ],
+      [
+        'kente',
+        'Asante Ghana - black cloth shot with gold',
+        'dark',
+        [0.15, 0.03, 70],
+        [0.8, 0.16, 88],
+        [0.3, 0.04, 70],
+        [0.62, 0.015, 75],
+      ],
+      [
+        'marrakech',
+        'Maghreb - Majorelle blue court, saffron lamps',
+        'dark',
+        [0.21, 0.1, 272],
+        [0.8, 0.15, 75],
+        [0.35, 0.09, 272],
+        [0.65, 0.02, 270],
+      ],
+      [
+        'isfahan',
+        'Safavid Persia - turquoise tilework, rose garden',
+        'dark',
+        [0.18, 0.055, 200],
+        [0.66, 0.17, 10],
+        [0.33, 0.06, 200],
+        [0.63, 0.015, 198],
+      ],
+      [
+        'byzantium',
+        'Constantinople - porphyry walls, mosaic gold',
+        'dark',
+        [0.16, 0.06, 330],
+        [0.82, 0.14, 90],
+        [0.31, 0.07, 330],
+        [0.63, 0.016, 325],
+      ],
+      [
+        'nile',
+        'Kemet - lapis, faience and beaten gold',
+        'dark',
+        [0.18, 0.09, 265],
+        [0.81, 0.15, 88],
+        [0.33, 0.08, 265],
+        [0.64, 0.016, 262],
+      ],
+      [
+        'aurora',
+        'Circumpolar north - polar night under green fire',
+        'dark',
+        [0.13, 0.04, 250],
+        [0.8, 0.17, 155],
+        [0.28, 0.05, 250],
+        [0.62, 0.012, 246],
+      ],
+      [
+        'paua',
+        'Aotearoa - paua shell, teal and violet fire',
+        'dark',
+        [0.14, 0.05, 215],
+        [0.74, 0.14, 192],
+        [0.3, 0.06, 215],
+        [0.62, 0.014, 210],
+      ],
+      [
+        'dreamtime',
+        'Central desert - ochre, charcoal and red earth',
+        'dark',
+        [0.16, 0.05, 45],
+        [0.62, 0.16, 40],
+        [0.31, 0.06, 45],
+        [0.62, 0.015, 48],
+      ],
+      [
+        'andes',
+        'Quechua highlands - alpaca reds on volcanic stone',
+        'dark',
+        [0.15, 0.04, 20],
+        [0.64, 0.2, 28],
+        [0.3, 0.05, 20],
+        [0.62, 0.014, 25],
+      ],
+      [
+        'amazonia',
+        'Rainforest canopy - jungle dark, macaw scarlet',
+        'dark',
+        [0.14, 0.05, 150],
+        [0.64, 0.21, 30],
+        [0.29, 0.06, 150],
+        [0.62, 0.014, 150],
+      ],
+      [
+        'khokhloma',
+        'Volga lacquerware - black ground, gold, vermilion',
+        'dark',
+        [0.12, 0.025, 45],
+        [0.62, 0.21, 32],
+        [0.27, 0.04, 50],
+        [0.62, 0.015, 55],
+      ],
+      [
+        'obangsaek',
+        'Korea - five cardinal colours over ink',
+        'dark',
+        [0.14, 0.02, 265],
+        [0.66, 0.19, 25],
+        [0.29, 0.03, 265],
+        [0.62, 0.012, 262],
+      ],
+      [
+        'peatfire',
+        'Gaelic west - peat smoke, moss and copper',
+        'dark',
+        [0.16, 0.03, 110],
+        [0.66, 0.13, 55],
+        [0.31, 0.04, 110],
+        [0.62, 0.013, 108],
+      ],
+      [
+        'highland',
+        'Tartan - bottle green sett, heather thread',
+        'dark',
+        [0.17, 0.05, 160],
+        [0.68, 0.13, 320],
+        [0.32, 0.05, 160],
+        [0.63, 0.013, 155],
+      ],
+      [
+        'batik',
+        'Java - soga brown wax on indigo',
+        'dark',
+        [0.16, 0.045, 285],
+        [0.64, 0.11, 62],
+        [0.31, 0.05, 285],
+        [0.62, 0.014, 280],
+      ],
+      [
+        'vaporwave',
+        'Strand 88 - mall neon at three in the morning',
+        'dark',
+        [0.15, 0.08, 300],
+        [0.7, 0.24, 340],
+        [0.3, 0.09, 300],
+        [0.64, 0.02, 300],
+      ],
+      [
+        'voidsong',
+        'Outside the wall - eldritch violet, pale sigils',
+        'dark',
+        [0.11, 0.05, 295],
+        [0.68, 0.2, 312],
+        [0.26, 0.06, 295],
+        [0.6, 0.016, 295],
+      ],
+      [
+        'cyberdeck',
+        'Console strand - phosphor green on smoked glass',
+        'dark',
+        [0.12, 0.02, 150],
+        [0.86, 0.21, 140],
+        [0.26, 0.03, 150],
+        [0.62, 0.012, 150],
+      ],
+      [
+        'ironforge',
+        'Deep roads - basalt halls, lava seams',
+        'dark',
+        [0.14, 0.012, 50],
+        [0.66, 0.2, 45],
+        [0.28, 0.02, 50],
+        [0.6, 0.01, 60],
+      ],
+      [
+        'nebula',
+        'Orion arm - dust lanes and ion teal',
+        'dark',
+        [0.13, 0.06, 288],
+        [0.78, 0.15, 195],
+        [0.28, 0.07, 288],
+        [0.62, 0.015, 288],
+      ],
 
-        // ---- light canvases -----------------------------------------------
-        [
-          'sakura',
-          'Kyoto spring - washi paper and late plum',
-          'light',
-          [0.97, 0.006, 25],
-          [0.58, 0.16, 5],
-          [0.87, 0.02, 25],
-          [0.45, 0.012, 20],
-        ],
-        [
-          'azulejo',
-          'Lisbon - whitewash and cobalt tile',
-          'light',
-          [0.97, 0.004, 250],
-          [0.52, 0.17, 255],
-          [0.88, 0.02, 250],
-          [0.44, 0.012, 250],
-        ],
-        [
-          'talavera',
-          'Puebla - cream clay, cobalt and marigold',
-          'light',
-          [0.96, 0.018, 92],
-          [0.52, 0.17, 262],
-          [0.88, 0.03, 92],
-          [0.44, 0.012, 90],
-        ],
-        [
-          'marigold',
-          'Rajasthan - marigold garlands on sari pink',
-          'light',
-          [0.96, 0.02, 85],
-          [0.54, 0.2, 350],
-          [0.87, 0.035, 85],
-          [0.44, 0.013, 80],
-        ],
-        [
-          'aegean',
-          'Cyclades - lime-washed walls, deep Aegean',
-          'light',
-          [0.98, 0.003, 240],
-          [0.52, 0.15, 242],
-          [0.9, 0.015, 240],
-          [0.43, 0.01, 236],
-        ],
-        [
-          'sapmi',
-          'Sapmi - snowfield with gakti red and blue',
-          'light',
-          [0.97, 0.005, 250],
-          [0.52, 0.19, 25],
-          [0.88, 0.02, 250],
-          [0.42, 0.012, 248],
-        ],
-        [
-          'ndebele',
-          'Ndebele wall - whitewash outlined in black',
-          'light',
-          [0.96, 0.004, 100],
-          [0.48, 0.16, 255],
-          [0.87, 0.015, 100],
-          [0.4, 0.01, 100],
-        ],
-        [
-          'porcelain',
-          'Jingdezhen - qinghua blue on white porcelain',
-          'light',
-          [0.97, 0.004, 235],
-          [0.45, 0.15, 265],
-          [0.89, 0.015, 235],
-          [0.43, 0.011, 235],
-        ],
-        [
-          'cochineal',
-          'Oaxaca - agave linen dyed with cochineal',
-          'light',
-          [0.96, 0.012, 60],
-          [0.5, 0.18, 18],
-          [0.87, 0.03, 60],
-          [0.44, 0.013, 55],
-        ],
-        [
-          'solarpunk',
-          'Strand 2145 - living walls and warm brass',
-          'light',
-          [0.96, 0.012, 125],
-          [0.55, 0.14, 132],
-          [0.88, 0.03, 125],
-          [0.43, 0.012, 128],
-        ],
-        [
-          'lothlorien',
-          'Elder forest - mallorn gold and silver leaf',
-          'light',
-          [0.96, 0.012, 100],
-          [0.56, 0.13, 88],
-          [0.88, 0.03, 100],
-          [0.44, 0.012, 110],
-        ],
-        [
-          'spice',
-          'Desert world - glare off the sand, spice bloom',
-          'light',
-          [0.95, 0.02, 75],
-          [0.56, 0.17, 48],
-          [0.86, 0.04, 75],
-          [0.45, 0.014, 70],
-        ],
-      ];
+      // ---- light canvases -----------------------------------------------
+      [
+        'sakura',
+        'Kyoto spring - washi paper and late plum',
+        'light',
+        [0.97, 0.006, 25],
+        [0.58, 0.16, 5],
+        [0.87, 0.02, 25],
+        [0.45, 0.012, 20],
+      ],
+      [
+        'azulejo',
+        'Lisbon - whitewash and cobalt tile',
+        'light',
+        [0.97, 0.004, 250],
+        [0.52, 0.17, 255],
+        [0.88, 0.02, 250],
+        [0.44, 0.012, 250],
+      ],
+      [
+        'talavera',
+        'Puebla - cream clay, cobalt and marigold',
+        'light',
+        [0.96, 0.018, 92],
+        [0.52, 0.17, 262],
+        [0.88, 0.03, 92],
+        [0.44, 0.012, 90],
+      ],
+      [
+        'marigold',
+        'Rajasthan - marigold garlands on sari pink',
+        'light',
+        [0.96, 0.02, 85],
+        [0.54, 0.2, 350],
+        [0.87, 0.035, 85],
+        [0.44, 0.013, 80],
+      ],
+      [
+        'aegean',
+        'Cyclades - lime-washed walls, deep Aegean',
+        'light',
+        [0.98, 0.003, 240],
+        [0.52, 0.15, 242],
+        [0.9, 0.015, 240],
+        [0.43, 0.01, 236],
+      ],
+      [
+        'sapmi',
+        'Sapmi - snowfield with gakti red and blue',
+        'light',
+        [0.97, 0.005, 250],
+        [0.52, 0.19, 25],
+        [0.88, 0.02, 250],
+        [0.42, 0.012, 248],
+      ],
+      [
+        'ndebele',
+        'Ndebele wall - whitewash outlined in black',
+        'light',
+        [0.96, 0.004, 100],
+        [0.48, 0.16, 255],
+        [0.87, 0.015, 100],
+        [0.4, 0.01, 100],
+      ],
+      [
+        'porcelain',
+        'Jingdezhen - qinghua blue on white porcelain',
+        'light',
+        [0.97, 0.004, 235],
+        [0.45, 0.15, 265],
+        [0.89, 0.015, 235],
+        [0.43, 0.011, 235],
+      ],
+      [
+        'cochineal',
+        'Oaxaca - agave linen dyed with cochineal',
+        'light',
+        [0.96, 0.012, 60],
+        [0.5, 0.18, 18],
+        [0.87, 0.03, 60],
+        [0.44, 0.013, 55],
+      ],
+      [
+        'solarpunk',
+        'Strand 2145 - living walls and warm brass',
+        'light',
+        [0.96, 0.012, 125],
+        [0.55, 0.14, 132],
+        [0.88, 0.03, 125],
+        [0.43, 0.012, 128],
+      ],
+      [
+        'lothlorien',
+        'Elder forest - mallorn gold and silver leaf',
+        'light',
+        [0.96, 0.012, 100],
+        [0.56, 0.13, 88],
+        [0.88, 0.03, 100],
+        [0.44, 0.012, 110],
+      ],
+      [
+        'spice',
+        'Desert world - glare off the sand, spice bloom',
+        'light',
+        [0.95, 0.02, 75],
+        [0.56, 0.17, 48],
+        [0.86, 0.04, 75],
+        [0.45, 0.014, 70],
+      ],
+    ];
 
-      function themeBlock([name, note, mode, canvas, brand, warmth, gray]) {
-        const light = mode === 'light';
-        const gh = wrap(gray[2]);
-        const bh = wrap(brand[2]);
+    function themeBlock([name, note, mode, canvas, brand, warmth, gray]) {
+      const light = mode === 'light';
+      const gh = wrap(gray[2]);
+      const bh = wrap(brand[2]);
 
-        // seeds only: put every derived point on the correct side of the canvas
-        const s = light
-          ? { text: 0.22, muted: 0.45, border: 0.6, borderMuted: 0.565, semantic: 0.5 }
-          : { text: 0.93, muted: 0.63, border: 0.5, borderMuted: 0.465, semantic: 0.7 };
-        const onBrandL = brand[0] >= 0.6 ? 0.16 : 0.95; // label that can still clear 4.5:1
+      // seeds only: put every derived point on the correct side of the canvas
+      const s = light
+        ? { text: 0.22, muted: 0.45, border: 0.6, borderMuted: 0.565, semantic: 0.5 }
+        : { text: 0.93, muted: 0.63, border: 0.5, borderMuted: 0.465, semantic: 0.7 };
+      const onBrandL = brand[0] >= 0.6 ? 0.16 : 0.95; // label that can still clear 4.5:1
 
-        return [
-          `theme ${name} {${' '.repeat(Math.max(1, 22 - name.length))}# ${note}`,
-          `  canvas      at ${ok(canvas)}`,
-          `  brand       at ${ok(brand)}`,
-          `  warmth      at ${ok(warmth)}`,
-          `  readingGray at ${ok(gray)}`,
-          `  var stepL = ${light ? LIGHT_STEP : DARK_STEP}`,
-          `  var hoverStep = ${light ? LIGHT_HOVER : DARK_HOVER}`,
-          `  text        at ${ok([s.text, 0.008, gh])}`,
-          `  textMuted   at ${ok([s.muted, 0.008, gh])}`,
-          `  border      at ${ok([s.border, 0.027, gh])}`,
-          `  borderMuted at ${ok([s.borderMuted, 0.027, gh])}`,
-          `  link        at ${ok([s.semantic, 0.17, bh - 160])}`,
-          `  danger      at ${ok([s.semantic, 0.21, bh - 37])}`,
-          `  success     at ${ok([s.semantic, 0.19, bh + 83])}`,
-          `  arcane      at ${ok([s.semantic, 0.19, bh - 122])}`,
-          `  onBrand     at ${ok([onBrandL, 0.02, bh])}`,
-          `}`,
-        ].join('\n');
-      }
+      return [
+        `theme ${name} {${' '.repeat(Math.max(1, 22 - name.length))}# ${note}`,
+        `  canvas      at ${ok(canvas)}`,
+        `  brand       at ${ok(brand)}`,
+        `  warmth      at ${ok(warmth)}`,
+        `  readingGray at ${ok(gray)}`,
+        `  var stepL = ${light ? LIGHT_STEP : DARK_STEP}`,
+        `  var hoverStep = ${light ? LIGHT_HOVER : DARK_HOVER}`,
+        `  text        at ${ok([s.text, 0.008, gh])}`,
+        `  textMuted   at ${ok([s.muted, 0.008, gh])}`,
+        `  border      at ${ok([s.border, 0.027, gh])}`,
+        `  borderMuted at ${ok([s.borderMuted, 0.027, gh])}`,
+        `  link        at ${ok([s.semantic, 0.17, bh - 160])}`,
+        `  danger      at ${ok([s.semantic, 0.21, bh - 37])}`,
+        `  success     at ${ok([s.semantic, 0.19, bh + 83])}`,
+        `  arcane      at ${ok([s.semantic, 0.19, bh - 122])}`,
+        `  onBrand     at ${ok([onBrandL, 0.02, bh])}`,
+        `}`,
+      ].join('\n');
+    }
 
-      const node = document.getElementById('theme-doc');
-      const payload = JSON.parse(node.textContent);
+    const node = document.getElementById('theme-doc');
+    const payload = JSON.parse(node.textContent);
 
-      const pack = MULTIVERSE.map(themeBlock).join('\n');
-      const at = payload.pcad.lastIndexOf('\nsolver ');
-      payload.pcad =
-        at < 0
-          ? `${payload.pcad}\n${pack}\n`
-          : `${payload.pcad.slice(0, at + 1)}${pack}\n\n${payload.pcad.slice(at + 1)}`;
+    const pack = MULTIVERSE.map(themeBlock).join('\n');
+    const at = payload.pcad.lastIndexOf('\nsolver ');
+    payload.pcad =
+      at < 0
+        ? `${payload.pcad}\n${pack}\n`
+        : `${payload.pcad.slice(0, at + 1)}${pack}\n\n${payload.pcad.slice(at + 1)}`;
 
-      const lightCount = MULTIVERSE.filter((t) => t[2] === 'light').length;
-      const darkCount = MULTIVERSE.length - lightCount;
-      const total = MULTIVERSE.length + 2;
+    const lightCount = MULTIVERSE.filter((t) => t[2] === 'light').length;
+    const darkCount = MULTIVERSE.length - lightCount;
+    const total = MULTIVERSE.length + 2;
 
-      payload.doc.summary +=
-        `\n- **Multiverse palette pack:** ${total} themes total — \`dark\` (found), \`light\` ` +
-        `(proposed) plus ${MULTIVERSE.length} cultural/strand palettes ` +
-        `(${darkCount} dark-canvas, ${lightCount} light-canvas). Each one supplies only two anchors, ` +
-        `two orientation points and the ramp variables; all 14 derived tokens are re-solved ` +
-        `against the same rules, so no palette can quietly drop a contrast floor.`;
+    payload.doc.summary +=
+      `\n- **Multiverse palette pack:** ${total} themes total — \`dark\` (found), \`light\` ` +
+      `(proposed) plus ${MULTIVERSE.length} cultural/strand palettes ` +
+      `(${darkCount} dark-canvas, ${lightCount} light-canvas). Each one supplies only two anchors, ` +
+      `two orientation points and the ramp variables; all 14 derived tokens are re-solved ` +
+      `against the same rules, so no palette can quietly drop a contrast floor.`;
 
-      payload.doc.plumbing +=
-        `\n\n7. With the pack loaded the emitter writes a \`[data-theme="<name>"]\` block for every ` +
-        `palette (\`ukiyoe\`, \`kente\`, \`marrakech\`, … \`spice\`). \`:root\` still carries \`dark\`, and ` +
-        `\`@media (prefers-color-scheme: light)\` maps to \`light\`, so the default behaviour is unchanged; ` +
-        `everything else is opt-in via the attribute.\n` +
-        `8. Set \`color-scheme\` per block — \`light dark\` for the ${lightCount} light-canvas palettes, ` +
-        `\`dark light\` for the ${darkCount} dark ones — so native controls follow the chosen strand.\n` +
-        `9. The token file grows to ~${total * 16} declarations. If that matters, ship \`:root\` + the two ` +
-        `default themes in the critical CSS and lazy-load the pack as a second stylesheet.`;
+    payload.doc.plumbing +=
+      `\n\n7. With the pack loaded the emitter writes a \`[data-theme="<name>"]\` block for every ` +
+      `palette (\`ukiyoe\`, \`kente\`, \`marrakech\`, … \`spice\`). \`:root\` still carries \`dark\`, and ` +
+      `\`@media (prefers-color-scheme: light)\` maps to \`light\`, so the default behaviour is unchanged; ` +
+      `everything else is opt-in via the attribute.\n` +
+      `8. Set \`color-scheme\` per block — \`light dark\` for the ${lightCount} light-canvas palettes, ` +
+      `\`dark light\` for the ${darkCount} dark ones — so native controls follow the chosen strand.\n` +
+      `9. The token file grows to ~${total * 16} declarations. If that matters, ship \`:root\` + the two ` +
+      `default themes in the critical CSS and lazy-load the pack as a second stylesheet.`;
 
-      payload.doc.findings +=
-        `\n\n**Multiverse pack**\n\n` +
-        `14. Every added theme is **proposed**, not observed — the stylesheet contains exactly one ` +
-        `palette. Only \`canvas\` and \`brand\` are authored per theme; everything else is solver output.\n` +
-        `15. The brand hue drives the whole semantic set through \`dH brand {link,danger,success,arcane}\`. ` +
-        `In warm-brand palettes (\`kente\`, \`nile\`, \`spice\`) \`link\` lands in the blues as it does today; ` +
-        `in cool-brand palettes (\`azulejo\`, \`porcelain\`, \`ndebele\`) the same −160° arc swings \`link\` ` +
-        `into the yellows. If a blue link is required everywhere, replace the arc with \`H link = 262\` ` +
-        `for those themes rather than editing the anchor.\n` +
-        `16. Light-canvas palettes keep \`brand\` at L ≤ 0.58 so the fixed anchors can satisfy ` +
-        `\`contrast brand canvas >= 3\`; a brighter brand on a near-white canvas is unsatisfiable by ` +
-        `definition, since both points are anchored.\n` +
-        `17. \`onBrand\` is seeded dark for bright brands and near-white for deep ones. The ` +
-        `\`distance brand onBrand -> min\` objective will still pull it to the 4.5:1 floor; drop that ` +
-        `objective if a particular strand wants a high-contrast label.\n` +
-        `18. Chromatic canvases (\`marrakech\` at C 0.10, \`nile\` at C 0.09) make \`dC canvas surface3 = 0.013\` ` +
-        `read as a *relative* step, so the surfaces stay tinted rather than drifting grey — this is the ` +
-        `point of keeping the rule as a delta instead of an absolute \`C\`.`;
+    payload.doc.findings +=
+      `\n\n**Multiverse pack**\n\n` +
+      `14. Every added theme is **proposed**, not observed — the stylesheet contains exactly one ` +
+      `palette. Only \`canvas\` and \`brand\` are authored per theme; everything else is solver output.\n` +
+      `15. The brand hue drives the whole semantic set through \`dH brand {link,danger,success,arcane}\`. ` +
+      `In warm-brand palettes (\`kente\`, \`nile\`, \`spice\`) \`link\` lands in the blues as it does today; ` +
+      `in cool-brand palettes (\`azulejo\`, \`porcelain\`, \`ndebele\`) the same −160° arc swings \`link\` ` +
+      `into the yellows. If a blue link is required everywhere, replace the arc with \`H link = 262\` ` +
+      `for those themes rather than editing the anchor.\n` +
+      `16. Light-canvas palettes keep \`brand\` at L ≤ 0.58 so the fixed anchors can satisfy ` +
+      `\`contrast brand canvas >= 3\`; a brighter brand on a near-white canvas is unsatisfiable by ` +
+      `definition, since both points are anchored.\n` +
+      `17. \`onBrand\` is seeded dark for bright brands and near-white for deep ones. The ` +
+      `\`distance brand onBrand -> min\` objective will still pull it to the 4.5:1 floor; drop that ` +
+      `objective if a particular strand wants a high-contrast label.\n` +
+      `18. Chromatic canvases (\`marrakech\` at C 0.10, \`nile\` at C 0.09) make \`dC canvas surface3 = 0.013\` ` +
+      `read as a *relative* step, so the surfaces stay tinted rather than drifting grey — this is the ` +
+      `point of keeping the rule as a delta instead of an absolute \`C\`.`;
 
-      node.textContent = JSON.stringify(payload, null, 2);
+    node.textContent = JSON.stringify(payload, null, 2);
 
-      bootHarness(document.getElementById('cad'));
-    </script>
-  </body>
+    bootHarness(document.getElementById('cad'));
+  </script>
+</body>
+
 </html>
