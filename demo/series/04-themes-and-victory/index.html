@@ -1,59 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="dark" data-default-theme="dark">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Episode 4 — Themes &amp; Clearing a Vault</title>
-  <meta name="demo-duration" content="51.5s" />
-  <meta name="demo-tts-provider" content="elevenlabs" />
-  <meta name="demo-cue-count" content="5" />
-  <meta name="demo-timeline" content="timeline.json" />
-  <link rel="stylesheet" href="../../themes.css" />
-  <link rel="stylesheet" href="../../demo.css" />
-  <script src="../../theme.js"></script>
-</head>
-<body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <div class="site-header-top">
-        <nav class="breadcrumbs"><a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a></nav>
-        <label class="theme-picker">Theme <select id="demo-theme-select" aria-label="Color theme"></select></label>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Episode 4 — Themes &amp; Clearing a Vault</title>
+    <meta name="demo-duration" content="51.5s" />
+    <meta name="demo-tts-provider" content="elevenlabs" />
+    <meta name="demo-cue-count" content="5" />
+    <meta name="demo-timeline" content="timeline.json" />
+    <link rel="stylesheet" href="../../themes.css" />
+    <link rel="stylesheet" href="../../demo.css" />
+    <script src="../../theme.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="site-header-top">
+          <nav class="breadcrumbs">
+            <a href="../../index.html">Suite Overview</a> / <a href="../index.html">Demo Series</a>
+          </nav>
+          <label class="theme-picker"
+            >Theme
+            <select id="demo-theme-select" aria-label="Color theme"></select
+          ></label>
+        </div>
+        <h1>Episode 4 — Themes &amp; Clearing a Vault</h1>
+        <ul class="meta-list">
+          <li><strong>Generated:</strong> 2026-12-10T20:00:45.560Z</li>
+          <li><strong>Tests:</strong> 1/1 passed</li>
+          <li><strong>Screenshots:</strong> 3</li>
+          <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
+          <li>
+            <strong>Video:</strong> <a href="video.mp4">video.mp4</a> (51.5s, 5 cues via
+            <code>elevenlabs</code>)
+          </li>
+          <li>
+            <strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a>
+          </li>
+        </ul>
       </div>
-      <h1>Episode 4 — Themes &amp; Clearing a Vault</h1>
-      <ul class="meta-list">
-        <li><strong>Generated:</strong> 2026-12-10T20:00:45.560Z</li>
-        <li><strong>Tests:</strong> 1/1 passed</li>
-        <li><strong>Screenshots:</strong> 3</li>
-        <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
-        <li><strong>Video:</strong> <a href="video.mp4">video.mp4</a> (51.5s, 5 cues via <code>elevenlabs</code>)</li>
-        <li><strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a></li>
-      </ul>
-    </div>
-  </header>
-  <main>
-    <section class="video-section">
-      <h2>Narrated Video</h2>
-      <video class="video-player" controls preload="metadata" src="video.mp4">
-        <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
-      </video>
-      <p class="video-links">Download: <a href="video.mp4">video.mp4</a> · Subtitles: <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a></p>
-    </section>
-    <section class="report-section">
-      <h2>1. Episode 4: Live theme switching and clearing a vault to victory <span class="status-badge passed">PASS (55.4s)</span></h2>
+    </header>
+    <main>
+      <section class="video-section">
+        <h2>Narrated Video</h2>
+        <video class="video-player" controls preload="metadata" src="video.mp4">
+          <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
+        </video>
+        <p class="video-links">
+          Download: <a href="video.mp4">video.mp4</a> · Subtitles:
+          <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a>
+        </p>
+      </section>
+      <section class="report-section">
+        <h2>
+          1. Episode 4: Live theme switching and clearing a vault to victory
+          <span class="status-badge passed">PASS (55.4s)</span>
+        </h2>
         <figure class="screenshot-card">
           <figcaption>Cyberdeck theme — phosphor green vault and HUD.</figcaption>
-          <img src="screenshots/01-theme-cyberdeck.png" alt="Cyberdeck theme — phosphor green vault and HUD." loading="lazy" />
+          <img
+            src="screenshots/01-theme-cyberdeck.png"
+            alt="Cyberdeck theme — phosphor green vault and HUD."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
           <figcaption>Sakura theme — light washi paper and plum palette.</figcaption>
-          <img src="screenshots/02-theme-sakura.png" alt="Sakura theme — light washi paper and plum palette." loading="lazy" />
+          <img
+            src="screenshots/02-theme-sakura.png"
+            alt="Sakura theme — light washi paper and plum palette."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
           <figcaption>Victory overlay with star rating, timing, collapses, and seed.</figcaption>
-          <img src="screenshots/03-vault-cleared.png" alt="Victory overlay with star rating, timing, collapses, and seed." loading="lazy" />
+          <img
+            src="screenshots/03-vault-cleared.png"
+            alt="Victory overlay with star rating, timing, collapses, and seed."
+            loading="lazy"
+          />
         </figure>
-    </section>
-  </main>
-  <footer class="site-footer">Generated by <code>MineMiner</code> Playwright demo suite.</footer>
-</body>
+      </section>
+    </main>
+    <footer class="site-footer">Generated by <code>MineMiner</code> Playwright demo suite.</footer>
+  </body>
 </html>

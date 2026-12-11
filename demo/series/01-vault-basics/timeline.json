@@ -65,11 +65,7 @@
         "badge": "Episode 1",
         "title": "The 3D Vault & First Strikes",
         "subtitle": "Orbit a three-dimensional Minesweeper vault, trigger cascades, and defuse marked mines.",
-        "commands": [
-          "LMB Strike",
-          "RMB Mark",
-          "Drag Orbit"
-        ],
+        "commands": ["LMB Strike", "RMB Mark", "Drag Orbit"],
         "theme": "system"
       },
       "id": 1,

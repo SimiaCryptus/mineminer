@@ -65,11 +65,7 @@
         "badge": "Episode 3",
         "title": "Tessellations & Quantum Grace",
         "subtitle": "Tile vaults with hex prisms or polyhedra, tune neighbour weights, and eliminate coin flips.",
-        "commands": [
-          "Hex Prisms",
-          "Truncated Octahedra",
-          "Quantum Ψ"
-        ],
+        "commands": ["Hex Prisms", "Truncated Octahedra", "Quantum Ψ"],
         "theme": "system"
       },
       "id": 1,

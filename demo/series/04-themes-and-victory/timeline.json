@@ -65,11 +65,7 @@
         "badge": "Episode 4",
         "title": "Themes & Clearing a Vault",
         "subtitle": "Repaint the 3D scene with 35 ThemeCAD palettes and finish a complete vault run.",
-        "commands": [
-          "T Cycle Theme",
-          "Clear Vault",
-          "Share Seed"
-        ],
+        "commands": ["T Cycle Theme", "Clear Vault", "Share Seed"],
         "theme": "system"
       },
       "id": 1,
