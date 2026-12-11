@@ -47,11 +47,13 @@ test('half-weighted mines still gate the cascade', () => {
   const board = new Board(grid, { safeFirstStrike: false });
   const start = grid.index(0, 0, 0);
   assert.equal(grid.counts[start], 0);
-  board.strike(start);
-  // The mine is never mined, and its edge neighbours stop the flood with a "½".
-  assert.equal(grid.state[grid.index(2, 0, 2)], INTACT);
-  assert.equal(grid.counts[grid.index(1, 0, 2)], 0.5);
-  assert.equal(grid.state[grid.index(1, 0, 2)], MINED);
+  const r = board.strike(start);
+  // The mine is never cleared as safe (only auto-defused on win), and its edge neighbours stop the flood with a "½".
+  assert.ok(!r.revealed.some((x) => x.cell === grid.index(2, 0, 2)));
+  assert.equal(grid.state[grid.index(2, 0, 2)], MINED);
+  assert.equal(board.defused, 1);
+  assert.equal(grid.counts[grid.index(1, 0, 1)], 0.5);
+  assert.equal(grid.state[grid.index(1, 0, 1)], MINED);
 });
 
 test('chording sums mark weights, not mark counts', () => {
@@ -71,5 +73,5 @@ test('chording sums mark weights, not mark counts', () => {
   board.toggleMark(grid.index(0, 0, 0)); // + weight 0.5 -> exactly 1.5
   assert.equal(board.probe(centre).kind, 'probe');
   assert.equal(grid.state[grid.index(2, 0, 2)], MINED);
-  assert.equal(board.status, 'playing');
+  assert.equal(board.status, 'won');
 });

@@ -97,7 +97,7 @@ test('a marked mine is safe to strike (defused); a marked safe cell misfires', (
   const grid = new Grid(3, 1, 1);
   grid.content[1] = MINE;
   grid.recomputeCounts();
-  const board = new Board(grid, { safeFirstStrike: false, lives: 3 });
+  const board = new Board(grid, { safeFirstStrike: false, lives: 3, strictMarks: false });
   board.toggleMark(1);
   assert.equal(board.strike(1).kind, 'defused');
   assert.equal(board.defused, 1);

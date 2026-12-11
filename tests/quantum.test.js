@@ -30,19 +30,20 @@ function ringBoard(opts = {}) {
 }
 
 test('solver: deep and revealed cells are not frontier variables; forced values return null', () => {
-  const grid = new Grid(3, 1, 1);
+  const grid = new Grid(4, 1, 1);
   grid.content[2] = MINE;
   grid.recomputeCounts();
   const board = new Board(grid, { safeFirstStrike: false, cascade: 'off', quantum: 'off' });
   assert.equal(frontierComponent(grid, 1), null, 'nothing revealed yet');
-  board.strike(1); // shows 1: cell 2 is a provable mine, cell 0 provably safe
+  board.strike(0); // shows 0
+  board.strike(1); // shows 1: cell 2 is now the sole intact neighbour, so a provable mine
   assert.equal(frontierComponent(grid, 1), null, 'revealed cells are constraints, not variables');
+  assert.equal(frontierComponent(grid, 3), null, 'deep cells are not frontier variables');
   const comp = frontierComponent(grid, 2);
-  assert.deepEqual(comp.vars.sort(), [0, 2]);
+  assert.deepEqual(comp.vars, [2]);
   assert.equal(findWorld(comp, 0, 0), null, 'cell 2 cannot be safe');
-  assert.deepEqual([...findWorld(comp, 0, 1)], [1, 0]);
+  assert.deepEqual([...findWorld(comp, 0, 1)], [1]);
   assert.equal(classify(grid, 2).verdict, 'mine');
-  assert.equal(classify(grid, 0).verdict, 'safe');
 });
 
 test('quantum flag: marking an ambiguous cell crystallises a mine there and conserves the total', () => {
@@ -86,7 +87,7 @@ test('a provably safe cell cannot be crystallised: the mark stays plain and misf
 });
 
 test('a provable mine still detonates, even with quantum grace on', () => {
-  const grid = new Grid(2, 1, 1);
+  const grid = new Grid(3, 1, 1);
   grid.content[1] = MINE;
   grid.recomputeCounts();
   const board = new Board(grid, { safeFirstStrike: false, quantum: 'on' });
@@ -213,17 +214,16 @@ test('strike grace in the dark: a second blind opening on a dense board is repai
   assert.equal(off.board.strike(target).kind, 'boom');
 });
 test('a dark block detonates only when every other dark block is a mine', () => {
-  const grid = new Grid(5, 1, 1);
+  const grid = new Grid(4, 1, 1);
+  grid.content[2] = MINE;
   grid.content[3] = MINE;
-  grid.content[4] = MINE;
   grid.recomputeCounts();
-  const board = new Board(grid, { safeFirstStrike: false, quantum: 'on' });
-  assert.equal(board.strike(0).kind, 'cleared');
-  assert.equal(grid.state[2], MINED, 'cascade reached the "1"');
+  const board = new Board(grid, { safeFirstStrike: false, cascade: 'off', quantum: 'on' });
+  assert.equal(board.strike(1).kind, 'cleared');
   assert.equal(board.collapses, 0, 'a lucky blind dig on a safe block is not a collapse');
-  // Cell 3 is on the frontier (provable mine), cell 4 is dark with no dark empty to swap with.
-  assert.equal(classify(grid, 4).verdict, 'mine');
-  const r = board.strike(4);
+  // Cell 0 and 2 are on the frontier; cell 3 is the only dark block and it is a mine.
+  assert.equal(classify(grid, 3).verdict, 'mine');
+  const r = board.strike(3);
   assert.equal(r.kind, 'boom');
   assert.equal(r.collapse, false);
   assert.equal(board.status, 'lost');
@@ -275,7 +275,7 @@ test('deductions built on a flag stay true after the opening', () => {
   grid.content[grid.index(2, 0, 1)] = MINE;
   grid.content[grid.index(3, 0, 2)] = MINE;
   grid.recomputeCounts();
-  const board = new Board(grid, { seed: 'flag-logic', quantum: 'on', lives: 1 });
+  const board = new Board(grid, { seed: 'flag-logic', cascade: 'off', quantum: 'on', lives: 1 });
   const flag = grid.index(2, 0, 1);
   assert.equal(board.toggleMark(flag).kind, 'marked');
   assert.equal(grid.content[flag], MINE);
@@ -290,8 +290,8 @@ test('deductions built on a flag stay true after the opening', () => {
   assert.equal(grid.counts[grid.index(2, 0, 0)], 1);
   assert.equal(board.strike(grid.index(3, 0, 0)).kind, 'cleared');
   assert.equal(board.strike(grid.index(3, 0, 1)).kind, 'cleared');
-  assert.equal(board.status, 'playing');
-  assert.equal(board.strike(flag).kind, 'defused');
+  assert.equal(board.status, 'won');
+  assert.equal(board.defused, 2);
 });
 test('striking your own flag as the very first move defuses it', () => {
   const grid = new Grid(5, 5, 1);

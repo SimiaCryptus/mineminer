@@ -43,8 +43,7 @@ function parseQuery() {
   const classicRaw = p.get('classic');
   const modeRaw = (p.get('mode') || '').toLowerCase();
   const hasClassic = p.has('classic') || modeRaw === 'classic';
-  const classic =
-    classicRaw === '1' || classicRaw === 'true' || modeRaw === 'classic';
+  const classic = classicRaw === '1' || classicRaw === 'true' || modeRaw === 'classic';
   const diffRaw = (p.get('diff') || '').toLowerCase();
   let classicPreset = null;
   if (diffRaw === 'beginner' || diffRaw === 'easy') classicPreset = 'beginner';
@@ -544,7 +543,10 @@ export class App {
         : 0.5;
     switch (r.kind) {
       case 'cleared':
-        this.audioMomentum = Math.min(1.5, this.audioMomentum + 0.25 + Math.min(0.6, r.revealed.length * 0.04));
+        this.audioMomentum = Math.min(
+          1.5,
+          this.audioMomentum + 0.25 + Math.min(0.6, r.revealed.length * 0.04)
+        );
         this.sfx.crunch({ xNorm, combo: Math.min(14, r.revealed.length) });
         if (r.revealed.length > 3) this.sfx.cascade(Math.ceil(maxDelay / this.board.opts.shellMs));
         break;
@@ -977,7 +979,10 @@ export class App {
       const quantumSpentDanger =
         this.board.opts.quantum !== 'off' && this.board.quantumLives === 0 ? 0.2 : 0;
       const endgameDanger = progress > 0.65 ? (progress - 0.65) * 0.6 : 0;
-      const danger = Math.min(1, lowLifeDanger + quantumSpentDanger + endgameDanger + this.dangerSpike);
+      const danger = Math.min(
+        1,
+        lowLifeDanger + quantumSpentDanger + endgameDanger + this.dangerSpike
+      );
       this.audio.update(dt, {
         progress,
         momentum: this.audioMomentum,

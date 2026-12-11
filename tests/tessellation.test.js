@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Grid, INTACT, MINE } from '../src/game/Grid.js';
+import { Grid, MINE, MINED } from '../src/game/Grid.js';
 import { getTessellation, neighbourCount, TESSELLATIONS } from '../src/game/Tessellation.js';
 import { Board } from '../src/game/Board.js';
 import { placeMines } from '../src/game/MineGenerator.js';
@@ -140,7 +140,8 @@ test('a lone mine is counted by exactly its neighbourhood and a cascade clears e
     const board = new Board(grid, { safeFirstStrike: false, quantum: 'off' });
     const r = board.strike(grid.index(0, 0, 0));
     assert.equal(r.kind, 'cleared', t.id);
-    assert.equal(grid.state[mine], INTACT, t.id);
+    assert.equal(grid.state[mine], MINED, t.id);
+    assert.equal(board.defused, 1, t.id);
     assert.equal(board.status, 'won', t.id);
   }
 });

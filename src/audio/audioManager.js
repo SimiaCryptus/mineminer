@@ -59,7 +59,7 @@ export class AudioManager {
 
   _applySyncPrefs(prefs, meta) {
     this.muted = Boolean(prefs.muted);
-    this.musicEnabled = !Boolean(prefs.musicMuted);
+    this.musicEnabled = !prefs.musicMuted;
     this.sfxMuted = Boolean(prefs.sfxMuted);
     this.volume = clamp(Number(prefs.volume ?? this.volume) || 0, 0, 1);
 
@@ -139,7 +139,7 @@ export class AudioManager {
   }
 
   setMusicEnabled(enabled) {
-    this.audioSync.set({ musicMuted: !Boolean(enabled) });
+    this.audioSync.set({ musicMuted: !enabled });
   }
 
   /**

@@ -176,7 +176,9 @@ body.miner #scene {
   min-width: min(320px, 92vw);
   max-width: min(92vw, 600px);
   max-height: calc(100vh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
-  max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  max-height: calc(
+    100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)
+  );
   overflow-y: auto;
   touch-action: pan-y;
   -webkit-overflow-scrolling: touch;
@@ -343,7 +345,9 @@ body.miner #scene {
   font-weight: 600;
   cursor: pointer;
   min-height: 40px;
-  transition: background 0.12s, color 0.12s;
+  transition:
+    background 0.12s,
+    color 0.12s;
 }
 
 .segmented .seg-btn[aria-pressed='true'],

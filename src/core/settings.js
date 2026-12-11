@@ -7,14 +7,7 @@ import {
   applyTheme,
 } from './themes.js';
 
-export {
-  THEME_GROUPS,
-  THEMES,
-  isLightTheme,
-  themeFromSetting,
-  themeLabel,
-  applyTheme,
-};
+export { THEME_GROUPS, THEMES, isLightTheme, themeFromSetting, themeLabel, applyTheme };
 
 const KEY = 'mineminer.settings';
 const VERSION = 7;

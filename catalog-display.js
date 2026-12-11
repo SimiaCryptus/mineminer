@@ -98,7 +98,8 @@ export function createCatalogDisplay({ THREE, group, accentColor, palette }) {
   return {
     update(dt, t) {
       for (const item of items) {
-        item.position.y = item.userData.baseY + Math.sin(t * item.userData.speed + item.userData.phase) * 0.32;
+        item.position.y =
+          item.userData.baseY + Math.sin(t * item.userData.speed + item.userData.phase) * 0.32;
         if (item.userData.isCube) {
           item.rotation.x += item.userData.rx * dt;
           item.rotation.y += item.userData.ry * dt;

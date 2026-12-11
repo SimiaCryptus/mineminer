@@ -40,7 +40,7 @@ function check(name, label, value) {
 }
 
 function number(name, label, value, min, max) {
-  const lim = `min="${min}" ${max != null ? `max="${max}"` : ''}`;
+  const lim = `min="${min}" ${max !== null && max !== undefined ? `max="${max}"` : ''}`;
   return `<label class="row"><span>${label}</span><input type="number" name="${name}" ${lim} value="${value}"></label>`;
 }
 
@@ -93,7 +93,8 @@ export class Overlay {
 
   open(mode, html, { focusSelector = '.btn.primary' } = {}) {
     if (!this.isOpen()) {
-      this._prevFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      this._prevFocus =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
     }
     this.mode = mode;
     this.panel.innerHTML = html;
@@ -127,7 +128,11 @@ export class Overlay {
     if (!this.isOpen()) return;
     this.el.classList.add('hidden');
     this.mode = null;
-    if (this._prevFocus && typeof this._prevFocus.focus === 'function' && this._prevFocus.isConnected) {
+    if (
+      this._prevFocus &&
+      typeof this._prevFocus.focus === 'function' &&
+      this._prevFocus.isConnected
+    ) {
       this._prevFocus.focus();
     }
     this._prevFocus = null;
@@ -166,9 +171,7 @@ export class Overlay {
   }
 
   showWelcome({ classicMode, classicPreset, signaturePreset, bestMs }) {
-    const presets = classicMode
-      ? Object.values(CLASSIC_PRESETS)
-      : Object.values(SIGNATURE_PRESETS);
+    const presets = classicMode ? Object.values(CLASSIC_PRESETS) : Object.values(SIGNATURE_PRESETS);
     const activePreset = classicMode ? classicPreset : signaturePreset;
     const presetHtml = presets
       .map(
@@ -188,7 +191,10 @@ export class Overlay {
     const modeDesc = classicMode
       ? 'Classic 2D Minesweeper · flat single-layer board · 8 neighbours · locked top-down view'
       : '3D stone vault · 26 neighbours · orbit & first-person tunnel camera';
-    const bestText = bestMs != null ? `Personal best: ${fmtTime(bestMs)}` : 'No clear recorded yet for this setup';
+    const bestText =
+      bestMs !== null && bestMs !== undefined
+        ? `Personal best: ${fmtTime(bestMs)}`
+        : 'No clear recorded yet for this setup';
 
     this.open(
       'welcome',
@@ -298,7 +304,12 @@ export class Overlay {
         </label>
         ${
           isClassic
-            ? select('classicPreset', 'Classic preset', classicOpts, settings.classicPreset || 'intermediate')
+            ? select(
+                'classicPreset',
+                'Classic preset',
+                classicOpts,
+                settings.classicPreset || 'intermediate'
+              )
             : `
         <h3>Vault</h3>
         ${select('tessellation', 'Cell shape', shapes, settings.tessellation)}
@@ -379,13 +390,13 @@ export class Overlay {
     const livesLeft =
       stats.lives === Infinity
         ? '∞'
-        : stats.lives != null
+        : stats.lives !== null && stats.lives !== undefined
           ? String(Math.max(0, stats.lives))
           : null;
     const qLeft =
       stats.quantumLives === Infinity
         ? '∞'
-        : stats.quantumLives != null
+        : stats.quantumLives !== null && stats.quantumLives !== undefined
           ? String(Math.max(0, stats.quantumLives))
           : null;
     this.open(
@@ -397,7 +408,7 @@ export class Overlay {
         ${stats.won ? `<div class="stars big">${'★'.repeat(stats.stars)}${'☆'.repeat(3 - stats.stars)}</div>` : ''}
         <dl>
           <dt>Time</dt><dd>${fmtTime(stats.timeMs)}${stats.par ? ` <span class="sub">(par ${fmtTime(stats.par * 1000)})</span>` : ''}</dd>
-          ${stats.best != null ? `<dt>Best${stats.classic ? ' (Classic)' : ''}</dt><dd>${fmtTime(stats.best)}</dd>` : ''}
+          ${stats.best !== null && stats.best !== undefined ? `<dt>Best${stats.classic ? ' (Classic)' : ''}</dt><dd>${fmtTime(stats.best)}</dd>` : ''}
           <dt>Misfires</dt><dd>${stats.misfires}</dd>
           <dt>Detonations</dt><dd>${stats.detonations}</dd>
           ${
