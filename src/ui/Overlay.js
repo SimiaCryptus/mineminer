@@ -1,7 +1,7 @@
 import { esc, fmtTime } from './Hud.js';
 import { LIVES_OPTIONS, QUANTUM_LIVES_OPTIONS } from '../core/settings.js';
 import { THEME_GROUPS } from '../core/themes.js';
-import { CLASSIC_PRESETS, CUSTOM_LIMITS, SIGNATURE_PRESETS } from '../game/LevelDefs.js';
+import { CUSTOM_LIMITS } from '../game/LevelDefs.js';
 import { neighbourCount, TESSELLATIONS } from '../game/Tessellation.js';
 
 const WEIGHT_OPTS = [
@@ -79,6 +79,10 @@ export class Overlay {
     // Enter inside a number field must never reload the page.
     this.panel.addEventListener('submit', (e) => e.preventDefault());
     this.panel.addEventListener('change', (e) => {
+      if (e.target.name === 'difficulty') {
+        this.h.onDifficultyChange?.(e.target.value);
+        return;
+      }
       const form = e.target.closest('form.settings');
       if (form && e.target.name !== 'seed') this.h.onSettingsChange(this.readSettings(form));
     });
@@ -121,6 +125,19 @@ export class Overlay {
     const range = this.panel.querySelector('input[name="volume"]');
     if (range && Number(range.value) !== Number(volume)) {
       range.value = String(volume);
+    }
+  }
+
+  syncDifficulty(difficultyId, difficultyConfig, { classicMode = false } = {}) {
+    const sel = this.panel.querySelector('select[name="difficulty"]');
+    if (sel && sel.value !== difficultyId) {
+      sel.value = difficultyId;
+    }
+    const meta = this.panel.querySelector('.welcome-diff-meta');
+    if (meta && difficultyConfig) {
+      meta.textContent = classicMode
+        ? difficultyConfig.classicSummary
+        : difficultyConfig.vaultSummary;
     }
   }
 
@@ -170,27 +187,15 @@ export class Overlay {
     };
   }
 
-  showWelcome({ classicMode, classicPreset, signaturePreset, bestMs }) {
-    const presets = classicMode ? Object.values(CLASSIC_PRESETS) : Object.values(SIGNATURE_PRESETS);
-    const activePreset = classicMode ? classicPreset : signaturePreset;
-    const presetHtml = presets
-      .map(
-        (p) => `
-          <button
-            type="button"
-            class="btn preset-btn ${p.id === activePreset ? 'active' : ''}"
-            data-act="set-preset"
-            data-preset="${p.id}"
-            aria-pressed="${p.id === activePreset}"
-          >
-            <span>${esc(p.label)}</span>
-            <span class="preset-meta">${esc(p.meta)}</span>
-          </button>`
-      )
-      .join('');
+  showWelcome({ classicMode, difficultyId, difficultyConfig, bestMs }) {
     const modeDesc = classicMode
       ? 'Classic 2D Minesweeper · flat single-layer board · 8 neighbours · locked top-down view'
-      : '3D stone vault · 26 neighbours · orbit & first-person tunnel camera';
+      : '3D stone vault · layered neighbours · orbit & first-person tunnel camera';
+    const diffSummary = difficultyConfig
+      ? classicMode
+        ? difficultyConfig.classicSummary
+        : difficultyConfig.vaultSummary
+      : '';
     const bestText =
       bestMs !== null && bestMs !== undefined
         ? `Personal best: ${fmtTime(bestMs)}`
@@ -221,8 +226,12 @@ export class Overlay {
           >Classic 2D</button>
         </div>
         <p class="mode-desc">${esc(modeDesc)}</p>
-        <div class="preset-pills" role="group" aria-label="Difficulty Preset">
-          ${presetHtml}
+        <div class="welcome-diff">
+          <label class="welcome-diff-row">
+            <span>Difficulty</span>
+            <select id="welcome-difficulty" name="difficulty" aria-label="Difficulty"></select>
+          </label>
+          <div class="welcome-diff-meta">${esc(diffSummary)}</div>
         </div>
         <div class="welcome-best">${esc(bestText)}</div>
         <button type="button" class="btn primary welcome-play" data-act="play">Play</button>
@@ -234,6 +243,11 @@ export class Overlay {
       `,
       { focusSelector: '.welcome-play' }
     );
+    const diffSel = this.panel.querySelector('#welcome-difficulty');
+    if (diffSel) {
+      this.h.populateDifficultySelect?.(diffSel);
+      if (difficultyId) diffSel.value = difficultyId;
+    }
   }
 
   showHelp({ classicMode, fromWelcome = false } = {}) {
@@ -290,26 +304,24 @@ export class Overlay {
     const weightLabel = (what, n) =>
       n ? `${what} neighbours (${n})` : `${what} neighbours (none in this shape)`;
     const shapes = TESSELLATIONS.map((t) => [t.id, `${t.name} · ${neighbourCount(t)} neighbours`]);
-    const classicOpts = Object.values(CLASSIC_PRESETS).map((p) => [p.id, `${p.label} (${p.meta})`]);
     const { min, max } = CUSTOM_LIMITS;
     this.open(
       'settings',
       `
       <h2 id="overlay-title">Paused · Settings</h2>
       <form class="settings">
-        <h3>Mode</h3>
+        <h3>Difficulty &amp; Mode</h3>
+        <label class="row">
+          <span>Difficulty</span>
+          <select id="cfg-difficulty" name="difficulty"></select>
+        </label>
         <label class="row">
           <span>Classic 2D Mode (flat board, 8 neighbours)</span>
           <input type="checkbox" id="cfg-classic-mode" name="classicMode" ${isClassic ? 'checked' : ''}>
         </label>
         ${
           isClassic
-            ? select(
-                'classicPreset',
-                'Classic preset',
-                classicOpts,
-                settings.classicPreset || 'intermediate'
-              )
+            ? `<p class="sub" style="margin-top:4px">${esc(ctx.difficultyConfig?.classicSummary || '')}</p>`
             : `
         <h3>Vault</h3>
         ${select('tessellation', 'Cell shape', shapes, settings.tessellation)}
@@ -383,6 +395,11 @@ export class Overlay {
     `,
       { focusSelector: '.actions .btn.primary' }
     );
+    const diffSel = this.panel.querySelector('#cfg-difficulty');
+    if (diffSel) {
+      this.h.populateDifficultySelect?.(diffSel);
+      if (ctx.difficultyId) diffSel.value = ctx.difficultyId;
+    }
   }
 
   showEnd(stats) {
@@ -407,6 +424,7 @@ export class Overlay {
         ${stats.classic ? `<div class="classic-badge" style="margin-bottom:8px">CLASSIC</div>` : ''}
         ${stats.won ? `<div class="stars big">${'★'.repeat(stats.stars)}${'☆'.repeat(3 - stats.stars)}</div>` : ''}
         <dl>
+          ${stats.difficultyLabel ? `<dt>Difficulty</dt><dd>${esc(stats.difficultyLabel)}</dd>` : ''}
           <dt>Time</dt><dd>${fmtTime(stats.timeMs)}${stats.par ? ` <span class="sub">(par ${fmtTime(stats.par * 1000)})</span>` : ''}</dd>
           ${stats.best !== null && stats.best !== undefined ? `<dt>Best${stats.classic ? ' (Classic)' : ''}</dt><dd>${fmtTime(stats.best)}</dd>` : ''}
           <dt>Misfires</dt><dd>${stats.misfires}</dd>

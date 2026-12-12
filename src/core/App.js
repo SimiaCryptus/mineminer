@@ -3,6 +3,8 @@ import { EventBus } from './EventBus.js';
 import { themeLabel, THEMES } from './themes.js';
 import { themes as manifestThemes } from './theme-manifest.js';
 import { createThemeSync } from './themeSync.js';
+import { createDifficultySync } from '../difficultySync.js';
+import { getDifficultyConfig, settingsFromDifficulty } from '../difficultyConfig.js';
 import {
   boardFromSettings,
   DEFAULT_SETTINGS,
@@ -16,12 +18,7 @@ import { randomSeedString, rngFromSeed } from './rng.js';
 import { Grid, MINED, normaliseWeights } from '../game/Grid.js';
 import { Board } from '../game/Board.js';
 import { placeMines } from '../game/MineGenerator.js';
-import {
-  CLASSIC_PRESETS,
-  classicLevel,
-  customLevel,
-  SIGNATURE_PRESETS,
-} from '../game/LevelDefs.js';
+import { customLevel } from '../game/LevelDefs.js';
 import { GameState, loadProgress, recordProgress } from '../game/GameState.js';
 import { SceneRig } from '../render/Scene.js';
 import { BoardView } from '../render/BoardView.js';
@@ -44,13 +41,8 @@ function parseQuery() {
   const modeRaw = (p.get('mode') || '').toLowerCase();
   const hasClassic = p.has('classic') || modeRaw === 'classic';
   const classic = classicRaw === '1' || classicRaw === 'true' || modeRaw === 'classic';
-  const diffRaw = (p.get('diff') || '').toLowerCase();
-  let classicPreset = null;
-  if (diffRaw === 'beginner' || diffRaw === 'easy') classicPreset = 'beginner';
-  else if (diffRaw === 'intermediate' || diffRaw === 'normal') classicPreset = 'intermediate';
-  else if (diffRaw === 'expert' || diffRaw === 'hard') classicPreset = 'expert';
   const autostart = p.get('autostart') === '1' || p.has('room');
-  return { hasClassic, classic, classicPreset, autostart };
+  return { hasClassic, classic, autostart };
 }
 
 function parseWeights(p) {
@@ -91,11 +83,20 @@ export class App {
     if (query.hasClassic) {
       this.settings = { ...this.settings, classicMode: query.classic };
     }
-    if (query.classicPreset) {
-      this.settings = { ...this.settings, classicPreset: query.classicPreset };
-    }
-    this.signaturePreset = this._inferSignaturePreset(this.settings);
     this._openedFromWelcome = false;
+    this.difficultyInfo = null;
+    this.difficultyConfig = null;
+    this.difficultySync = createDifficultySync({
+      legacyValueMap: {
+        beginner: 'grade-5',
+        intermediate: 'grade-10',
+        expert: 'insane',
+        small: 'grade-5',
+        standard: 'grade-10',
+        large: 'very-hard',
+      },
+      onApply: (info, meta) => this.onDifficultyApply(info, meta),
+    });
     this._reducedMotionMq = window.matchMedia?.('(prefers-reduced-motion: reduce)') || null;
     this.prefersReducedMotion = Boolean(this._reducedMotionMq?.matches);
 
@@ -132,6 +133,7 @@ export class App {
       onMute: () => this.toggleMute(),
       onAudioDrawer: () => this.toggleAudioDrawer(),
     });
+    this.hud.setDifficulty(this.difficultyInfo);
     this.audio = new AudioManager(this.hud.playerEl, {
       volume: this.settings.volume,
       onSyncChange: (prefs) => {
@@ -155,6 +157,8 @@ export class App {
 
     this.overlay = new Overlay(uiRoot, {
       onSettingsChange: (s) => this.applySettings(s),
+      onDifficultyChange: (id) => this.difficultySync.set(id),
+      populateDifficultySelect: (el) => this.difficultySync.populateSelect(el),
       onAction: (act, data) => this.overlayAction(act, data),
       onClose: () => this.gameState?.resume(),
     });
@@ -303,20 +307,66 @@ export class App {
     return this.prefersReducedMotion || Boolean(this.settings?.reducedMotion);
   }
 
-  _inferSignaturePreset(s) {
-    for (const p of Object.values(SIGNATURE_PRESETS)) {
-      if (s.boardW === p.w && s.boardD === p.d && s.boardH === p.h && s.boardMines === p.mines) {
-        return p.id;
+  onDifficultyApply(info, { source }) {
+    this.difficultyInfo = info;
+    this.difficultyConfig = getDifficultyConfig(info.id);
+    const isClassic = Boolean(this.settings.classicMode);
+
+    if (source === 'boot' || source === 'url') {
+      if (source === 'url' || info.id !== 'grade-10') {
+        this.settings = {
+          ...this.settings,
+          ...settingsFromDifficulty(info.id, { classicMode: isClassic }),
+        };
       }
+      return;
     }
-    return 'standard';
+
+    this.settings = {
+      ...this.settings,
+      ...settingsFromDifficulty(info.id, { classicMode: isClassic }),
+    };
+    saveSettings(this.settings);
+    this.hud?.setDifficulty(info);
+    this.overlay?.syncDifficulty(info.id, this.difficultyConfig, { classicMode: isClassic });
+
+    const midGame = Boolean(
+      this.gameState && this.gameState.startTime !== null && this.gameState.endTime === null
+    );
+    if (source === 'game' || !midGame || this.overlay?.mode === 'welcome') {
+      this.startBoard(this.specFromSettings(), randomSeedString(), {
+        keepOverlay: Boolean(this.overlay?.isOpen()),
+      });
+      if (this.overlay?.mode === 'welcome') this.showWelcome();
+      else if (this.overlay?.mode === 'settings') this.openSettings();
+      if (source !== 'game') this.hud?.flash(`Difficulty: ${info.label}`);
+    } else {
+      this.syncUrl();
+      this.hud?.flash(`Difficulty: ${info.label} — applies on next vault (N)`);
+    }
   }
 
   // ------------------------------------------------------------------ boards
 
   specFromSettings(s = this.settings) {
-    if (s.classicMode) return classicLevel(s.classicPreset);
-    return customLevel(boardFromSettings(s));
+    const cfg = this.difficultyConfig || getDifficultyConfig('grade-10');
+    if (s.classicMode) {
+      const c = cfg.classic;
+      const spec = customLevel(c);
+      return {
+        ...spec,
+        id: `classic-${cfg.id}`,
+        name: `Classic ${cfg.shortLabel} ${c.w}×${c.d}`,
+        classic: true,
+        preset: cfg.id,
+        par: Math.max(10, Math.round(spec.par * cfg.parMultiplier)),
+      };
+    }
+    const spec = customLevel(boardFromSettings(s));
+    return {
+      ...spec,
+      par: Math.max(10, Math.round(spec.par * cfg.parMultiplier)),
+    };
   }
 
   /** Progress is kept per mode, board spec and rule set; Classic and Signature are isolated. */
@@ -335,14 +385,14 @@ export class App {
     if (this.settings.classicMode) {
       params.set('classic', '1');
       if (params.get('mode') === 'classic') params.delete('mode');
-      const preset = this.settings.classicPreset || 'intermediate';
-      if (preset !== 'intermediate') params.set('diff', preset);
-      else params.delete('diff');
     } else {
       params.delete('classic');
       if (params.get('mode') === 'classic') params.delete('mode');
-      params.delete('diff');
     }
+    params.delete('diff');
+    const diffId = this.difficultyInfo?.id || 'grade-10';
+    if (diffId !== 'grade-10') params.set('difficulty', diffId);
+    else params.delete('difficulty');
     const qs = params.toString();
     const hash = buildHash(this.spec, this.seed, this.grid.weights);
     const nextUrl = `${location.pathname}${qs ? `?${qs}` : ''}#${hash}`;
@@ -416,7 +466,10 @@ export class App {
       },
       this.bus
     );
-    this.gameState = new GameState(this.bus, { level: this.spec });
+    this.gameState = new GameState(this.bus, {
+      level: this.spec,
+      ...(this.difficultyConfig?.penalties || {}),
+    });
     this.view = new BoardView(this.rig.scene, grid, {
       colourblind: s.colourblind,
       hideSatisfied: s.hideSatisfied,
@@ -434,6 +487,7 @@ export class App {
     this.hud.setLayers(grid.height);
     this.setLayerFocus(-1);
     this.hud.setClassicMode(isClassic);
+    this.hud.setDifficulty(this.difficultyInfo);
     this.hud.setLevel(this.spec.name, seed);
     this.hud.setHint(isClassic ? CLASSIC_HINT : HINT);
     this.updateHud();
@@ -693,6 +747,7 @@ export class App {
     this.overlay.showEnd({
       ...stats,
       classic: Boolean(this.spec?.classic || this.settings.classicMode),
+      difficultyLabel: this.difficultyInfo?.label,
       seed: this.seed,
       lives: this.board?.lives,
       quantumLives: this.board?.quantumLives,
@@ -861,8 +916,8 @@ export class App {
     const bestMs = loadProgress()[this.progressKey()]?.best ?? null;
     this.overlay.showWelcome({
       classicMode: Boolean(this.settings.classicMode),
-      classicPreset: this.settings.classicPreset || 'intermediate',
-      signaturePreset: this.signaturePreset || 'standard',
+      difficultyId: this.difficultyInfo?.id || 'grade-10',
+      difficultyConfig: this.difficultyConfig || getDifficultyConfig('grade-10'),
       bestMs,
     });
   }
@@ -883,6 +938,8 @@ export class App {
     this.overlay.showSettings(this.settings, {
       seed: this.seed,
       tess: this.grid.tess,
+      difficultyId: this.difficultyInfo?.id || 'grade-10',
+      difficultyConfig: this.difficultyConfig || getDifficultyConfig('grade-10'),
       fromWelcome: this._openedFromWelcome,
     });
   }
@@ -904,31 +961,13 @@ export class App {
       case 'set-classic': {
         const nextClassic = data.classic === '1';
         if (Boolean(this.settings.classicMode) !== nextClassic) {
-          this.settings = { ...this.settings, classicMode: nextClassic };
-          saveSettings(this.settings);
-          this.startBoard(this.specFromSettings(), randomSeedString(), { keepOverlay: true });
-        }
-        this.showWelcome();
-        break;
-      }
-      case 'set-preset': {
-        const presetId = data.preset;
-        if (this.settings.classicMode) {
-          if (CLASSIC_PRESETS[presetId]) {
-            this.settings = { ...this.settings, classicPreset: presetId };
-            saveSettings(this.settings);
-            this.startBoard(this.specFromSettings(), randomSeedString(), { keepOverlay: true });
-          }
-        } else if (SIGNATURE_PRESETS[presetId]) {
-          const p = SIGNATURE_PRESETS[presetId];
-          this.signaturePreset = presetId;
+          const diffId = this.difficultyInfo?.id || 'grade-10';
+          const diffFields = settingsFromDifficulty(diffId, { classicMode: nextClassic });
           this.settings = {
             ...this.settings,
-            boardW: p.w,
-            boardD: p.d,
-            boardH: p.h,
-            boardMines: p.mines,
-            tessellation: p.tess,
+            classicMode: nextClassic,
+            strictMarks: diffFields.strictMarks,
+            undo: diffFields.undo,
           };
           saveSettings(this.settings);
           this.startBoard(this.specFromSettings(), randomSeedString(), { keepOverlay: true });
@@ -942,8 +981,8 @@ export class App {
           theme: this.settings.theme,
           volume: this.settings.volume,
         };
-        this.signaturePreset = 'standard';
         this.applySettings(next, { restart: false });
+        this.difficultySync.set('grade-10');
         this.startBoard(this.specFromSettings(), randomSeedString(), { keepOverlay: true });
         this.openSettings();
         this.hud.flash('Settings reset to defaults');
@@ -1007,14 +1046,12 @@ export class App {
     } else if (prev.hideSatisfied !== next.hideSatisfied) {
       this.view?.setHideSatisfied(next.hideSatisfied);
     }
-    const modeChanged =
-      Boolean(prev.classicMode) !== Boolean(next.classicMode) ||
-      (next.classicMode && prev.classicPreset !== next.classicPreset);
+    const modeChanged = Boolean(prev.classicMode) !== Boolean(next.classicMode);
     if (modeChanged && restart) {
       this.startBoard(this.specFromSettings(next), randomSeedString(), { keepOverlay: true });
       this.hud.flash(
         next.classicMode
-          ? `Classic 2D mode (${CLASSIC_PRESETS[next.classicPreset]?.label || 'Intermediate'})`
+          ? `Classic 2D mode (${this.difficultyInfo?.label || 'Normal'})`
           : 'Signature 3D vault mode'
       );
       this.openSettings();

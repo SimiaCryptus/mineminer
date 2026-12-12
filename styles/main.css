@@ -363,6 +363,50 @@ body.miner #scene {
   color: var(--muted);
 }
 
+.welcome-diff {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-muted);
+  border-radius: 10px;
+}
+
+.welcome-diff-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.welcome-diff-row select {
+  background: var(--surface-3);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  min-width: 170px;
+  min-height: 36px;
+}
+
+.welcome-diff-row select optgroup {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.welcome-diff-row select option {
+  background: var(--surface-2);
+  color: var(--fg);
+}
+
+.welcome-diff-meta {
+  font-size: 0.82em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .preset-pills {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -449,6 +493,17 @@ body.miner #scene {
 @media (max-width: 639px) {
   .panel {
     padding: 16px;
+  }
+
+  .welcome-diff-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .welcome-diff-row select {
+    min-height: 44px;
+    width: 100%;
   }
 
   .preset-pills {

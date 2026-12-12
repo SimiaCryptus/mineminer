@@ -33,7 +33,10 @@ export class Hud {
           <div class="timer">00:00.0</div>
           <div class="lives"></div>
           <div class="collapses" title="Quantum collapses spent (Ψ) · quantum lives left"></div>
-          <span class="classic-badge" data-classic-badge hidden>CLASSIC</span>
+          <div class="hud-badges">
+            <span class="difficulty-badge" data-difficulty-badge></span>
+            <span class="classic-badge" data-classic-badge hidden>CLASSIC</span>
+          </div>
           <div class="level-name"></div>
         </div>
       </div>
@@ -71,6 +74,7 @@ export class Hud {
     this.livesEl = q('.lives');
     this.collapsesEl = q('.collapses');
     this.classicBadgeEl = q('.classic-badge');
+    this.difficultyBadgeEl = q('.difficulty-badge');
     this.levelEl = q('.level-name');
     this.touchBtn = q('.touch-mode');
     this.hintEl = q('.hint');
@@ -93,6 +97,13 @@ export class Hud {
 
   setClassicMode(on) {
     if (this.classicBadgeEl) this.classicBadgeEl.hidden = !on;
+  }
+
+  setDifficulty(info) {
+    if (!this.difficultyBadgeEl || !info) return;
+    this.difficultyBadgeEl.textContent = info.shortLabel || info.label || '';
+    this.difficultyBadgeEl.title = `Difficulty: ${info.label || info.id}`;
+    this.difficultyBadgeEl.dataset.tier = info.tier || 'grade';
   }
 
   setLevel(name, seed) {
