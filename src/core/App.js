@@ -26,7 +26,7 @@ import { GameState, loadProgress, recordProgress } from '../game/GameState.js';
 import { SceneRig } from '../render/Scene.js';
 import { BoardView } from '../render/BoardView.js';
 import { Highlighter } from '../render/Highlighter.js';
-import { pick } from '../input/Picker.js';
+import { pick, pickRay } from '../input/Picker.js';
 import { InputRouter } from '../input/InputRouter.js';
 import { MinerController } from '../input/MinerController.js';
 import { Hud } from '../ui/Hud.js';
@@ -215,7 +215,88 @@ export class App {
 
     this.last = performance.now();
     this.loop = this.loop.bind(this);
-    requestAnimationFrame(this.loop);
+    this.xrSession = null;
+    this.xrTool = 'strike';
+    this._registerXR();
+    this.rig.renderer.setAnimationLoop(this.loop);
+  }
+
+  _registerXR() {
+    const enter = (ctx = {}) => this.enterXR(ctx);
+    const exit = () => this.xrSession && this.xrSession.end();
+    if (window.CognotikGameBar && typeof window.CognotikGameBar.registerXR === 'function') {
+      window.CognotikGameBar.registerXR({ enter, exit });
+    }
+    document.addEventListener('cognotik:xrrequest', (ev) => {
+      enter((ev && ev.detail) || {}).catch((err) => console.warn('[mineminer XR]', err));
+    });
+  }
+
+  async enterXR(ctx = {}) {
+    const { CognotikXR } = await import('cognotik-xr');
+    if (this.overlay.isOpen()) this.overlay.hide();
+    if (this.cameraMode === 'miner' && typeof this.setCameraMode === 'function') {
+      this.setCameraMode('orbit');
+    }
+    const contentObjects = this.rig.scene.children.filter(
+      (c) => !c.isLight && c !== this.rig.dir.target && c.name !== 'cognotik-xr-root'
+    );
+    this.rig.xrActive = true;
+    const inv = new THREE.Matrix4();
+    const pickLocalRay = (raycaster) => {
+      if (!this.grid || !this.board || !this.xrSession) return -1;
+      this.xrSession.contentPivot.updateMatrixWorld(true);
+      inv.copy(this.xrSession.contentPivot.matrixWorld).invert();
+      const localRay = raycaster.ray.clone().applyMatrix4(inv);
+      const hit = pickRay(
+        localRay.origin,
+        localRay.direction,
+        this.grid,
+        (i) => this.board.state[i] === 0 || this.board.state[i] === 2
+      );
+      return hit ? hit.cell : -1;
+    };
+
+    const hudControls = [
+      {
+        id: 'tool',
+        label: this.xrTool === 'strike' ? 'Tool: Dig' : 'Tool: Flag',
+        onClick: () => {
+          this.xrTool = this.xrTool === 'strike' ? 'mark' : 'strike';
+          hudControls[0].label = this.xrTool === 'strike' ? 'Tool: Dig' : 'Tool: Flag';
+          this.xrSession?.hudPanel?.redraw();
+        },
+      },
+      {
+        id: 'new',
+        label: 'New Vault',
+        onClick: () => this.startBoard(this.specFromSettings(), randomSeedString()),
+      },
+    ];
+
+    this.xrSession = await CognotikXR.start({
+      renderer: this.rig.renderer,
+      scene: this.rig.scene,
+      camera: this.rig.camera,
+      controls: this.rig.controls,
+      contentObjects,
+      tabletopSizeMeters: 0.76,
+      simulator: Boolean(ctx.simulator),
+      onSelect: (raycaster) => {
+        if (!this.board || this.overlay.isOpen()) return;
+        this.flushReveals();
+        const cell = pickLocalRay(raycaster);
+        if (cell < 0) return;
+        if (this.xrTool === 'strike') this.board.strike(cell);
+        else this.board.toggleMark(cell);
+      },
+      hud: { controls: hudControls },
+      onSessionEnd: () => {
+        this.rig.xrActive = false;
+        this.xrSession = null;
+      },
+    });
+    return this.xrSession;
   }
 
   isReducedMotion() {
@@ -995,7 +1076,7 @@ export class App {
       });
     }
 
+    if (this.xrSession) this.xrSession.update(dt);
     this.rig.render();
-    requestAnimationFrame(this.loop);
   }
 }

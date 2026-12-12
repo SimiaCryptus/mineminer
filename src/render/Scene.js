@@ -265,6 +265,11 @@ export class SceneRig {
   }
 
   update(dt) {
+    if (this.xrActive) {
+      if (this.scene.position.lengthSq() > 0) this.scene.position.set(0, 0, 0);
+      this.shakeAmt = 0;
+      return;
+    }
     if (this.tween) {
       const tw = this.tween;
       tw.t = Math.min(1, tw.t + dt / tw.dur);
