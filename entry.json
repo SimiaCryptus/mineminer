@@ -1,6 +1,10 @@
 {
   "id": "mineminer",
   "title": "MineMiner",
+  "tags": [
+    "3D & Voxel",
+    "Puzzle & Math"
+  ],
   "category": "game",
   "href": "index.html",
   "readme": "COGNOTIK.md",
