@@ -3,56 +3,22 @@
   "slug": "03-tessellations-rules",
   "title": "Episode 3 — Tessellations, Weights & Quantum Grace",
   "projectName": "MineMiner",
-  "generatedAt": "2026-12-10T19:59:43.543Z",
+  "generatedAt": "2026-12-17T04:51:15.402Z",
   "theme": "dark",
   "stats": {
     "sectionsTotal": 1,
-    "sectionsPassed": 1,
-    "sectionsFailed": 0,
-    "screenshots": 4
+    "sectionsPassed": 0,
+    "sectionsFailed": 1,
+    "screenshots": 0
   },
-  "video": {
-    "videoRelPath": "video.mp4",
-    "srtRelPath": "video.srt",
-    "vttRelPath": "video.vtt",
-    "ttsProvider": "elevenlabs",
-    "ttsVoice": "eVbXsk380msCd98VvvmQ",
-    "ttsModel": "eleven_v4",
-    "durationSec": 67.734,
-    "cueCount": 6
-  },
+  "video": null,
   "timelineRelPath": "timeline.json",
   "sections": [
     {
       "title": "Episode 3: Hexagonal prisms, truncated octahedra, and rules",
-      "status": "passed",
-      "entries": [
-        {
-          "kind": "screenshot",
-          "text": "The Vault & Settings panel with tessellation, weights, and Quantum lives.",
-          "imageRelPath": "screenshots/01-settings-panel.png",
-          "alt": "The Vault & Settings panel with tessellation, weights, and Quantum lives."
-        },
-        {
-          "kind": "screenshot",
-          "text": "A 3D vault tiled with hexagonal prisms (20 neighbours).",
-          "imageRelPath": "screenshots/02-hex-vault.png",
-          "alt": "A 3D vault tiled with hexagonal prisms (20 neighbours)."
-        },
-        {
-          "kind": "screenshot",
-          "text": "Carving into a hexagonal prism vault reveals floating counts.",
-          "imageRelPath": "screenshots/03-hex-carved.png",
-          "alt": "Carving into a hexagonal prism vault reveals floating counts."
-        },
-        {
-          "kind": "screenshot",
-          "text": "Truncated octahedra tiling — 14 face- and edge-sharing neighbours.",
-          "imageRelPath": "screenshots/04-bcc-vault.png",
-          "alt": "Truncated octahedra tiling — 14 face- and edge-sharing neighbours."
-        }
-      ],
-      "durationMs": 71678
+      "status": "failed",
+      "entries": [],
+      "durationMs": 300024
     }
   ]
 }

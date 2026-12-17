@@ -3,56 +3,22 @@
   "slug": "02-layers-xray-miner",
   "title": "Episode 2 — Layers, X-Ray & Miner View",
   "projectName": "MineMiner",
-  "generatedAt": "2026-12-10T19:58:22.248Z",
+  "generatedAt": "2026-12-17T04:45:47.155Z",
   "theme": "dark",
   "stats": {
     "sectionsTotal": 1,
-    "sectionsPassed": 1,
-    "sectionsFailed": 0,
-    "screenshots": 4
+    "sectionsPassed": 0,
+    "sectionsFailed": 1,
+    "screenshots": 0
   },
-  "video": {
-    "videoRelPath": "video.mp4",
-    "srtRelPath": "video.srt",
-    "vttRelPath": "video.vtt",
-    "ttsProvider": "elevenlabs",
-    "ttsVoice": "eVbXsk380msCd98VvvmQ",
-    "ttsModel": "eleven_v4",
-    "durationSec": 57.96,
-    "cueCount": 6
-  },
+  "video": null,
   "timelineRelPath": "timeline.json",
   "sections": [
     {
       "title": "Episode 2: Layer isolation, X-ray mode, and first-person Miner view",
-      "status": "passed",
-      "entries": [
-        {
-          "kind": "screenshot",
-          "text": "An excavated pocket ready for multi-lens inspection.",
-          "imageRelPath": "screenshots/01-carved-pocket.png",
-          "alt": "An excavated pocket ready for multi-lens inspection."
-        },
-        {
-          "kind": "screenshot",
-          "text": "Layer 2 isolated with the '2' key for 2D slice reading.",
-          "imageRelPath": "screenshots/02-layer-2-isolated.png",
-          "alt": "Layer 2 isolated with the '2' key for 2D slice reading."
-        },
-        {
-          "kind": "screenshot",
-          "text": "X-ray mode reveals interior numbers through translucent stone.",
-          "imageRelPath": "screenshots/03-xray-active.png",
-          "alt": "X-ray mode reveals interior numbers through translucent stone."
-        },
-        {
-          "kind": "screenshot",
-          "text": "First-person Miner view standing inside the carved cavern.",
-          "imageRelPath": "screenshots/04-miner-view.png",
-          "alt": "First-person Miner view standing inside the carved cavern."
-        }
-      ],
-      "durationMs": 67452
+      "status": "failed",
+      "entries": [],
+      "durationMs": 300001
     }
   ]
 }
