@@ -30,25 +30,25 @@
         {
           "kind": "screenshot",
           "text": "A fresh 6×6×4 cubic stone vault with 10 hidden mines.",
-          "imageRelPath": "screenshots/01-initial-vault.png",
+          "imageRelPath": "screenshots/01-initial-vault.webp",
           "alt": "A fresh 6×6×4 cubic stone vault with 10 hidden mines."
         },
         {
           "kind": "screenshot",
           "text": "A 3D cascade carves open a pocket and leaves glowing floating digits.",
-          "imageRelPath": "screenshots/02-cascade-carved.png",
+          "imageRelPath": "screenshots/02-cascade-carved.webp",
           "alt": "A 3D cascade carves open a pocket and leaves glowing floating digits."
         },
         {
           "kind": "screenshot",
           "text": "A mine block marked with a caution flag.",
-          "imageRelPath": "screenshots/03-mine-marked.png",
+          "imageRelPath": "screenshots/03-mine-marked.webp",
           "alt": "A mine block marked with a caution flag."
         },
         {
           "kind": "screenshot",
           "text": "Striking the marked mine defuses it safely.",
-          "imageRelPath": "screenshots/04-mine-defused.png",
+          "imageRelPath": "screenshots/04-mine-defused.webp",
           "alt": "Striking the marked mine defuses it safely."
         }
       ],

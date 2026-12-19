@@ -30,25 +30,25 @@
         {
           "kind": "screenshot",
           "text": "An excavated pocket ready for multi-lens inspection.",
-          "imageRelPath": "screenshots/01-carved-pocket.png",
+          "imageRelPath": "screenshots/01-carved-pocket.webp",
           "alt": "An excavated pocket ready for multi-lens inspection."
         },
         {
           "kind": "screenshot",
           "text": "Layer 2 isolated with the '2' key for 2D slice reading.",
-          "imageRelPath": "screenshots/02-layer-2-isolated.png",
+          "imageRelPath": "screenshots/02-layer-2-isolated.webp",
           "alt": "Layer 2 isolated with the '2' key for 2D slice reading."
         },
         {
           "kind": "screenshot",
           "text": "X-ray mode reveals interior numbers through translucent stone.",
-          "imageRelPath": "screenshots/03-xray-active.png",
+          "imageRelPath": "screenshots/03-xray-active.webp",
           "alt": "X-ray mode reveals interior numbers through translucent stone."
         },
         {
           "kind": "screenshot",
           "text": "First-person Miner view standing inside the carved cavern.",
-          "imageRelPath": "screenshots/04-miner-view.png",
+          "imageRelPath": "screenshots/04-miner-view.webp",
           "alt": "First-person Miner view standing inside the carved cavern."
         }
       ],

@@ -7,7 +7,7 @@
 
 > **Chip away at a 3D stone vault block by block, reading glowing number clues floating in mid-air to mark and defuse hidden mines—from orbit or inside the tunnels you carve.**
 
-![MineMiner screenshot](demo/series/01-vault-basics/screenshots/02-cascade-carved.png)
+![MineMiner screenshot](demo/series/01-vault-basics/screenshots/02-cascade-carved.webp)
 
 ## Play Online
 

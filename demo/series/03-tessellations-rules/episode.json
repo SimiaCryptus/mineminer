@@ -30,25 +30,25 @@
         {
           "kind": "screenshot",
           "text": "The Vault & Settings panel with tessellation, weights, and Quantum lives.",
-          "imageRelPath": "screenshots/01-settings-panel.png",
+          "imageRelPath": "screenshots/01-settings-panel.webp",
           "alt": "The Vault & Settings panel with tessellation, weights, and Quantum lives."
         },
         {
           "kind": "screenshot",
           "text": "A 3D vault tiled with hexagonal prisms (20 neighbours).",
-          "imageRelPath": "screenshots/02-hex-vault.png",
+          "imageRelPath": "screenshots/02-hex-vault.webp",
           "alt": "A 3D vault tiled with hexagonal prisms (20 neighbours)."
         },
         {
           "kind": "screenshot",
           "text": "Carving into a hexagonal prism vault reveals floating counts.",
-          "imageRelPath": "screenshots/03-hex-carved.png",
+          "imageRelPath": "screenshots/03-hex-carved.webp",
           "alt": "Carving into a hexagonal prism vault reveals floating counts."
         },
         {
           "kind": "screenshot",
           "text": "Truncated octahedra tiling — 14 face- and edge-sharing neighbours.",
-          "imageRelPath": "screenshots/04-bcc-vault.png",
+          "imageRelPath": "screenshots/04-bcc-vault.webp",
           "alt": "Truncated octahedra tiling — 14 face- and edge-sharing neighbours."
         }
       ],

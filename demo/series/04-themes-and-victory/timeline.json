@@ -144,7 +144,7 @@
       "data": {
         "slug": "theme-cyberdeck",
         "narrative": "Cyberdeck theme — phosphor green vault and HUD.",
-        "imageRelPath": "screenshots/01-theme-cyberdeck.png",
+        "imageRelPath": "screenshots/01-theme-cyberdeck.webp",
         "index": 1
       },
       "id": 5,
@@ -158,7 +158,7 @@
       "data": {
         "slug": "theme-sakura",
         "narrative": "Sakura theme — light washi paper and plum palette.",
-        "imageRelPath": "screenshots/02-theme-sakura.png",
+        "imageRelPath": "screenshots/02-theme-sakura.webp",
         "index": 2
       },
       "id": 6,
@@ -186,7 +186,7 @@
       "data": {
         "slug": "vault-cleared",
         "narrative": "Victory overlay with star rating, timing, collapses, and seed.",
-        "imageRelPath": "screenshots/03-vault-cleared.png",
+        "imageRelPath": "screenshots/03-vault-cleared.webp",
         "index": 3
       },
       "id": 8,

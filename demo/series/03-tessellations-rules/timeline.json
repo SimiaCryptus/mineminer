@@ -130,7 +130,7 @@
       "data": {
         "slug": "settings-panel",
         "narrative": "The Vault & Settings panel with tessellation, weights, and Quantum lives.",
-        "imageRelPath": "screenshots/01-settings-panel.png",
+        "imageRelPath": "screenshots/01-settings-panel.webp",
         "index": 1
       },
       "id": 4,
@@ -222,7 +222,7 @@
       "data": {
         "slug": "hex-vault",
         "narrative": "A 3D vault tiled with hexagonal prisms (20 neighbours).",
-        "imageRelPath": "screenshots/02-hex-vault.png",
+        "imageRelPath": "screenshots/02-hex-vault.webp",
         "index": 2
       },
       "id": 8,
@@ -250,7 +250,7 @@
       "data": {
         "slug": "hex-carved",
         "narrative": "Carving into a hexagonal prism vault reveals floating counts.",
-        "imageRelPath": "screenshots/03-hex-carved.png",
+        "imageRelPath": "screenshots/03-hex-carved.webp",
         "index": 3
       },
       "id": 10,
@@ -389,7 +389,7 @@
       "data": {
         "slug": "bcc-vault",
         "narrative": "Truncated octahedra tiling — 14 face- and edge-sharing neighbours.",
-        "imageRelPath": "screenshots/04-bcc-vault.png",
+        "imageRelPath": "screenshots/04-bcc-vault.webp",
         "index": 4
       },
       "id": 16,

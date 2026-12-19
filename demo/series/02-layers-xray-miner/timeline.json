@@ -111,7 +111,7 @@
       "data": {
         "slug": "carved-pocket",
         "narrative": "An excavated pocket ready for multi-lens inspection.",
-        "imageRelPath": "screenshots/01-carved-pocket.png",
+        "imageRelPath": "screenshots/01-carved-pocket.webp",
         "index": 1
       },
       "id": 4,
@@ -150,7 +150,7 @@
       "data": {
         "slug": "layer-2-isolated",
         "narrative": "Layer 2 isolated with the '2' key for 2D slice reading.",
-        "imageRelPath": "screenshots/02-layer-2-isolated.png",
+        "imageRelPath": "screenshots/02-layer-2-isolated.webp",
         "index": 2
       },
       "id": 7,
@@ -200,7 +200,7 @@
       "data": {
         "slug": "xray-active",
         "narrative": "X-ray mode reveals interior numbers through translucent stone.",
-        "imageRelPath": "screenshots/03-xray-active.png",
+        "imageRelPath": "screenshots/03-xray-active.webp",
         "index": 3
       },
       "id": 11,
@@ -239,7 +239,7 @@
       "data": {
         "slug": "miner-view",
         "narrative": "First-person Miner view standing inside the carved cavern.",
-        "imageRelPath": "screenshots/04-miner-view.png",
+        "imageRelPath": "screenshots/04-miner-view.webp",
         "index": 4
       },
       "id": 14,
