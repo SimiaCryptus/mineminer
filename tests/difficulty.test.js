@@ -3,7 +3,11 @@ import assert from 'node:assert/strict';
 
 import { DIFFICULTY_LEVELS, normalizeDifficulty } from '../src/difficultySync.js';
 import { getDifficultyConfig, settingsFromDifficulty } from '../src/difficultyConfig.js';
-import { DEFAULT_SETTINGS, livesFromSetting, quantumLivesFromSetting } from '../src/core/settings.js';
+import {
+  DEFAULT_SETTINGS,
+  livesFromSetting,
+  quantumLivesFromSetting,
+} from '../src/core/settings.js';
 import { CLASSIC_PRESETS, customLevel, DEFAULT_LEVEL } from '../src/game/LevelDefs.js';
 
 test('all 11 canonical difficulty levels produce valid, complete configs', () => {
@@ -96,10 +100,7 @@ test('difficulty parameters progress monotonically from grade-3 through insane',
     // Classic 2D progression
     assert.ok(curr.classicCells > prev.classicCells, `classicCells increases at ${curr.id}`);
     assert.ok(curr.classic.mines > prev.classic.mines, `classic mines increases at ${curr.id}`);
-    assert.ok(
-      curr.classicDensity > prev.classicDensity,
-      `classic density increases at ${curr.id}`
-    );
+    assert.ok(curr.classicDensity > prev.classicDensity, `classic density increases at ${curr.id}`);
 
     // Penalties & par scaling
     assert.ok(

@@ -1,10 +1,7 @@
 {
   "id": "mineminer",
   "title": "MineMiner",
-  "tags": [
-    "3D & Voxel",
-    "Puzzle & Math"
-  ],
+  "tags": ["3D & Voxel", "Puzzle & Math"],
   "category": "game",
   "href": "index.html",
   "readme": "COGNOTIK.md",
@@ -26,15 +23,8 @@
   "pitch": "Chip away at a 3D stone vault block by block, reading glowing number clues floating in mid-air to mark and defuse hidden mines — from above or right inside the tunnels you carve.",
   "xr": {
     "tier": "native-xr",
-    "modes": [
-      "immersive-ar",
-      "immersive-vr"
-    ],
-    "inputs": [
-      "hand-tracking",
-      "controllers",
-      "gaze-pinch"
-    ],
+    "modes": ["immersive-ar", "immersive-vr"],
+    "inputs": ["hand-tracking", "controllers", "gaze-pinch"],
     "comfort": "comfortable"
   }
 }

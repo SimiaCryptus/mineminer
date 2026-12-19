@@ -339,7 +339,10 @@ export const DIFFICULTY_CALIBRATION = Object.freeze(
       const parMultiplier = Number(interpolateDifficulty(1.8, 1.0, 0.75, lvl.id).toFixed(3));
       const vaultCells = tier.vault.w * tier.vault.d * tier.vault.h;
       const classicCells = tier.classic.w * tier.classic.d;
-      const livesLabel = tier.vault.lives === 'inf' ? '∞ lives' : `${tier.vault.lives} ${tier.vault.lives === '1' ? 'life' : 'lives'}`;
+      const livesLabel =
+        tier.vault.lives === 'inf'
+          ? '∞ lives'
+          : `${tier.vault.lives} ${tier.vault.lives === '1' ? 'life' : 'lives'}`;
       const quantumLabel =
         tier.vault.quantumLives === 'inf'
           ? 'Ψ ∞'
