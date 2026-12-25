@@ -3,7 +3,7 @@
   "slug": "03-tessellations-rules",
   "title": "Episode 3 — Tessellations, Weights & Quantum Grace",
   "projectName": "MineMiner",
-  "generatedAt": "2026-12-17T14:04:40.311Z",
+  "generatedAt": "2026-12-25T02:52:14.525Z",
   "theme": "dark",
   "stats": {
     "sectionsTotal": 1,
@@ -18,7 +18,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 69.4,
+    "durationSec": 81.76,
     "cueCount": 6
   },
   "timelineRelPath": "timeline.json",
@@ -52,7 +52,7 @@
           "alt": "Truncated octahedra tiling — 14 face- and edge-sharing neighbours."
         }
       ],
-      "durationMs": 73331
+      "durationMs": 85773
     }
   ]
 }

@@ -3,8 +3,8 @@
   "slug": "04-themes-and-victory",
   "title": "Episode 4 — Themes & Clearing a Vault",
   "projectName": "MineMiner",
-  "generatedAt": "2026-12-17T14:05:41.399Z",
-  "clockOriginEpochMs": 1797516280470,
+  "generatedAt": "2026-12-25T02:53:18.798Z",
+  "clockOriginEpochMs": 1798167134724,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 50800,
-    "rawVideoDurationMs": 45880
+    "durationMs": 51360,
+    "rawVideoDurationMs": 46960
   },
   "segments": {
     "introSplash": {
-      "startMs": 3,
-      "endMs": 2505,
-      "durationMs": 2502,
+      "startMs": 4,
+      "endMs": 2521,
+      "durationMs": 2517,
       "label": "Themes & Clearing a Vault"
     },
     "gameplay": {
-      "startMs": 2505,
-      "endMs": 50756,
-      "durationMs": 48251,
+      "startMs": 2521,
+      "endMs": 51316,
+      "durationMs": 48795,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 50756,
-      "endMs": 54648,
-      "durationMs": 3892,
+      "startMs": 51316,
+      "endMs": 55290,
+      "durationMs": 3974,
       "label": "Explore MineMiner · 3D Minesweeper"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: Live theme switching and clearing a vault to victory",
         "status": "passed",
         "startMs": 0,
-        "endMs": 54649,
-        "durationMs": 54743
+        "endMs": 55291,
+        "durationMs": 55421
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Themes & Clearing a Vault",
-      "startMs": 3,
-      "endMs": 2505,
+      "startMs": 4,
+      "endMs": 2521,
       "box": {
         "x": 168.4,
         "y": 316.7,
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2502
+      "durationMs": 2517
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 9181,
-      "endMs": 18141,
+      "startMs": 8574,
+      "endMs": 17534,
       "durationMs": 8960,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 18597,
-      "endMs": 26677,
+      "startMs": 17991,
+      "endMs": 26071,
       "durationMs": 8080,
       "data": {
         "cueIndex": 2,
@@ -106,8 +106,8 @@
     {
       "kind": "click",
       "label": "🎨",
-      "startMs": 20142,
-      "endMs": 20845,
+      "startMs": 20016,
+      "endMs": 20732,
       "point": {
         "x": 1316.7,
         "y": 32,
@@ -131,16 +131,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 18598
+        "glideStartMs": 17991
       },
       "id": 4,
-      "durationMs": 703
+      "durationMs": 716
     },
     {
       "kind": "screenshot",
       "label": "theme-cyberdeck",
-      "startMs": 21715,
-      "endMs": 22122,
+      "startMs": 21608,
+      "endMs": 22985,
       "data": {
         "slug": "theme-cyberdeck",
         "narrative": "Cyberdeck theme — phosphor green vault and HUD.",
@@ -148,13 +148,13 @@
         "index": 1
       },
       "id": 5,
-      "durationMs": 407
+      "durationMs": 1377
     },
     {
       "kind": "screenshot",
       "label": "theme-sakura",
-      "startMs": 22999,
-      "endMs": 23598,
+      "startMs": 23854,
+      "endMs": 25221,
       "data": {
         "slug": "theme-sakura",
         "narrative": "Sakura theme — light washi paper and plum palette.",
@@ -162,13 +162,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 599
+      "durationMs": 1367
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 27135,
-      "endMs": 34255,
+      "startMs": 26527,
+      "endMs": 33647,
       "durationMs": 7120,
       "data": {
         "cueIndex": 3,
@@ -181,8 +181,8 @@
     {
       "kind": "screenshot",
       "label": "vault-cleared",
-      "startMs": 34719,
-      "endMs": 35753,
+      "startMs": 34108,
+      "endMs": 36312,
       "data": {
         "slug": "vault-cleared",
         "narrative": "Victory overlay with star rating, timing, collapses, and seed.",
@@ -190,13 +190,13 @@
         "index": 3
       },
       "id": 8,
-      "durationMs": 1034
+      "durationMs": 2204
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 35753,
-      "endMs": 44553,
+      "startMs": 36312,
+      "endMs": 45112,
       "durationMs": 8800,
       "data": {
         "cueIndex": 4,
@@ -209,8 +209,8 @@
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 45010,
-      "endMs": 50290,
+      "startMs": 45569,
+      "endMs": 50849,
       "durationMs": 5280,
       "data": {
         "cueIndex": 5,
@@ -223,8 +223,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore MineMiner · 3D Minesweeper",
-      "startMs": 50756,
-      "endMs": 54648,
+      "startMs": 51316,
+      "endMs": 55290,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -252,7 +252,7 @@
         }
       },
       "id": 11,
-      "durationMs": 3892
+      "durationMs": 3974
     }
   ]
 }
